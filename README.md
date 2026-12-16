@@ -20,8 +20,12 @@ The reconstructed baseline has passed the full GitHub Actions pipeline (16 tests
 
 At 20 bar, nominal 2 ms corresponds to actual inventory residence times of 0.709–0.820 ms in the burning audit cases. At matched actual 2 ms, hot-start extinction bracket midpoints are 0.3560 (CH4) and 0.3323 (30 vol% H2), versus 0.4000 and 0.3736 at nominal 2 ms in the audit. Across the matched actual-time study, H2 lowers the extinction midpoint by 0.0193–0.0272 in phi. The H2/CH4 NO ratio at fixed phi is 1.240–1.339 at 5 bar and 1.323–1.376 at 20 bar; these ranges are specifically for the actual-inventory basis, not pooled across both definitions. The direction of the trend is consistent at both pressures; this is mechanism-based sensitivity evidence, not experimental validation. See [verified numerical results](docs/residence-audit-v0.2.md) for definitions, full brackets and evidence provenance.
 
+## v0.2-B: dilution and quenching (verification pending)
+
+A separate [dilution and finite-rate cooling study](docs/quench-v0.2b.md) introduces frozen air mixing, a constant-pressure reacting parcel with wall heat loss, and paired adiabatic controls. Pollutant inventory per kg primary products is tracked separately from concentration. The previous adiabatic studies remain unchanged; no new numerical results are claimed until the workflow completes.
+
 ## Scope and limitations
-GRI-Mech 3.0 at 20 bar exceeds its commonly stated pressure range. Treat trends as indicative rather than validated engine predictions. NO only, not total NOx. Dry emissions corrected to 15% O2; no dilution/quench zone, heat loss, detailed mixing, thermoacoustics, or engine measurements. The PSR nominal residence time uses inlet density, not the actual hot reactor mass divided by mass flow. Extinction is an idealised hot-start temperature criterion and not an engine blowout limit. The Fortran transcription is not cross-executed against the Fortran build. No industrial test or tuning claims.
+GRI-Mech 3.0 at 20 bar exceeds its commonly stated pressure range. Treat trends as indicative rather than validated engine predictions. NO only, not total NOx. Dry emissions corrected to 15% O2; the original v0.1/v0.2-A model has no dilution/quench zone or heat loss; no detailed mixing, thermoacoustics, or engine measurements. The PSR nominal residence time uses inlet density, not the actual hot reactor mass divided by mass flow. Extinction is an idealised hot-start temperature criterion and not an engine blowout limit. The Fortran transcription is not cross-executed against the Fortran build. No industrial test or tuning claims.
 
 ## Reproduce
 ```sh
@@ -30,5 +34,7 @@ python scripts/run_studies.py
 python scripts/run_flame_speed.py
 python scripts/make_figures.py
 python scripts/run_residence_audit.py
+python scripts/run_quench.py
+python scripts/plot_quench.py
 python -m pytest -q
 ```
