@@ -1,0 +1,20 @@
+name: Residence time audit
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_residence_audit.py
+      - run: python scripts/run_residence_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: residence-audit
+          path: results/residence_audit/

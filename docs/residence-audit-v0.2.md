@@ -1,0 +1,7 @@
+# Residence-time audit protocol (v0.2, pending execution)
+
+Preserve the v0.1 results and compare two explicit definitions: nominal inlet mass time = rho_in V_initial / mdot_in; actual inventory time = M_final / mdot_in. In the existing constant-pressure reactor, volume can change, so substituting final hot density times initial volume is not generally correct. Flow balance and inventory closure are measured. In actual-inventory mode set mdot from initial hot mass / requested time, then assert the final achieved time.
+
+The new sweep compares 0/10/20/30 vol% H2, phi 0.45/0.50/0.60, 1/2/5 ms, 5/20 bar, both bases, 10 ms PFR. Separate hot-start extinction brackets are obtained for methane and 30 vol% H2 at both pressures and all three times. Report full cold/hot brackets, not a falsely exact boundary. Extinction uses a 300 K rise threshold, not an engine lean blowout criterion. Numerical non-convergence is a failure, never an extinction classification. The bisection assumes a locally monotone hot-start transition; hysteresis and branch stability are not established. Constant-pressure changing-volume idealisation is not a fixed-volume combustor design. GRI-Mech at 20 bar remains extrapolative. No quench, turbulence or experimental validation.
+
+Run `python scripts/run_residence_audit.py`. Output lives under results/residence_audit. No v0.2 numerical results are claimed before execution.
