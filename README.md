@@ -9,10 +9,16 @@ Cantera-based reference calculations for hydrogen-enriched methane in idealised 
 - Hot-start PSR lean extinction screening; 1/2/5 ms nominal PSR time.
 - Comparison with a Python transcription of ThermoTwin-F screening equations.
 
-## Imported prior research findings
+## Verified v0.1 findings (nominal PSR time)
 The supplied original package reported 32 converged flames and 16 passing tests. At 30 vol% H2 it reported +14–20 K equilibrium temperature at fixed phi, approximately +30% flame speed at phi 0.50, and a reduction of 0.024–0.029 in the idealised hot-start extinction phi. Its reference comparison found ThermoTwin's +37.5 K temperature assumption larger than these calculations support. NO ratios at equal exit temperature were 1.05–1.19 versus the screening factor 1.36; the CO ratio was approximately 0.91 versus 0.895.
 
-The reconstructed baseline has passed the full GitHub Actions pipeline (16 tests); see the [verified baseline record](docs/baseline-v0.1.md) for numerical comparison and the original CI result artifact. The separate [v0.2 residence-time audit](docs/residence-audit-v0.2.md) is under verification; it does not change the baseline.
+The reconstructed baseline has passed the full GitHub Actions pipeline (16 tests); see the [verified baseline record](docs/baseline-v0.1.md) for numerical comparison and the original CI result artifact. The separate [v0.2 residence-time audit](docs/residence-audit-v0.2.md) has also passed CI; the original baseline is unchanged.
+
+## Verified v0.2: residence-time definition audit
+
+[Audit CI](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49929927970): 6 tests passed, 144 network cases and 24 extinction brackets. [Full regression CI](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49929927909): 22 tests passed.
+
+At 20 bar, nominal 2 ms corresponds to actual inventory residence times of 0.709–0.820 ms in the burning audit cases. At matched actual 2 ms, hot-start extinction bracket midpoints are 0.3560 (CH4) and 0.3323 (30 vol% H2), versus 0.4000 and 0.3736 at nominal 2 ms in the audit. Across the matched actual-time study, H2 lowers the extinction midpoint by 0.0193–0.0272 in phi. The H2/CH4 NO ratio at fixed phi is 1.240–1.339 at 5 bar and 1.323–1.376 at 20 bar; these ranges are specifically for the actual-inventory basis, not pooled across both definitions. The direction of the trend is consistent at both pressures; this is mechanism-based sensitivity evidence, not experimental validation. See [verified numerical results](docs/residence-audit-v0.2.md) for definitions, full brackets and evidence provenance.
 
 ## Scope and limitations
 GRI-Mech 3.0 at 20 bar exceeds its commonly stated pressure range. Treat trends as indicative rather than validated engine predictions. NO only, not total NOx. Dry emissions corrected to 15% O2; no dilution/quench zone, heat loss, detailed mixing, thermoacoustics, or engine measurements. The PSR nominal residence time uses inlet density, not the actual hot reactor mass divided by mass flow. Extinction is an idealised hot-start temperature criterion and not an engine blowout limit. The Fortran transcription is not cross-executed against the Fortran build. No industrial test or tuning claims.
@@ -23,5 +29,6 @@ python -m pip install -r requirements.txt
 python scripts/run_studies.py
 python scripts/run_flame_speed.py
 python scripts/make_figures.py
+python scripts/run_residence_audit.py
 python -m pytest -q
 ```
