@@ -1,0 +1,4 @@
+mode,n,rmse_m_s,mae_m_s,bias_m_s,mape_pct
+mixture_averaged,9,0.055140,0.043831,-0.040249,6.477729
+multicomponent,9,0.056678,0.044382,-0.040147,6.540086
+multicomponent_soret,9,0.067019,0.054007,-0.051271,7.911286

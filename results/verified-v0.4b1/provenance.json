@@ -1,0 +1,18 @@
+{
+  "source_commit": "0baa200f585402e37e8323023187500b4e295784",
+  "run_id": 50046476463,
+  "artifact_id": 17112708394,
+  "archive_sha256": "84e1c2a383a6c2d30ccc5e7e4522ae27d0f71b4960fd2caf89ea962eef309f86",
+  "source_csv_sha256": "6fbcc96c656cede4ee461067b55cfdb4ced4b4dd94b56caa99cc1e4380cc656e",
+  "gri_sha256": "06650b1e0ee0012f6903d5328b1bb218cb6007d07f8ebe375d18f24811039345",
+  "cantera": "3.2.0",
+  "tests_passed": 8,
+  "observations": 9,
+  "simulation_cases": 45,
+  "passed": 45,
+  "domain_checks": 12,
+  "max_grid_change": 0.0162044104931342,
+  "max_domain_change": 0.0002487750728281,
+  "max_fine_mass_flux_residual": 0.000001838645079841619,
+  "condition_status": "provisional assumed 298 K / 1 atm; original conditions not independently verified"
+}

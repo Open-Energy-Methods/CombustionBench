@@ -48,7 +48,7 @@ The [experimental source audit](docs/experimental-source-audit-v0.4.md) reviews 
 
 ## v0.4-B1: provisional hydrogen flame-speed and transport assessment
 
-The [secondary-table study](docs/experimental-hydrogen-v0.4b.md) uses nine experimental values attributed to Dirrenberger (2011), as tabulated by Gerasimov (2023). Exact original temperature and pressure convention are unresolved; nominal 298 K / 1 atm and separate input brackets are explicit assumptions. Compare mixture-averaged, multicomponent and multicomponent with thermal diffusion at 30/50/67 vol% H2. The 45-case numerical campaign is pending verification; no experimental-accuracy claim. The larger Eckart and Gerasimov supplements are still required.
+The [secondary-table study](docs/experimental-hydrogen-v0.4b.md) uses nine experimental values attributed to Dirrenberger (2011), as tabulated by Gerasimov (2023). Exact original temperature and pressure convention are unresolved; nominal 298 K / 1 atm and separate input brackets are explicit assumptions. Compare mixture-averaged, multicomponent and multicomponent with thermal diffusion at 30/50/67 vol% H2. The [completed workflow](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/50046476463) passed all 45 simulations and 12 wider-domain checks. Provisional MAPE is 6.48%, 6.54% and 7.91% for the three transport modes respectively. Soret decreases speed by 0.94–2.88% relative to multicomponent alone. Exact source conditions remain unresolved; this is not definitive matched-condition validation. The larger Eckart and Gerasimov supplements are still required.
 
 ## v0.4-C1: transport-enabled mechanism comparison (verification pending)
 
