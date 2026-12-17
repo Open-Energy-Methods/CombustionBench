@@ -94,12 +94,13 @@ def ensure_closure(result):
     bad=[x for x in result["closure"] if not x["passed"]]
     if bad:raise RuntimeError(f"N stage inventory closure failed: {bad[:3]}")
 
-def psr_budget(fresh,psr,actual_ms):
+def psr_budget(fresh,psr,actual_ms,*,mass_residual,flow_residual):
     """Steady open PSR: source rate times actual inventory time."""
     if not math.isfinite(actual_ms) or actual_ms<=0:raise ValueError("Invalid actual residence time")
+    if not all(math.isfinite(x) and 0<=x<=1e-5 for x in (mass_residual,flow_residual)):raise ValueError("Invalid measured PSR closure residual")
     st=reaction_structure(psr);initial=inventory(fresh,1.,st[0])
     integrated=progress(psr,1.)*actual_ms*1e-3
-    return evaluate(psr,initial,integrated,st,1.,"PSR",actual_ms,dict(mass_residual=0.,element_residual=float(np.max(np.abs(element_vector(psr)-element_vector(fresh)))),pressure_residual=abs(psr.P-fresh.P)/fresh.P,energy_residual_scaled=abs(psr.enthalpy_mass-fresh.enthalpy_mass)/max(abs(fresh.enthalpy_mass),1e5)))
+    return evaluate(psr,initial,integrated,st,1.,"PSR",actual_ms,dict(mass_residual=float(mass_residual),flow_residual=float(flow_residual),element_residual=float(np.max(np.abs(element_vector(psr)-element_vector(fresh)))),pressure_residual=abs(psr.P-fresh.P)/fresh.P,energy_residual_scaled=abs(psr.enthalpy_mass-fresh.enthalpy_mass)/max(abs(fresh.enthalpy_mass),1e5)))
 
 def grid_for(times,n):
     t=np.asarray(times,dtype=float)*1e-3

@@ -31,7 +31,8 @@ def test_reaction_families():
 
 def test_psr_closure(states):
     _,info,fresh,psr=states
-    r=psr_budget(fresh,psr,info["actual_psr_ms"]);ensure_closure(r)
+    r=psr_budget(fresh,psr,info["actual_psr_ms"],mass_residual=info["psr_mass_residual"],flow_residual=info["psr_flow_residual"]);ensure_closure(r)
+    assert all(x["mass_residual"]==info["psr_mass_residual"] and x["flow_residual"]==info["psr_flow_residual"] for x in r["closure"])
     assert len(r["closure"])==len(POOLS)
     assert len(r["families"])==len(POOLS)*len(FAMILIES)
 

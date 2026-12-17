@@ -41,7 +41,7 @@ def main():
             meta=dict(mechanism=label,case=case,p_bar=p,h2_vol_pct=h,phi_primary=phi,air_mass_per_primary=air)
             primary,info,fresh,psr=primary_for(mech,h,phi,p,return_stages=True)
             fixed=dict(**meta,specific_UA_W_per_kg_K=0.)
-            add(fixed,psr_budget(fresh,psr,info["actual_psr_ms"]))
+            add(fixed,psr_budget(fresh,psr,info["actual_psr_ms"],mass_residual=info["psr_mass_residual"],flow_residual=info["psr_flow_residual"]))
             coarse,_=parcel_budget(psr,1.,0.,(10.,),"PFR",n=800)
             fine,exit_state=parcel_budget(psr,1.,0.,(10.,),"PFR",n=1600)
             refine(fixed,coarse,fine);add(fixed,fine)
