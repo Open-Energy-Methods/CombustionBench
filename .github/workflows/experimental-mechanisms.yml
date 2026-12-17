@@ -1,0 +1,58 @@
+name: Transport-enabled experimental mechanism comparison
+on:
+  push:
+    paths:
+      - 'combustion_bench/experimental_mechanisms.py'
+      - 'scripts/*experimental_mechanisms.py'
+      - 'scripts/fetch_creck_transport.py'
+      - 'tests/test_experimental_mechanisms.py'
+      - '.github/workflows/experimental-mechanisms.yml'
+      - 'data/benchmarks/**'
+      - 'requirements.txt'
+  workflow_dispatch:
+jobs:
+  mechanism:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        mechanism: [GRI30, CRECK159]
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_experimental_mechanisms.py
+      - if: matrix.mechanism == 'CRECK159'
+        run: python scripts/fetch_creck_transport.py
+      - run: python scripts/run_experimental_mechanisms.py --mechanism ${{ matrix.mechanism }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experimental-${{ matrix.mechanism }}
+          path: results/
+          if-no-files-found: warn
+  compare:
+    needs: mechanism
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: experimental-*
+          path: results
+          merge-multiple: true
+      - run: python scripts/compare_experimental_mechanisms.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experimental-mechanism-pairs
+          path: results/experimental_mechanisms/

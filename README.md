@@ -50,6 +50,10 @@ The [experimental source audit](docs/experimental-source-audit-v0.4.md) reviews 
 
 The [secondary-table study](docs/experimental-hydrogen-v0.4b.md) uses nine experimental values attributed to Dirrenberger (2011), as tabulated by Gerasimov (2023). Exact original temperature and pressure convention are unresolved; nominal 298 K / 1 atm and separate input brackets are explicit assumptions. Compare mixture-averaged, multicomponent and multicomponent with thermal diffusion at 30/50/67 vol% H2. The 45-case numerical campaign is pending verification; no experimental-accuracy claim. The larger Eckart and Gerasimov supplements are still required.
 
+## v0.4-C1: transport-enabled mechanism comparison (verification pending)
+
+The [new comparison](docs/experimental-mechanisms-v0.4c1.md) pins the original CRECK transport file alongside the accepted kinetics and thermo, verifies strict conversion and sampled chemistry consistency, and compares GRI and CRECK on six Gu anchors and nine provisional hydrogen observations. Separate source/transport metrics, 48 planned simulations. Elevated-pressure hydrogen source acquisition remains open; no new numerical results claimed.
+
 ## Scope and limitations
 GRI-Mech 3.0 at 20 bar exceeds its commonly stated pressure range. Treat trends as indicative rather than validated engine predictions. The original studies report NO only; v0.2-B additionally tracks NO2 and the molar NO+NO2 sum as exploratory diagnostics. Dry concentrations and reference-O2 corrections are numerical outputs, not regulatory measurements; the original v0.1/v0.2-A model has no dilution/quench zone or heat loss; no detailed mixing, thermoacoustics, or engine measurements. The PSR nominal residence time uses inlet density, not the actual hot reactor mass divided by mass flow. Extinction is an idealised hot-start temperature criterion and not an engine blowout limit. The Fortran transcription is not cross-executed against the Fortran build. No industrial test or tuning claims.
 
