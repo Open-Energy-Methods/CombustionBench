@@ -20,3 +20,30 @@ def test_gri_smoke():
     row=dict(h2_vol_pct=0.,phi=1.,T_unburned_K=300.,pressure_Pa=101325.)
     d=solve(row,"gri30.yaml","mixture_averaged")
     assert d["grid_gate"] and d["fine_mass_flux_relative_residual"]<=1e-4
+
+
+def test_transport_duplicate_policies():
+    from combustion_bench.transport_audit import select_transport
+    raw="A 1 100 3 0 0 1 ! first\nA 1 100.0 3 0 0 1 ! identical\nB 0 200 4 0 0 0\nA 1 120 3.2 0 0 1 ! conflict\n"
+    a,aa,sa=select_transport(raw,["A","B"],"first")
+    b,bb,sb=select_transport(raw,["A","B"],"last")
+    assert a.splitlines()[0].endswith("! first") and b.splitlines()[0].endswith("! conflict")
+    assert sa["required_with_duplicates"]==sa["required_with_conflicts"]==1
+    assert [r["source_line"] for r in aa if r["selected"]]==[1,3]
+    assert [r["source_line"] for r in bb if r["selected"]]==[4,3]
+    assert len(a.splitlines())==len(b.splitlines())==2
+
+def test_transport_equivalent_numeric_duplicates():
+    from combustion_bench.transport_audit import select_transport
+    _,_,s=select_transport("A 1 1D2 3.0 0 0 1\nA 1 100 3 0 0 1\n",["A"],"first")
+    assert s["required_with_duplicates"]==1 and s["required_with_conflicts"]==0
+
+@pytest.mark.parametrize("raw,species,policy",[
+    ("A 1 100 3 0 0 1",["B"],"first"),
+    ("A 1 100 3 0 0 1",["A"],"implicit"),
+    ("A 1 NaN 3 0 0 1",["A"],"first"),
+    ("A 1 100 3 0 0",["A"],"first"),
+])
+def test_transport_reject_bad_inputs(raw,species,policy):
+    from combustion_bench.transport_audit import select_transport
+    with pytest.raises(ValueError):select_transport(raw,species,policy)

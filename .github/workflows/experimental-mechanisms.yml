@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'combustion_bench/experimental_mechanisms.py'
+      - 'combustion_bench/transport_audit.py'
       - 'scripts/*experimental_mechanisms.py'
       - 'scripts/fetch_creck_transport.py'
       - 'tests/test_experimental_mechanisms.py'
@@ -13,11 +14,17 @@ on:
 jobs:
   mechanism:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        mechanism: [GRI30, CRECK159]
+        include:
+          - mechanism: GRI30
+            policy: none
+          - mechanism: CRECK159_first
+            policy: first
+          - mechanism: CRECK159_last
+            policy: last
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -28,14 +35,24 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m pytest -q -W error tests/test_experimental_mechanisms.py
-      - if: matrix.mechanism == 'CRECK159'
-        run: python scripts/fetch_creck_transport.py
+      - if: matrix.policy != 'none'
+        run: python scripts/fetch_creck_transport.py --policy ${{ matrix.policy }}
       - run: python scripts/run_experimental_mechanisms.py --mechanism ${{ matrix.mechanism }}
+      - name: Stage isolated evidence
+        if: always()
+        run: |
+          mkdir -p evidence/experimental_mechanisms evidence/creck_transport
+          if [ -d results/experimental_mechanisms/${{ matrix.mechanism }} ]; then
+            cp -r results/experimental_mechanisms/${{ matrix.mechanism }} evidence/experimental_mechanisms/
+          fi
+          if [ -d results/creck_transport/${{ matrix.policy }} ]; then
+            cp -r results/creck_transport/${{ matrix.policy }} evidence/creck_transport/
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: experimental-${{ matrix.mechanism }}
-          path: results/
+          path: evidence/
           if-no-files-found: warn
   compare:
     needs: mechanism

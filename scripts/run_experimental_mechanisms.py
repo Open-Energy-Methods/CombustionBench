@@ -24,14 +24,16 @@ def main(label):
         if path is None:raise RuntimeError("GRI source missing")
         mech=str(path.resolve())
     else:
-        path=ROOT/"data/mechanisms/CRECK159_transport.yaml"
-        m=json.loads((ROOT/"results/creck_transport/manifest.json").read_text())
-        if m["status"]!="preflight_passed" or hashlib.sha256(path.read_bytes()).hexdigest()!=m["converted_sha256"]:raise RuntimeError("Transport preflight or integrity failed")
+        policy={"CRECK159_first":"first","CRECK159_last":"last"}[label]
+        path=ROOT/f"data/mechanisms/CRECK159_transport_{policy}.yaml"
+        m=json.loads((ROOT/"results/creck_transport"/policy/"manifest.json").read_text())
+        if m["policy"]!=policy or m["status"]!="preflight_passed" or hashlib.sha256(path.read_bytes()).hexdigest()!=m["converted_sha256"]:raise RuntimeError("Transport preflight or integrity failed")
         mech=str(path.resolve())
+    gas=ct.Solution(mech)
     records=[]
     for row in gu+h:
         for mode in ("mixture_averaged",) if row["dataset"]=="NIST_SHCDB_gu00" else tuple(MODES):
-            rec=dict(**row,mechanism=label,mode=mode)
+            rec=dict(**row,mechanism=label,mode=mode,thermo_min_K=float(gas.min_temp),inlet_below_thermo_min=bool(row["T_unburned_K"]<gas.min_temp))
             try:
                 q=solve(row,mech,mode);rec.update(q)
                 rec["status"]="pass" if q["grid_gate"] else "numerical_gate_failed"
@@ -44,4 +46,4 @@ def main(label):
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     if n!=24:raise RuntimeError("Incomplete mechanism assessment")
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--mechanism",choices=["GRI30","CRECK159"],required=True);main(p.parse_args().mechanism)
+    p=argparse.ArgumentParser();p.add_argument("--mechanism",choices=["GRI30","CRECK159_first","CRECK159_last"],required=True);main(p.parse_args().mechanism)
