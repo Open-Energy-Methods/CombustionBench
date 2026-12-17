@@ -1,0 +1,5 @@
+response,units,GRI,CRECK
+CO_OH_CO,baseline_normalized_per_ln_multiplier,-0.8320562,-0.8302264
+NO_HO2_NO2,baseline_normalized_per_ln_multiplier,0.4480972,0.1972773
+other_NOx_transfer_net_NOx,absolute_mol_per_kg_primary_per_ln_multiplier,1.390950e-8,-1.174612e-5
+NO_HO2_net_NOx,absolute_mol_per_kg_primary_per_ln_multiplier,4.084235e-12,-6.317196e-6

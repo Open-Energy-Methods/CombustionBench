@@ -36,9 +36,13 @@ The [matched mechanism-comparison study](docs/mechanism-compare-v0.3b.md) initia
 
 The [nitrogen budget](docs/nitrogen-budget-v0.3c.md) separates PSR, PFR and post-dilution cooling contributions, accounting for nitrogen atoms in N2, NO, NO2, N2O and all other nitrogen-bearing species. Named reaction families distinguish NO/NO2 exchange from net transfer across the combined NO+NO2 boundary. The [corrected CI run](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49954061322) passed all 616 nitrogen closure checks, 320 endpoint checks and 4480 family refinement checks. At strong cooling and 20 ms GRI predicts nearly unchanged NO+NO2 from the post-mix initial state, while CRECK predicts net transfer out of that inventory. See the verified nitrogen report.
 
-## v0.3-D: reaction-rate perturbations (verification pending)
+## Verified v0.3-D: reaction-rate perturbations
 
-The [finite perturbation study](docs/rate-sensitivity-v0.3d.md) applies reciprocal in-memory rate multipliers to five selected reaction groups after frozen mixing, holding primary products fixed. It compares 344 trajectories with matched unperturbed controls and records absolute and normalized finite secants, including wider-step diagnostics. These are model interventions, not calibrated rate uncertainties. No numerical conclusions before verification.
+The [finite perturbation study](docs/rate-sensitivity-v0.3d.md) applies reciprocal in-memory rate multipliers to five selected reaction groups after frozen mixing, holding primary products fixed. It compares 344 trajectories with matched unperturbed controls and records absolute and normalized finite secants, including wider-step diagnostics. These are model interventions, not calibrated rate uncertainties. The [verified sensitivity run](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49954792149) completed all 344 trajectories and 360 baseline checks. For the selected lean H2 strong-cooling case the normalized CO–OH CO secant is -0.832 (GRI) and -0.830 (CRECK), whereas the NO+HO2 NO2 secants differ (0.448 vs 0.197). See the verified report for scope.
+
+## v0.4-A: experimental methane flame-speed assessment (verification pending)
+
+The [experimental protocol](docs/experimental-assessment-v0.4a.md) acquires the exact pinned NIST SHCDB workbook and compares all 56 Gu et al. methane-air measurements against unmodified GRI-Mech 3.0 at matched source conditions. Grid and selected domain checks are separated from measurement errors; no fitting or experimental-accuracy claim is made before execution. This assesses only the methane laminar flame-speed submodel, not NOx, hydrogen blends or engine performance.
 
 ## Scope and limitations
 GRI-Mech 3.0 at 20 bar exceeds its commonly stated pressure range. Treat trends as indicative rather than validated engine predictions. The original studies report NO only; v0.2-B additionally tracks NO2 and the molar NO+NO2 sum as exploratory diagnostics. Dry concentrations and reference-O2 corrections are numerical outputs, not regulatory measurements; the original v0.1/v0.2-A model has no dilution/quench zone or heat loss; no detailed mixing, thermoacoustics, or engine measurements. The PSR nominal residence time uses inlet density, not the actual hot reactor mass divided by mass flow. Extinction is an idealised hot-start temperature criterion and not an engine blowout limit. The Fortran transcription is not cross-executed against the Fortran build. No industrial test or tuning claims.
@@ -61,5 +65,7 @@ python scripts/run_nitrogen_budget.py
 python scripts/plot_nitrogen_budget.py
 python scripts/run_rate_sensitivity.py
 python scripts/plot_rate_sensitivity.py
+python scripts/run_experimental_flame.py
+python scripts/plot_experimental_flame.py
 python -m pytest -q
 ```

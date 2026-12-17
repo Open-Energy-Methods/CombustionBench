@@ -4,3 +4,4 @@ scipy
 pandas
 matplotlib
 pytest
+openpyxl==3.1.5

@@ -1,0 +1,20 @@
+{
+  "source_commit": "1af2b4e5afa6aa8e0fb8481c643b7ff540bf7a24",
+  "run_id": 49954792149,
+  "artifact_id": 17071745685,
+  "archive_sha256": "2bac37bd0abe7a127798b9d3b38752c37d51cab01d223b17779bbff7b1149dd6",
+  "source_sha256": "1b5befeb79b25e4ab25206c6b65515f324f8ba21f07d2f5cd8bfa0e0d7394bc7",
+  "trajectories": 344,
+  "sweep_rows": 1032,
+  "baseline_checks": 360,
+  "sensitivity_rows": 4800,
+  "step_comparisons": 1200,
+  "step_sign_agreement": 1162,
+  "checks": {
+    "mass_residual": 1.3647938213628354e-16,
+    "element_residual": 1.4765966227514582e-14,
+    "pressure_residual": 3.4924596548080435e-16,
+    "energy_residual_scaled": 0.000005492945575214252,
+    "N_atom_residual": 5.684341886080801e-13
+  }
+}

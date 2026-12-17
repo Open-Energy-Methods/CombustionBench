@@ -1,0 +1,26 @@
+name: Experimental methane flame-speed assessment
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  experimental:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_experimental_flame.py
+      - run: python scripts/run_experimental_flame.py
+      - run: python scripts/plot_experimental_flame.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experimental-flame-assessment
+          path: |
+            results/experimental_flame/
+            figures/experimental_flame/
+          if-no-files-found: warn
