@@ -1,0 +1,23 @@
+name: Reaction-resolved quench budget
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_reaction_budget.py
+      - run: python scripts/run_reaction_budget.py
+      - run: python scripts/plot_reaction_budget.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reaction-budget
+          path: |
+            results/reaction_budget/
+            figures/reaction_budget/
