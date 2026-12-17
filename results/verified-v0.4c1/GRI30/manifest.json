@@ -1,0 +1,14 @@
+{
+  "mechanism": "GRI30",
+  "mechanism_sha256": "06650b1e0ee0012f6903d5328b1bb218cb6007d07f8ebe375d18f24811039345",
+  "gu_source_sha256": "4baafd2c994906930e5cebcb0d63b593b8c79b41804452514e736e1d4edc5775",
+  "hydrogen_source_sha256": "6fbcc96c656cede4ee461067b55cfdb4ced4b4dd94b56caa99cc1e4380cc656e",
+  "python": "3.12.16",
+  "cantera": "3.2.0",
+  "gu_rows": 6,
+  "hydrogen_rows": 9,
+  "planned_cases": 24,
+  "n_pass": 24,
+  "n_failed": 0,
+  "status": "completed"
+}

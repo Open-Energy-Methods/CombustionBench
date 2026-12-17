@@ -1,0 +1,19 @@
+case_id,pressure_atm,nominal_h2_pct,nominal_phi,mass_flux_g_cm2_s,burner_T_K,x_CH4,x_H2,x_O2,x_AR,source_locator
+G2023_P1_H25_PHI08,1,25,0.8,0.04285,368,0.062,0.021,0.168,0.75,Table 1: H2=25% phi=0.8; Section 2: p=1 atm and burner T=368 K
+G2023_P1_H25_PHI12,1,25,1.2,0.04098,368,0.08,0.027,0.144,0.75,Table 1: H2=25% phi=1.2; Section 2: p=1 atm and burner T=368 K
+G2023_P1_H50_PHI08,1,50,0.8,0.04513,368,0.049,0.049,0.152,0.75,Table 1: H2=50% phi=0.8; Section 2: p=1 atm and burner T=368 K
+G2023_P1_H50_PHI12,1,50,1.2,0.04534,368,0.061,0.061,0.128,0.75,Table 1: H2=50% phi=1.2; Section 2: p=1 atm and burner T=368 K
+G2023_P1_H75_PHI08,1,75,0.8,0.04797,368,0.03,0.09,0.131,0.75,Table 1: H2=75% phi=0.8; Section 2: p=1 atm and burner T=368 K
+G2023_P1_H75_PHI12,1,75,1.2,0.05226,368,0.036,0.108,0.105,0.75,Table 1: H2=75% phi=1.2; Section 2: p=1 atm and burner T=368 K
+G2023_P3_H25_PHI08,3,25,0.8,0.04285,368,0.062,0.021,0.168,0.75,Table 1: H2=25% phi=0.8; Section 2: p=3 atm and burner T=368 K
+G2023_P3_H25_PHI12,3,25,1.2,0.04098,368,0.08,0.027,0.144,0.75,Table 1: H2=25% phi=1.2; Section 2: p=3 atm and burner T=368 K
+G2023_P3_H50_PHI08,3,50,0.8,0.04513,368,0.049,0.049,0.152,0.75,Table 1: H2=50% phi=0.8; Section 2: p=3 atm and burner T=368 K
+G2023_P3_H50_PHI12,3,50,1.2,0.04534,368,0.061,0.061,0.128,0.75,Table 1: H2=50% phi=1.2; Section 2: p=3 atm and burner T=368 K
+G2023_P3_H75_PHI08,3,75,0.8,0.04797,368,0.03,0.09,0.131,0.75,Table 1: H2=75% phi=0.8; Section 2: p=3 atm and burner T=368 K
+G2023_P3_H75_PHI12,3,75,1.2,0.05226,368,0.036,0.108,0.105,0.75,Table 1: H2=75% phi=1.2; Section 2: p=3 atm and burner T=368 K
+G2023_P5_H25_PHI08,5,25,0.8,0.04285,368,0.062,0.021,0.168,0.75,Table 1: H2=25% phi=0.8; Section 2: p=5 atm and burner T=368 K
+G2023_P5_H25_PHI12,5,25,1.2,0.04098,368,0.08,0.027,0.144,0.75,Table 1: H2=25% phi=1.2; Section 2: p=5 atm and burner T=368 K
+G2023_P5_H50_PHI08,5,50,0.8,0.04513,368,0.049,0.049,0.152,0.75,Table 1: H2=50% phi=0.8; Section 2: p=5 atm and burner T=368 K
+G2023_P5_H50_PHI12,5,50,1.2,0.04534,368,0.061,0.061,0.128,0.75,Table 1: H2=50% phi=1.2; Section 2: p=5 atm and burner T=368 K
+G2023_P5_H75_PHI08,5,75,0.8,0.04797,368,0.03,0.09,0.131,0.75,Table 1: H2=75% phi=0.8; Section 2: p=5 atm and burner T=368 K
+G2023_P5_H75_PHI12,5,75,1.2,0.05226,368,0.036,0.108,0.105,0.75,Table 1: H2=75% phi=1.2; Section 2: p=5 atm and burner T=368 K

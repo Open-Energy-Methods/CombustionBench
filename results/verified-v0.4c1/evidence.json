@@ -1,0 +1,16 @@
+{
+  "workflow_run_id": 50051739885,
+  "source_commit": "f7de25bcc2f1af25cd3099d6b30ca6db456ad3f4",
+  "comparison_artifact_id": 17127261520,
+  "downloaded_zip_sha256": "7df56671a365399535bd581e07800c03f1c96399c9480b383e2b401bff94ebef",
+  "files_sha256": {
+    "CRECK159_first/manifest.json": "174687c2793ac923933cd586b3f5c7faa8af0bcb6cd27704c96dc29d48dccff2",
+    "CRECK159_first/predictions.csv": "ea96a5a6e11d0633d56d67e7209fa8841df53ec04556feb0b054105f6c1556b0",
+    "CRECK159_last/manifest.json": "0c63537c2e6b794b619ce8660a73caa1ed9cdbc46200ab25b6a876b81530fe64",
+    "CRECK159_last/predictions.csv": "9f240d71354074529b3051104058a030ac7091bb97ed9ae10529972510851d89",
+    "GRI30/manifest.json": "6523b5e34ddc69c1077b4f9de6abae11e8de46f0ce8bf3814abe686c8f23c56c",
+    "GRI30/predictions.csv": "f7190961b6bee5b717da7a9514224b53710ab961ee441f65c2c3ed9687fb7f29",
+    "metrics.csv": "92306c264fb35357696a707a60fcefab317ec476c77ab70a5628ce32532bb7f2",
+    "pairs.csv": "a307731bea347427db1842dea9c672f25a1d78845b70a38dce8ee066812f30c9"
+  }
+}

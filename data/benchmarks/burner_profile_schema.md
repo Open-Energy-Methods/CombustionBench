@@ -26,3 +26,6 @@ or spatial extrapolation. Each species observation retains its original source
 locator. Resolve species naming and any dry/wet or ppm basis before ingestion.
 The schema is a normalization contract, not a claim that the supplement already
 has these columns. The original workbook has not yet been acquired.
+
+## Published operating condition catalog
+Copy [gerasimov_table1_cases.csv](gerasimov_table1_cases.csv) as cases.csv, and map each Table S1 profile to its corresponding case_id. The six Table 1 rows apply at each pressure. The loader now checks all mass fluxes and four rounded mole fractions against Table 1; the source itself gives these values (not a stoichiometric reconstruction). The supplement raw_file must be distinct from all normalized files. A hash checks byte consistency, not source authenticity; retain and manually inspect the original publisher file and worksheet/cell mapping before setting source_kind=measured.

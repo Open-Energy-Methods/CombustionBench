@@ -1,6 +1,6 @@
 # v0.4-C1 — transport-enabled experimental mechanism comparison
 
-Status: initial GRI matrix job passed 24 cases; raw CRECK transport conversion rejected due to duplicate records. Revised two-policy assessment pending verification. Proceed in parallel with v0.4-B1 while the larger experimental supplements remain unavailable.
+Status: all 72 revised numerical simulations completed, all 24 matched configuration pairs available; exact source conditions and independent wide-domain checks remain unresolved for the limitations below. Proceed in parallel with v0.4-B1 while the larger experimental supplements remain unavailable.
 
 ## Source and transport conversion
 The accepted homogeneous CRECK159 mechanism has no transport data. Its developers publish TOT2003.TRAN alongside the same kinetics and thermodynamics at revision 640d5b492d849e33c08bfbbd9d3de25dd074c9a4. Pin transport blob 45c8a7bf53dc3a3d4cddb4251ffc7626bcba23d8, 183805 bytes. [Source](https://github.com/CRECKMODELING/Kinetic-Mechanisms/tree/640d5b492d849e33c08bfbbd9d3de25dd074c9a4/Gas-Phase/CoreMechanism_C0-C4/Soot-NOx/C1_C3_HT_NOX_159_2459). Retrieve and verify all three files. The unmodified transport file failed strict conversion (duplicate records). See the audit below. Derive two explicitly labelled tables by selecting the first or last published record for every required species, then convert each strictly, without modifying reaction rates or inventing transport coefficients. Check 159 species, 2459 reactions, exact species/equation identities, thermochemical arrays and forward/reverse rate constants at 16 shared pressure/temperature states; check finite transport properties. This is a sampled consistency check, not proof of mathematical identity across all states or accuracy of transport coefficients. Record diagnostics and hashes; do not redistribute source files. A failed conversion is an explicit blocker.
@@ -29,4 +29,16 @@ python scripts/run_experimental_mechanisms.py --mechanism CRECK159_first
 python scripts/run_experimental_mechanisms.py --mechanism CRECK159_last
 python scripts/compare_experimental_mechanisms.py
 ```
-The CI matrix executes GRI and each transport variant independently and aggregates only on success. Result files remain separate from v0.4-A/B1. No comparative results before CI and artifact inspection.
+The CI matrix executes GRI and each transport variant independently and aggregates only on success. Result files remain separate from v0.4-A/B1. See the verified numerical evidence below.
+
+## Verified numerical evidence (2026-12-17)
+
+[Workflow 50051739885](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/50051739885) completed all three mechanism jobs and the comparison job successfully. The [comparison artifact](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/50051739885/artifacts/17127261520) was downloaded and inspected. All 72 predictions have pass status, with 24 matched pairs; the three source manifests use identical Gu and secondary hydrogen source hashes. Independent recalculation from the archived predictions reproduced RMSE and MAPE for all nine aggregate groups. Maximum grid change across the 72 cases was 1.635%; maximum relative mass-flux residual was 5.48e-5 on the coarse grids and 1.92e-6 on fine grids. Exact artifact bytes are retained as individual files in [results/verified-v0.4c1](../results/verified-v0.4c1), with hashes in evidence.json.
+
+| Observation group | n | GRI MAPE | CRECK first MAPE | CRECK last MAPE |
+|---|---:|---:|---:|---:|
+| Gu methane, mixture-averaged | 6 | 8.238% | 9.570% | 9.615% |
+| Dirrenberger secondary, mixture-averaged | 9 | 6.478% | 5.959% | 5.960% |
+| Dirrenberger secondary, multicomponent + Soret | 9 | 7.911% | 7.549% | 7.550% |
+
+The largest absolute first/last relative speed difference is 0.184% for the six Gu anchors, 0.0238% for the nine hydrogen mixture-averaged runs, and 0.0420% for the nine hydrogen Soret runs. This is a joint sensitivity to two record-selection policies on these cases only, not a transport uncertainty interval and not a result about CO or NOx. All 18 CRECK hydrogen runs per policy are at assumed 298 K, below the mechanism's reported 300 K lower thermo limit; the six Gu anchors are within it. Different transport/kinetic effects and source condition uncertainty preclude claiming a universal mechanism ranking.
