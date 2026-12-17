@@ -1,6 +1,6 @@
 # v0.3-C — stage-resolved nitrogen chemistry
 
-Status: implementation pending numerical verification.
+Status: verified numerical execution, including the corrected PSR residual reporting.
 
 ## Question
 Where does net NO+NO2 form across the PSR, PFR and post-mix cooling parcel, and how much of the NO2 change is redistribution rather than net creation of the combined inventory? Compare the two accepted mechanisms at four selected v0.3-A operating conditions.
@@ -14,6 +14,21 @@ Assign mutually exclusive reaction families using exact reversible net stoichiom
 
 ## Campaign and acceptance
 GRI30 and CRECK159; 20 bar primary phi .55 and air .25, 5 bar primary phi .45 and air .5; methane and 30 vol% H2 at both conditions. Eight PSR balances and eight 10 ms PFR trajectories; 24 quench trajectories at 0/100/500 kW/(kg K), evaluated at 1/5/20 ms. 88 stage checkpoints, 616 inventory closure checks, 320 prior-model endpoint field comparisons, 56 frozen mixing checks. Repeat PFR and quench trajectories at 800/1600 sampling points per segment with logarithmic early time. Verify every family contribution against the refinement tolerance, inventory closure and independent parcel heat integration. Inventory tolerance 2e-8 mol/kg plus 0.003 times the inventory scale (use the actual change rather than bulk inventory for N2 and total N); family refinement tolerance 4e-8 + .006 times max absolute contribution. Endpoint comparison tolerance 0.001 K or 1e-9 mol/kg + .001 relative. No unverified rows are accepted. Numerical and mechanism provenance are recorded.
+
+## Verified numerical evidence
+
+[Successful corrected workflow](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49954061322), source commit `3f25ddd264a60f667d946c84bfbbb547c0e46ddb`, [complete artifact](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49954061322/artifacts/17071266204). The first run also passed. Downloaded corrected archive CRC passed. All 616 nitrogen inventory closures, 320 prior endpoint comparisons, 56 mixing checks and 4480 family refinement checks passed; 88 stage checkpoints and 29392 individual reaction records. Measured PSR mass and flow residuals both zero in these cases. Maximum absolute inventory residual 1.501391e-9 mol N/kg, maximum scaled energy residual 3.792172e-7, maximum family partition discrepancy 5.963112e-19 mol/kg; max error/tolerance 0.0070693 for inventory and 0.0175135 for refinement. 
+
+At 20 ms and 500 kW/(kg K), changes from the initial post-mix NO+NO2 inventory (micro-mol N/kg primary):
+
+| Case | GRI | CRECK |
+|---|---:|---:|
+| representative_CH4 | +0.404805 | -52.30759 |
+| representative_H2 | +0.520996 | -58.74705 |
+| lean_CH4 | +0.012752 | -28.95795 |
+| lean_H2 | +0.015811 | -37.04428 |
+
+This is a different comparator from the matched adiabatic endpoint in v0.3-B. GRI retains almost the same combined inventory (small positive net change); CRECK predicts net transfer out of NO+NO2. Both show NO-to-NO2 redistribution. In the first verified lean H2 strong-cooling case, NO+HO2 exchange contributes +2.556e-5 (GRI) and +2.572e-5 (CRECK) mol N/kg to NO2; NO+O association contributes +8.352e-6 and +1.147e-5. Signed contributions do not establish causal sensitivity. See the [rate perturbation protocol](rate-sensitivity-v0.3d.md). Raw data and figures are in the artifact, subject to retention.
 
 ## Limits
 No mechanism perturbations or atom tracing are performed in this phase. A later rate-multiplier sensitivity study can test the effect of selected reaction families on outcomes; signed contributions alone do not measure that sensitivity. No engine geometry, turbulent mixing, experimental validation or calibration. The 20 bar condition remains extrapolative for GRI; CRECK's experimental application domain also requires separate assessment. Results concern selected cases, not the whole parameter space.

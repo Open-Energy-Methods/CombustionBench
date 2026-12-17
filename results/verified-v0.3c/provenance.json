@@ -1,0 +1,18 @@
+{
+  "source_commit": "3f25ddd264a60f667d946c84bfbbb547c0e46ddb",
+  "run_id": 49954061322,
+  "artifact_id": 17071266204,
+  "archive_sha256": "d397f24c0edd195a8fb7da423b40480f0ae0ad349c7c951ed14d3b7d5b1c241f",
+  "source_sha256": "13d5ddcf6eafbe459c5d1a0565af75d1ef7a9d1d1086e0baa197870ae2322bb5",
+  "stage_checkpoints": 88,
+  "pool_closure_checks": 616,
+  "endpoint_checks": 320,
+  "mix_checks": 56,
+  "family_refinement_checks": 4480,
+  "reaction_records": 29392,
+  "max_abs_inventory_residual": 1.501391229657284e-9,
+  "max_error_to_tolerance": 0.007069324363846757,
+  "max_energy_residual": 3.7921721166540264e-7,
+  "max_family_partition_discrepancy": 5.963111948670274e-19,
+  "max_refinement_error_to_tolerance": 0.017513501912010333
+}
