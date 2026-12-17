@@ -1,0 +1,27 @@
+{
+  "source_commit": "0f1bca904de8c4150405392f81870effc2c9aa21",
+  "run_id": 50034575824,
+  "artifact_id": 17107609355,
+  "archive_sha256": "3daa2307892d4a84c71d6f8a7d6d14305170b89877a47f8a3909c2ef886cb18a",
+  "source_sha256": "4baafd2c994906930e5cebcb0d63b593b8c79b41804452514e736e1d4edc5775",
+  "gri_sha256": "06650b1e0ee0012f6903d5328b1bb218cb6007d07f8ebe375d18f24811039345",
+  "observations": 56,
+  "distinct_conditions": 47,
+  "passed": 56,
+  "domain_checks": 6,
+  "T_K_range": [
+    297,
+    404
+  ],
+  "pressure_atm": [
+    1,
+    5,
+    10
+  ],
+  "phi_range": [
+    0.6,
+    1.2
+  ],
+  "max_grid_refinement_delta": 0.013023536549942965,
+  "max_domain_delta_rounded": 0.00231
+}

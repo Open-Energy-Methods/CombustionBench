@@ -1,6 +1,6 @@
 # v0.4-A — independent experimental flame-speed assessment
 
-Status: implementation pending numerical verification. This phase compares against measurements, unlike the earlier numerical model comparisons.
+Status: completed numerical comparison against external measurements; no fitted parameters. This phase compares against measurements, unlike the earlier numerical model comparisons.
 
 ## Selected source
 
@@ -15,6 +15,19 @@ Calculate GRI-Mech 3.0 freely propagating methane-air flames at the exact record
 ## Claim boundary
 
 This is external experimental assessment of the GRI laminar burning velocity submodel, not validation of the PSR/PFR, quench, extinction, nitrogen chemistry, CRECK or engine emissions. Experimental data predate the study, but may overlap the kinetic mechanism's historical development or earlier literature checks, so strict held-out status relative to mechanism development is not asserted. Pure methane is a first controlled test; it does not validate H2 blend predictions. The upper-pressure cases are sensitivity assessment, not an extension of a mechanism's validated domain. The GRI/CRECK homogeneous reactor conversion has no transport data; a separate transport-enabled CRECK conversion must be verified before an equivalent flame comparison.
+
+## Verified numerical evidence
+
+[Successful experimental workflow](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/50034575824), source commit `0f1bca904de8c4150405392f81870effc2c9aa21`; [artifact](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/50034575824/artifacts/17107609355). Archive CRC checked; SHA-256 `3daa2307892d4a84c71d6f8a7d6d14305170b89877a47f8a3909c2ef886cb18a`. All 56 observations passed the numerical gates, including six selected domain checks. There are 47 distinct (phi, T, pressure) tuples, with repeated conditions retained as separate source observations. These are observation-weighted descriptive errors, not independent samples for inference. Actual conditions: 297–404 K, 1/5/10 atm, phi 0.6–1.2. Maximum coarse/fine speed change 1.30235%, maximum wider-domain change 0.2310%.
+
+| Scope | n | RMSE (cm/s) | MAE (cm/s) | bias (cm/s) | MAPE (%) |
+|---|---:|---:|---:|---:|---:|
+| Pooled | 56 | 2.0422 | 1.5980 | +0.0109 | 6.9212 |
+| 1 atm | 20 | 2.3622 | 1.7728 | +1.2943 | 4.4248 |
+| 5 atm | 18 | 2.0571 | 1.7416 | -0.5778 | 8.8530 |
+| 10 atm | 18 | 1.5948 | 1.2603 | -0.8263 | 7.7630 |
+
+The pooled near-zero bias masks opposite mean biases at atmospheric and elevated pressure. The largest absolute relative error is 19.3645%. The source uncertainty semantics remain unresolved. No statistical confidence or universal accuracy claim follows. This is measured-data assessment of the methane flame-speed submodel only. See [source audit](experimental-source-audit-v0.4.md) for subsequent experimental datasets.
 
 ## Next experimental candidates (not yet executed)
 
