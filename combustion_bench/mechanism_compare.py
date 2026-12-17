@@ -17,7 +17,7 @@ def preflight(mech):
     if g.thermo_model!="ideal-gas":raise ValueError("Ideal gas mechanism required")
     return dict(mechanism_source=g.source,phase=g.name,n_species=g.n_species,n_reactions=g.n_reactions,min_thermo_K=g.min_temp,max_thermo_K=g.max_temp)
 
-def primary_for(mech,h2,phi,p_bar,T_in_K=700.,psr_ms=2.,pfr_ms=10.):
+def primary_for(mech,h2,phi,p_bar,T_in_K=700.,psr_ms=2.,pfr_ms=10.,*,return_stages=False):
     """Same actual-inventory PSR and adiabatic PFR; fresh state per mechanism."""
     if not all(math.isfinite(x) and x>0 for x in (phi,p_bar,T_in_K,psr_ms,pfr_ms)):raise ValueError("Invalid primary inputs")
     u=make_unburnt(h2,phi,T_in_K,p_bar*1e5,mech=str(mech))
@@ -45,6 +45,7 @@ def primary_for(mech,h2,phi,p_bar,T_in_K=700.,psr_ms=2.,pfr_ms=10.):
     if max(pfr_h,pfr_e)>1e-5:raise RuntimeError("Primary PFR closure failure")
     info=dict(T_equilibrium_K=float(hot.T),T_psr_K=float(psr.T),T_primary_K=float(end.T),actual_psr_ms=tau,psr_mass_residual=mass_err,psr_flow_residual=flow_err,psr_enthalpy_residual=h_err,psr_element_residual=elem_err,pfr_enthalpy_residual=pfr_h,pfr_element_residual=pfr_e,equilibrium_enthalpy_residual=eq_h)
     info.update({"primary_"+k:v for k,v in pollutant_metrics(end,1.).items()})
+    if return_stages:return end,info,copy_state(u),copy_state(psr)
     return end,info
 
 def safe_ratio(numerator,denominator,floor=1e-12):

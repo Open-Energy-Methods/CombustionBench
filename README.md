@@ -28,9 +28,13 @@ A separate [dilution and finite-rate cooling study](docs/quench-v0.2b.md) introd
 
 The [reaction-budget study](docs/reaction-budget-v0.3a.md) integrates signed reaction contributions for CO, NO, NO2, OH and molar NO+NO2, with separate gross production/destruction, inventory closure, quadrature refinement and endpoint reproduction. It traces 12 selected v0.2-B trajectories and identifies the CO+OH pathway. [Reaction-budget CI](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49940026966) passed 9 tests and the [full regression](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49940026949) passed 41. All 180 inventory closure checks and 144 previous-model endpoint checks passed. GRI-Mech reaction CO + OH <=> CO2 + H accounts for 99.43–99.82% of net CO removal across the 36 selected checkpoints. This is signed reaction attribution, not causal sensitivity. See the [verified evidence](docs/reaction-budget-v0.3a.md#verified-numerical-evidence).
 
-## v0.3-B: alternative kinetic mechanisms (recovery pending verification)
+## Verified v0.3-B: alternative kinetic mechanisms
 
-The [matched mechanism-comparison study](docs/mechanism-compare-v0.3b.md) initially attempted a Glarborg 2018 third-party YAML conversion, which failed Cantera PLOG validation. The [source audit](docs/mechanism-source-audit.md) preserves the failed run and exact source identity. The explicitly revised comparator is the author-distributed CRECK159 mechanism, pinned to an immutable upstream commit and checked against both original CHEMKIN blob hashes before strict conversion. No rates were changed. The matched numerical protocol remains unchanged; source preflight and comparison results are pending.
+The [matched mechanism-comparison study](docs/mechanism-compare-v0.3b.md) initially attempted a Glarborg 2018 third-party YAML conversion, which failed Cantera PLOG validation. The [source audit](docs/mechanism-source-audit.md) preserves the failed run and exact source identity. The explicitly revised comparator is the author-distributed CRECK159 mechanism, pinned to an immutable upstream commit and checked against both original CHEMKIN blob hashes before strict conversion. No rates were changed. The [revised CRECK workflow](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49952865498) passed strict conversion, nine tests, 288 numerical observations and 720 baseline checks. Both mechanisms agree in sign for all 72 hydrogen and 96 cooling comparisons of molar NO+NO2, but the median CRECK/GRI NO2 inventory ratios are 1.332 at 5 bar and 1.275 at 20 bar. See the verified comparison for scope and provenance.
+
+## v0.3-C: stage-resolved nitrogen chemistry (verification pending)
+
+The [nitrogen budget](docs/nitrogen-budget-v0.3c.md) separates PSR, PFR and post-dilution cooling contributions, accounting for nitrogen atoms in N2, NO, NO2, N2O and all other nitrogen-bearing species. Named reaction families distinguish NO/NO2 exchange from net transfer across the combined NO+NO2 boundary. No new numerical findings before verification.
 
 ## Scope and limitations
 GRI-Mech 3.0 at 20 bar exceeds its commonly stated pressure range. Treat trends as indicative rather than validated engine predictions. The original studies report NO only; v0.2-B additionally tracks NO2 and the molar NO+NO2 sum as exploratory diagnostics. Dry concentrations and reference-O2 corrections are numerical outputs, not regulatory measurements; the original v0.1/v0.2-A model has no dilution/quench zone or heat loss; no detailed mixing, thermoacoustics, or engine measurements. The PSR nominal residence time uses inlet density, not the actual hot reactor mass divided by mass flow. Extinction is an idealised hot-start temperature criterion and not an engine blowout limit. The Fortran transcription is not cross-executed against the Fortran build. No industrial test or tuning claims.
@@ -49,5 +53,7 @@ python scripts/plot_reaction_budget.py
 python scripts/fetch_alternative_mechanism.py
 python scripts/run_mechanism_compare.py
 python scripts/plot_mechanism_compare.py
+python scripts/run_nitrogen_budget.py
+python scripts/plot_nitrogen_budget.py
 python -m pytest -q
 ```

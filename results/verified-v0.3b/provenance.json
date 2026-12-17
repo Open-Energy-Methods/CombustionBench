@@ -1,0 +1,21 @@
+{
+  "source_commit": "532d710d18bceaf41f1df8bed36428115b0ebeb0",
+  "run_id": 49952865498,
+  "artifact_id": 17071325396,
+  "archive_sha256": "96fa3a51b61f1786d5078208f0cd051aa5433fd118ce1e630052c19a9c859503",
+  "mechanism": "CRECK159",
+  "upstream_revision": "640d5b492d849e33c08bfbbd9d3de25dd074c9a4",
+  "kinetics_sha256": "edb943704aff0c1996760e63cbc4c842fb32f6ebab8e4e92b5c6c52e20ca4479",
+  "thermo_sha256": "c85f93b6e86487238428be35d4184045f536ca2bccab251607f1a1848c2175cc",
+  "converted_yaml_sha256": "30a9e073ab0922e3474742c05b40fec6b8fcfd7608aa08ad7a5b77ddb8529d0a",
+  "cantera": "3.2.0",
+  "species": 159,
+  "reactions": 2459,
+  "tests_passed": 9,
+  "rate_probes": 10,
+  "sweep_rows": 288,
+  "mechanism_pairs": 144,
+  "baseline_checks": 720,
+  "warning_count": 0,
+  "max_energy_residual": 0.000005462463360327758
+}
