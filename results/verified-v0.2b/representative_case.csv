@@ -1,0 +1,4 @@
+pressure_bar,h2_vol_pct,phi_primary,air_mass_per_primary,quench_ms,specific_conductance_kW_per_kg_K,exit_T_K,exit_CO_ppmvd,exit_CO_mol_per_kg_primary,mixed_CO_mol_per_kg_primary,exit_NOx_mol_per_kg_primary,heat_removed_J_per_kg_mixed
+20,0,0.55,0.25,5,0,1687.274997,1.904609203,7.678071942e-5,0.0007768699948,0.0007211381189,0
+20,0,0.55,0.25,5,100,1375.457943,0.07092348433,2.858862372e-6,0.0007768699948,0.0007164254282,411208.3946
+20,0,0.55,0.25,5,500,832.9360067,0.4500046391,1.813911407e-5,0.0007768699948,0.0007157365339,1086765.79

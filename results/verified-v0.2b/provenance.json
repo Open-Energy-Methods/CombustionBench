@@ -1,0 +1,43 @@
+{
+  "source_commit": "f6d9a5cbba36877ecc8c967287bbfa474e99d649",
+  "workflow_run": 49933714611,
+  "artifact_id": 17060718590,
+  "archive_sha256": "4de83bbab8e24585a315d73d27c8b78c22357b60bae9214befe16f131cccb8e1",
+  "python": "3.12.16",
+  "cantera": "3.2.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "mechanism": "gri30.yaml",
+  "network_rows": 324,
+  "paired_rows": 216,
+  "primary_states": 12,
+  "parcel_integrations": 108,
+  "refinement_rows": 9,
+  "quench_tests_passed": 10,
+  "full_regression_tests_passed": 32,
+  "checks": {
+    "mass_residual": 1.6183767678063755e-16,
+    "element_residual": 5.773159728050814e-15,
+    "pressure_residual": 3.492459654806309e-16,
+    "energy_residual_scaled": 0.00002136512921402548,
+    "mix_element_residual": 3.3306690738754696e-16,
+    "mix_enthalpy_residual_scaled": 9.023802733239305e-9,
+    "mix_species_residual": 4.440892098500626e-16,
+    "CO_mix_delta_mol_per_kg_primary": 1.734723475976807e-18,
+    "NOx_mix_delta_mol_per_kg_primary": 8.673617379884035e-19
+  },
+  "source_sha256": "f316563076cbdb3282e825483cb006a513e220b73fc6e6ad9497b944949c5a31",
+  "artifact_file_sha256": {
+    "results/quench/paired_cooling.csv": "254419ad968f6b59ba8443cb6359cda1dd7271ae27c0ab30c8aefda6b4031b21",
+    "results/quench/quadrature_refinement.csv": "2d46a9a75d006f8bf781b95a24f69434baee9a172892b747e02f0f0faaa4076e",
+    "results/quench/manifest.json": "6f52c3a8a187de0d2777034c1518c71175041e109d6dceb58bf7a6e1f5605858",
+    "results/quench/quench_sweep.csv": "a84bd3716a644ae9d5f8b6d76288c6e06e73dd90715bf6acadfb39d9eac4948e",
+    "figures/quench/co_inventory_20bar.png": "d934d126e6bfd6ab2f07ae77490c86e60309bb9d2fe69ff29dde6fe8ff0fa162",
+    "figures/quench/co_inventory_5bar.png": "659eaf2a4164d392863de8f46fc3c806a7de5f518f5314027b674bb5e3513a20",
+    "figures/quench/nox_inventory_20bar.png": "5c11803764db62f82ed11c1d1433ebc5c2a88b403fc238f8cb6e8be7d082f317",
+    "figures/quench/nox_inventory_5bar.png": "35784377ae665e5a1dd2a739054dd9e642b7ac974ea8336f7d5dc0d99ab1fe89",
+    "figures/quench/temperature_20bar.png": "4d00dcd455a095eb194460f703dff3acd367206a2782ef67442983eb80266fa3",
+    "figures/quench/temperature_5bar.png": "dca1663e77aab1e98ea6d6005fde8bf1c4db44853c78c962407e8c1c34905e7e"
+  },
+  "notes": "Derived summary CSVs contain rounded numerical values; full original files live in CI artifact."
+}

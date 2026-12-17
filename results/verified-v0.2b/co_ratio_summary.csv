@@ -1,0 +1,5 @@
+pressure_bar,specific_conductance_kW_per_kg_K,n_paired_observations,min_ratio,median_ratio,max_ratio,n_ratio_above_one,n_ratio_below_one
+5,100,54,0.001400,0.605667,9.842940,18,36
+5,500,54,0.020003,1.044680,29.263935,28,26
+20,100,54,0.000295,0.134190,6.332915,12,42
+20,500,54,0.003828,0.228838,27.043242,24,30
