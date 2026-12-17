@@ -1,0 +1,26 @@
+name: Provisional hydrogen flame-speed and transport assessment
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  hydrogen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_hydrogen_experiment.py
+      - run: python scripts/run_hydrogen_experiment.py
+      - run: python scripts/plot_hydrogen_experiment.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hydrogen-secondary-benchmark
+          path: |
+            results/hydrogen_experiment/
+            figures/hydrogen_experiment/
+          if-no-files-found: warn

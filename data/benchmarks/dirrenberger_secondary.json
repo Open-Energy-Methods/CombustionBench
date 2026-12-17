@@ -1,0 +1,20 @@
+{
+  "dataset": "Dirrenberger2011_via_Gerasimov2023_Table4",
+  "original_reference_doi": "10.1021/ef200707h",
+  "secondary_reference_doi": "10.3390/en16227489",
+  "secondary_table": 4,
+  "pdf_page": 10,
+  "secondary_pdf_sha256": "c33c029ba0ddd3ab6c6604678c10fed82a03bcf27ec6d5844127c9772650030a",
+  "license_of_secondary_article": "CC BY 4.0",
+  "data_type": "nine literature experimental values transcribed from secondary table, not digitized or author-model outputs",
+  "method": "heat flux",
+  "pressure_context": "atmospheric pressure reported by secondary paper and original abstract",
+  "nominal_assumed_pressure_Pa": 101325,
+  "nominal_assumed_temperature_K": 298,
+  "condition_status": "provisional: exact original table conditions and uncertainty not verified; bracket 100000 Pa and 300 K separately",
+  "uncertainty": null,
+  "composition_status": "H2 percentage as printed, including rounded 67%; air model 21/79 O2/N2",
+  "overlap_policy": "do not pool these data with any later compilation of same original observations without matching source identifiers",
+  "source_url": "https://doi.org/10.3390/en16227489",
+  "notes": "Only factual numeric observations from the experimental column of Table 4 are included. No model values or article PDF redistributed."
+}

@@ -46,6 +46,10 @@ The [experimental protocol](docs/experimental-assessment-v0.4a.md) acquires the 
 
 The [experimental source audit](docs/experimental-source-audit-v0.4.md) reviews the next three published studies and identifies the required data supplements for H2/air flame speed and CO/speciation. These subsequent benchmarks are not yet executed.
 
+## v0.4-B1: provisional hydrogen flame-speed and transport assessment
+
+The [secondary-table study](docs/experimental-hydrogen-v0.4b.md) uses nine experimental values attributed to Dirrenberger (2011), as tabulated by Gerasimov (2023). Exact original temperature and pressure convention are unresolved; nominal 298 K / 1 atm and separate input brackets are explicit assumptions. Compare mixture-averaged, multicomponent and multicomponent with thermal diffusion at 30/50/67 vol% H2. The 45-case numerical campaign is pending verification; no experimental-accuracy claim. The larger Eckart and Gerasimov supplements are still required.
+
 ## Scope and limitations
 GRI-Mech 3.0 at 20 bar exceeds its commonly stated pressure range. Treat trends as indicative rather than validated engine predictions. The original studies report NO only; v0.2-B additionally tracks NO2 and the molar NO+NO2 sum as exploratory diagnostics. Dry concentrations and reference-O2 corrections are numerical outputs, not regulatory measurements; the original v0.1/v0.2-A model has no dilution/quench zone or heat loss; no detailed mixing, thermoacoustics, or engine measurements. The PSR nominal residence time uses inlet density, not the actual hot reactor mass divided by mass flow. Extinction is an idealised hot-start temperature criterion and not an engine blowout limit. The Fortran transcription is not cross-executed against the Fortran build. No industrial test or tuning claims.
 
@@ -69,5 +73,7 @@ python scripts/run_rate_sensitivity.py
 python scripts/plot_rate_sensitivity.py
 python scripts/run_experimental_flame.py
 python scripts/plot_experimental_flame.py
+python scripts/run_hydrogen_experiment.py
+python scripts/plot_hydrogen_experiment.py
 python -m pytest -q
 ```
