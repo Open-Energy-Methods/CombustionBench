@@ -1,0 +1,25 @@
+name: Alternative kinetic mechanism comparison
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_mechanism_compare.py
+      - run: python scripts/fetch_alternative_mechanism.py
+      - run: python scripts/run_mechanism_compare.py
+      - run: python scripts/plot_mechanism_compare.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mechanism-comparison
+          path: |
+            results/mechanism_compare/
+            figures/mechanism_compare/
+            data/mechanisms/source.json

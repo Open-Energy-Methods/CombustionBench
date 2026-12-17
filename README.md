@@ -24,9 +24,13 @@ At 20 bar, nominal 2 ms corresponds to actual inventory residence times of 0.709
 
 A separate [dilution and finite-rate cooling study](docs/quench-v0.2b.md) introduces frozen air mixing, a constant-pressure reacting parcel with wall heat loss, and paired adiabatic controls. Pollutant inventory per kg primary products is tracked separately from concentration. [Quench CI](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49933714611) passed 10 tests with warnings treated as errors; [full regression CI](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49933714758) passed 32 tests. All 324 output rows, 216 matched cooling comparisons and nine refinement rows were inspected. The maximum scaled parcel-energy residual was 2.14e-5. Relative to matched adiabatic controls, 134 cooled observations retained less CO and 82 retained more; all retained less CO than their own initial mixed inventory. The cooling effect is therefore not universally monotonic. See the [verified results report](docs/quench-v0.2b.md#verified-results) and [machine-readable summary](results/verified-v0.2b/co_ratio_summary.csv). The previous adiabatic studies remain unchanged.
 
-## v0.3-A: reaction-resolved quench budget (verification pending)
+## Verified v0.3-A: reaction-resolved quench budget
 
-The [reaction-budget study](docs/reaction-budget-v0.3a.md) integrates signed reaction contributions for CO, NO, NO2, OH and molar NO+NO2, with separate gross production/destruction, inventory closure, quadrature refinement and endpoint reproduction. It traces 12 selected v0.2-B trajectories and identifies the CO+OH pathway. No new kinetic attribution is claimed until numerical verification.
+The [reaction-budget study](docs/reaction-budget-v0.3a.md) integrates signed reaction contributions for CO, NO, NO2, OH and molar NO+NO2, with separate gross production/destruction, inventory closure, quadrature refinement and endpoint reproduction. It traces 12 selected v0.2-B trajectories and identifies the CO+OH pathway. [Reaction-budget CI](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49940026966) passed 9 tests and the [full regression](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49940026949) passed 41. All 180 inventory closure checks and 144 previous-model endpoint checks passed. GRI-Mech reaction CO + OH <=> CO2 + H accounts for 99.43–99.82% of net CO removal across the 36 selected checkpoints. This is signed reaction attribution, not causal sensitivity. See the [verified evidence](docs/reaction-budget-v0.3a.md#verified-numerical-evidence).
+
+## v0.3-B: alternative kinetic mechanisms (verification pending)
+
+The [matched mechanism-comparison study](docs/mechanism-compare-v0.3b.md) compares GRI-Mech 3.0 with a publicly available third-party YAML conversion of the Glarborg 2018 mechanism. It records exact upstream revision and file hash, generates independent primary states within each mechanism and compares CO, NO, NO2 and molar NO+NO2 across pressure, dilution, cooling and hydrogen conditions. First-run retrieval and numerical verification are pending.
 
 ## Scope and limitations
 GRI-Mech 3.0 at 20 bar exceeds its commonly stated pressure range. Treat trends as indicative rather than validated engine predictions. The original studies report NO only; v0.2-B additionally tracks NO2 and the molar NO+NO2 sum as exploratory diagnostics. Dry concentrations and reference-O2 corrections are numerical outputs, not regulatory measurements; the original v0.1/v0.2-A model has no dilution/quench zone or heat loss; no detailed mixing, thermoacoustics, or engine measurements. The PSR nominal residence time uses inlet density, not the actual hot reactor mass divided by mass flow. Extinction is an idealised hot-start temperature criterion and not an engine blowout limit. The Fortran transcription is not cross-executed against the Fortran build. No industrial test or tuning claims.
@@ -42,5 +46,8 @@ python scripts/run_quench.py
 python scripts/plot_quench.py
 python scripts/run_reaction_budget.py
 python scripts/plot_reaction_budget.py
+python scripts/fetch_alternative_mechanism.py
+python scripts/run_mechanism_compare.py
+python scripts/plot_mechanism_compare.py
 python -m pytest -q
 ```

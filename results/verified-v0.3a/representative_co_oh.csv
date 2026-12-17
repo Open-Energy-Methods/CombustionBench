@@ -1,0 +1,4 @@
+specific_conductance_kW_per_kg_K,T_K,OH_mole_fraction,CO_OH_signed_fraction_of_net_CO_removal,CO_equilibrium_mol_per_kg_primary
+0,1687.275,1.267901e-4,0.994387,7.712334e-5
+100,1375.458,1.143948e-5,0.994545,8.286548e-7
+500,832.936,3.876864e-7,0.995141,8.587493e-14

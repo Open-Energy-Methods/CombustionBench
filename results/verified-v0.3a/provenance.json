@@ -1,0 +1,20 @@
+{
+  "source_commit": "4205cb8de2ac40a98752fce2262054807b146fe2",
+  "run_id": 49940026966,
+  "artifact_id": 17064871764,
+  "archive_sha256": "82b8f325788b71c2fce2f4e0a4e9319efe22c4c6485f43c1a0dd70bc16e4beed",
+  "source_sha256": "a69c93f1a108e30632afad7061a95554b47d5a3443468bc7c2b4b802d0b0b3c0",
+  "cantera": "3.2.0",
+  "mechanism": "gri30.yaml",
+  "tests": 9,
+  "full_regression_tests": 41,
+  "closure_rows": 180,
+  "endpoint_checks": 144,
+  "reaction_records": 8820,
+  "max_scaled_closure": 0.000021173497578248503,
+  "max_abs_closure": 1.9468221891180693e-7,
+  "max_energy_residual": 3.895802345145777e-7,
+  "max_refinement_scaled_delta": 0.00006432209929146841,
+  "max_baseline_temperature_delta_K": 0.000008558824447391089,
+  "notes": "Downloaded artifact CRC verified; rounded result summary only in repository."
+}

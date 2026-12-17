@@ -1,6 +1,6 @@
 # v0.3-A — reaction-resolved quench budget
 
-Status: implementation pending numerical verification. The existing verified v0.2-B results are unchanged.
+Status: verified numerical execution and artifact audit. The existing verified v0.2-B results are unchanged.
 
 ## Question
 Which individual elementary reactions account for the difference in CO inventory between cooling cases? How do OH abundance, reversible CO chemistry, equilibrium CO and NO/NO2 inventories evolve? Attribution is not a kinetic sensitivity or causal intervention study.
@@ -23,5 +23,40 @@ python scripts/plot_reaction_budget.py
 ```
 Full reaction budgets, ranked contributions, CO+OH budget, refinement, trace, equilibrium snapshots, endpoint checks and manifest go to results/reaction_budget; figures to figures/reaction_budget.
 
+## Verified numerical evidence
+
+Source commit `4205cb8de2ac40a98752fce2262054807b146fe2`. [Successful reaction-budget CI](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49940026966), [full artifact](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49940026966/artifacts/17064871764), [full regression](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/49940026949). Nine new tests passed with warnings treated as errors; 41 tests passed in the full regression. The quench and residence regressions also passed. All 12 primary trajectories and 12 sampling-refinement trajectories completed. Downloaded archive SHA-256: 82b8f325788b71c2fce2f4e0a4e9319efe22c4c6485f43c1a0dd70bc16e4beed.
+
+| Check | Result |
+|---|---:|
+| Integrated budget closure rows passing | 180/180 |
+| Previous-model endpoint checks | 144/144 |
+| Reaction contribution records | 8,820 |
+| Maximum scaled inventory closure residual | 2.11735e-5 |
+| Maximum absolute inventory closure residual (mol/kg primary) | 1.94682e-7 |
+| Maximum coarse/fine scaled net-budget difference | 6.43221e-5 |
+| Maximum scaled parcel energy residual | 3.89580e-7 |
+| Maximum temperature discrepancy from v0.2-B (K) | 8.55882e-6 |
+
+The independently reconstructed sum of stored per-reaction net contributions differs from the stored integrated budget by at most 5.42e-16 mol/kg primary.
+
+### CO oxidation
+
+GRI-Mech reaction index 98 (zero-based), CO + OH <=> CO2 + H, accounts for 99.4337–99.8208% of the net CO inventory reduction across the 36 selected endpoint budgets. This is signed net attribution, not an uncertainty interval or a reaction sensitivity. Other reactions contribute the remainder. For the representative methane case (20 bar, primary phi 0.55, air ratio 0.25, 5 ms):
+
+| Specific conductance (kW/kg/K) | Temperature (K) | OH mole fraction | CO+OH fraction of net CO removal | Equilibrium CO (mol/kg primary) |
+|---|---:|---:|---:|---:|
+| 0 | 1687.275 | 1.267901e-4 | 0.994387 | 7.712334e-5 |
+| 100 | 1375.458 | 1.143948e-5 | 0.994545 | 8.286548e-7 |
+| 500 | 832.936 | 3.876864e-7 | 0.995141 | 8.587493e-14 |
+
+The intermediate cooling state has a reduced equilibrium CO reference while retaining some OH. Under strong cooling the OH abundance is much lower and actual CO is far above its fixed-temperature equilibrium reference. These diagnostics are consistent with kinetically inhibited approach to equilibrium. They do not establish that OH abundance alone causes the difference; reaction-rate intervention and alternative mechanisms are distinct tests.
+
+### NO2 pathways
+
+In the selected lean H2 case (5 bar, 30 vol% H2, primary phi 0.45, air ratio 0.5, 500 kW/kg/K, 20 ms), the largest signed integrated NO2 contributions include HO2 + NO <=> NO2 + OH (+2.555705e-5 mol/kg primary), NO + O + M <=> NO2 + M (+8.351552e-6), NO2 + O <=> NO + O2 (-4.378644e-6) and H + NO2 <=> NO + OH (-3.375605e-7). This is one selected trajectory, not a universal ranking. These conversions do not directly change the molar NO+NO2 sum when the reaction simply transfers between NO and NO2.
+
+The full 17-file artifact contains nine output files and eight figures. Rounded summary and provenance are committed under results/verified-v0.3a/. The complete raw output remains in the CI artifact, subject to retention.
+
 ## Limits
-No mechanism perturbation, flame geometry, finite-rate turbulent mixing, experimental validation, or engine emissions calibration. GRI-Mech 3.0 at 20 bar remains an extrapolative model. Gross fluxes may be large near equilibrium despite small net fluxes. No claim that OH concentration alone explains the CO outcome. Selected trajectories are exploratory post-result diagnostics, not independent validation. No numerical conclusions before CI verification.
+No mechanism perturbation, flame geometry, finite-rate turbulent mixing, experimental validation, or engine emissions calibration. GRI-Mech 3.0 at 20 bar remains an extrapolative model. Gross fluxes may be large near equilibrium despite small net fluxes. No claim that OH concentration alone explains the CO outcome. Selected trajectories are exploratory post-result diagnostics, not independent validation. The above numerical conclusions apply only to the investigated GRI-Mech trajectories.
