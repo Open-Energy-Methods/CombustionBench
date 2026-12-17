@@ -48,10 +48,10 @@ def main(policy):
         m.update(original_source=src,transport_url=url,transport_sha256=verify_blob(raw,TRANSPORT_BLOB,TRANSPORT_BYTES));save()
         (cache/TRANSPORT).write_bytes(raw)
         ref=ct.Solution(str((cache/"CRECK159.yaml").resolve()))
-        selected,audit,summary=select_transport(raw.decode("ascii"),ref.species_names,policy)
+        selected,audit,summary=select_transport(raw.decode("latin-1"),ref.species_names,policy)
         if (summary["required_species"],summary["required_with_duplicates"],summary["required_with_conflicts"])!=(159,106,21):raise RuntimeError("Unexpected pinned-source duplicate audit")
         table=cache/f"CRECK159_transport_{policy}.tran"
-        table.write_bytes(selected.encode("ascii"))
+        table.write_bytes(selected.encode("latin-1"))
         write_audit(out/"selection_audit.csv",audit)
         m.update(selection_summary=summary,selected_table_sha256=hashlib.sha256(table.read_bytes()).hexdigest());save()
         target=cache/f"CRECK159_transport_{policy}.yaml"

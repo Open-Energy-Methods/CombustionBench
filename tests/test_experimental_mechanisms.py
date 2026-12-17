@@ -47,3 +47,10 @@ def test_transport_equivalent_numeric_duplicates():
 def test_transport_reject_bad_inputs(raw,species,policy):
     from combustion_bench.transport_audit import select_transport
     with pytest.raises(ValueError):select_transport(raw,species,policy)
+
+
+def test_source_comment_encoding():
+    from combustion_bench.transport_audit import select_transport
+    raw=b"A 1 100 3 0 0 1 ! comment \xe8\n"
+    selected,_,_=select_transport(raw.decode("latin-1"),["A"],"first")
+    assert selected.encode("latin-1")==raw
