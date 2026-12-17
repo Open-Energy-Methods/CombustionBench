@@ -13,13 +13,15 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m pytest -q -W error tests/test_mechanism_compare.py
-      - run: python scripts/fetch_alternative_mechanism.py
+      - name: Acquire pinned source and strictly validate
+        run: python scripts/fetch_alternative_mechanism.py
       - run: python scripts/run_mechanism_compare.py
       - run: python scripts/plot_mechanism_compare.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: mechanism-comparison
           path: |
             results/mechanism_compare/
             figures/mechanism_compare/
-            data/mechanisms/source.json
+          if-no-files-found: warn

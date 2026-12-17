@@ -1,4 +1,4 @@
-"""v0.3-B matched GRI-Mech 3.0 vs Glarborg conversion, fail closed."""
+"""v0.3-B matched GRI-Mech 3.0 vs CRECK159, fail closed."""
 import sys,itertools,json,platform,hashlib,warnings
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
@@ -10,11 +10,12 @@ from combustion_bench.quench import primary_state,study_case
 
 def main():
     out=ROOT/"results"/"mechanism_compare";out.mkdir(parents=True,exist_ok=True)
-    alt=ROOT/"data/mechanisms/Glarborg.yaml";src=json.loads((alt.parent/"source.json").read_text())
+    alt=ROOT/"data/mechanisms/CRECK159.yaml";src=json.loads((alt.parent/"source.json").read_text())
+    if src.get("status")!="preflight_passed" or src.get("label")!="CRECK159":raise RuntimeError("CRECK source preflight not accepted")
     if hashlib.sha256(alt.read_bytes()).hexdigest()!=src["sha256"]:raise RuntimeError("Alternate mechanism integrity failure")
     gri=next((Path(d)/"gri30.yaml" for d in ct.get_data_directories() if (Path(d)/"gri30.yaml").is_file()),None)
     if gri is None:raise RuntimeError("Missing GRI mechanism source file")
-    mechanisms={"GRI30":str(gri.resolve()),"Glarborg2018_conversion":str(alt.resolve())}
+    mechanisms={"GRI30":str(gri.resolve()),"CRECK159":str(alt.resolve())}
     rows=[];primary_rows=[];baseline=[];metadata={}
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("once")
@@ -41,12 +42,12 @@ def main():
     assert len(d)==288 and len(pr)==16 and len(baseline)==720 and not d.duplicated(["mechanism",*keys]).any()
     assert np.isfinite(d[list(MEASURES)].to_numpy()).all()
     assert np.isfinite(pr[["T_equilibrium_K","T_psr_K","T_primary_K"]].to_numpy()).all()
-    m=d[d.mechanism=="GRI30"][keys+list(MEASURES)].merge(d[d.mechanism!="GRI30"][keys+list(MEASURES)],on=keys,validate="one_to_one",suffixes=("_GRI30","_Glarborg"))
+    m=d[d.mechanism=="GRI30"][keys+list(MEASURES)].merge(d[d.mechanism!="GRI30"][keys+list(MEASURES)],on=keys,validate="one_to_one",suffixes=("_GRI30","_CRECK159"))
     assert len(m)==144
     for k in MEASURES:
-        m[k+"_delta"]=m[k+"_Glarborg"]-m[k+"_GRI30"]
+        m[k+"_delta"]=m[k+"_CRECK159"]-m[k+"_GRI30"]
         if k!="exit_T_K":
-            m[k+"_ratio"]=[safe_ratio(n,b) for n,b in zip(m[k+"_Glarborg"],m[k+"_GRI30"])]
+            m[k+"_ratio"]=[safe_ratio(n,b) for n,b in zip(m[k+"_CRECK159"],m[k+"_GRI30"])]
     # Matched hydrogen response and cooling response: compare within mechanism first.
     hb=[k for k in keys if k!="h2_vol_pct"]
     hyd=d[d.h2_vol_pct==0][["mechanism",*hb,*MEASURES]].merge(d[d.h2_vol_pct==30][["mechanism",*hb,*MEASURES]],on=["mechanism",*hb],validate="one_to_one",suffixes=("_CH4","_H2"))
@@ -65,7 +66,7 @@ def main():
         for k in MEASURES:
             x=frame.pivot(index=ks,columns="mechanism",values=k+"_delta").reset_index()
             tol=1e-4 if k=="exit_T_K" else 1e-10
-            a=np.where(abs(x.GRI30)<=tol,0,np.sign(x.GRI30));b=np.where(abs(x.Glarborg2018_conversion)<=tol,0,np.sign(x.Glarborg2018_conversion))
+            a=np.where(abs(x.GRI30)<=tol,0,np.sign(x.GRI30));b=np.where(abs(x.CRECK159)<=tol,0,np.sign(x.CRECK159))
             x["agree"]=a==b
             for pressure,g in x.groupby("p_bar"):signs.append(dict(response=name,field=k,p_bar=pressure,n=len(g),sign_agreement=int(g.agree.sum()),deadband=tol))
     pd.DataFrame(signs).to_csv(out/"sign_agreement.csv",index=False)

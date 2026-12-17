@@ -38,3 +38,19 @@ def test_gri_quench_reproduction(result):
 
 def test_invalid_primary():
     with pytest.raises(ValueError):primary_for("gri30.yaml",0.,.55,0.)
+
+
+def test_pinned_source_integrity():
+    import hashlib
+    from scripts.fetch_alternative_mechanism import verify_blob,git_blob_sha,SOURCES,REVISION
+    raw=b"known source bytes"
+    digest=git_blob_sha(raw)
+    assert digest==hashlib.sha1(b"blob 18\0known source bytes").hexdigest()
+    assert verify_blob(raw,digest,len(raw))==hashlib.sha256(raw).hexdigest()
+    with pytest.raises(ValueError,match="integrity"):verify_blob(b"altered",digest,len(raw))
+    with pytest.raises(ValueError,match="integrity"):verify_blob(raw,digest,len(raw)+1)
+    assert len(REVISION)==40 and len(SOURCES)==2
+
+def test_mechanism_source_is_explicit():
+    from scripts.fetch_alternative_mechanism import LABEL,EXPECTED_SPECIES,EXPECTED_REACTIONS
+    assert (LABEL,EXPECTED_SPECIES,EXPECTED_REACTIONS)==("CRECK159",159,2459)
