@@ -1,0 +1,69 @@
+name: Gerasimov measured burner profiles
+on:
+  push:
+    paths:
+      - 'data/experiments/gerasimov/**'
+      - 'scripts/normalize_gerasimov.py'
+      - 'scripts/run_burner_profiles.py'
+      - 'scripts/aggregate_burner_profiles.py'
+      - 'tests/test_gerasimov_source.py'
+      - 'combustion_bench/burner_profiles.py'
+      - '.github/workflows/gerasimov-campaign.yml'
+  workflow_dispatch:
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_gerasimov_source.py
+  campaign:
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        case: [G2023_P1_H25_PHI08,G2023_P1_H25_PHI12,G2023_P1_H50_PHI08,G2023_P1_H50_PHI12,G2023_P1_H75_PHI08,G2023_P1_H75_PHI12,G2023_P3_H25_PHI08,G2023_P3_H25_PHI12,G2023_P3_H50_PHI08,G2023_P3_H50_PHI12,G2023_P3_H75_PHI08,G2023_P3_H75_PHI12,G2023_P5_H25_PHI08,G2023_P5_H25_PHI12,G2023_P5_H50_PHI08,G2023_P5_H50_PHI12,G2023_P5_H75_PHI08,G2023_P5_H75_PHI12]
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - run: python scripts/run_burner_profiles.py --dataset results/gerasimov_source --output results/${{ matrix.case }} --case-id ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.case }}
+          path: results/${{ matrix.case }}/
+  aggregate:
+    needs: [source,campaign]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: G2023_*
+          path: isolated
+      - run: python scripts/aggregate_burner_profiles.py --input isolated --output results/gerasimov_campaign
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gerasimov-campaign
+          path: results/gerasimov_campaign/

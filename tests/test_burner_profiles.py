@@ -71,7 +71,7 @@ def fixture_bundle(root):
         dict(case_id=c["case_id"],hab_mm=z,T_K=T,source_locator="TEST ONLY")
         for c in cases for z,T in ((0,368),(.5,1000),(2,1500))])
     write("species.csv",OBS_COLUMNS,[
-        dict(case_id=c["case_id"],hab_mm=z,species="CO",mole_fraction=x,source_locator="TEST ONLY")
+        dict(case_id=c["case_id"],hab_mm=z,species="CO",mole_fraction=x,source_locator=f"TEST ONLY {z}")
         for c in cases for z,x in ((.5,.01),(1,.02),(2,.01))])
     (root/"test-raw.txt").write_text("ARTIFICIAL UNIT TEST SOURCE")
     digest=lambda name:hashlib.sha256((root/name).read_bytes()).hexdigest()

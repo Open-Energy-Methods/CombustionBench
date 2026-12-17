@@ -46,8 +46,12 @@ def evaluate(case,mode,offset):
                 **{"extended_"+k:ext_fine[k] for k in keys})
     return status,scores,points
 
-def main(dataset,out):
+def main(dataset,out,case_id=None):
     source,cases=load_dataset(dataset)
+    if case_id is not None:
+        cases=[c for c in cases if c['case_id']==case_id]
+        if len(cases)!=1:raise ValueError(f'Unknown case id: {case_id}')
+    planned=len(cases)*len(CONFIGS)
     out=Path(out)
     # Refuse stale or partially overwritten evidence from a previous campaign.
     out.mkdir(parents=True,exist_ok=False)
@@ -65,17 +69,18 @@ def main(dataset,out):
                 pd.DataFrame(data).to_csv(out/(name+".csv"),index=False)
             print(result,flush=True)
     n_pass=sum(r["status"]=="pass" for r in status)
-    assert len(status)==72
+    assert len(status)==planned
     m=dict(source=source,cantera=ct.__version__,solver_sha256=hashlib.sha256((ROOT/"combustion_bench/burner_profiles.py").read_bytes()).hexdigest(),
-           cases=18,planned_configurations=72,planned_domain_solves=144,passed=n_pass,
+           cases=len(cases),case_ids=[c['case_id'] for c in cases],planned_configurations=planned,planned_domain_solves=2*planned,passed=n_pass,
            outlet_extension_fraction=OUTLET_EXTENSION_FRACTION,numerical_change_limit=NUMERICAL_CHANGE_LIMIT,
            unsupported_profile_groups=sum(r["status"]=="unsupported_species" for r in scores),
-           status="completed" if n_pass==72 else "incomplete",
+           status="completed" if n_pass==planned else "incomplete",
            scope="prescribed temperature; numerical pass is not experimental validation; accuracy bands descriptive only")
     (out/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
-    if n_pass!=72:raise RuntimeError("Incomplete measured profile campaign")
+    if n_pass!=planned:raise RuntimeError("Incomplete measured profile campaign")
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--dataset",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True,help="New directory for an isolated run")
-    a=p.parse_args();main(a.dataset,a.output)
+    p.add_argument("--case-id",help="Run one complete four-configuration case for matrix CI")
+    a=p.parse_args();main(a.dataset,a.output,a.case_id)

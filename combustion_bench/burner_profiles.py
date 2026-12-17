@@ -65,6 +65,8 @@ def load_dataset(root):
     raw=verified_file(root,manifest["raw_file"],manifest["raw_sha256"])
     if raw in {(root/name).resolve() for name in ("cases.csv","temperature.csv","species.csv","manifest.json")}:raise ValueError("Original supplement must be distinct from normalized files")
     inputs={k:verified_file(root,k,manifest["normalized_sha256"][k]) for k in ("cases.csv","temperature.csv","species.csv")}
+    for name in ("source_exceptions.csv","coverage.csv"):
+        if name in manifest["normalized_sha256"]:verified_file(root,name,manifest["normalized_sha256"][name])
     cases={};conditions=set()
     for r in read_csv(inputs["cases.csv"],CASE_COLUMNS):
         cid=r["case_id"];p,h,phi,mdot,T=(float(r[k]) for k in ("pressure_atm","nominal_h2_pct","nominal_phi","mass_flux_g_cm2_s","burner_T_K"))
@@ -93,7 +95,7 @@ def load_dataset(root):
         t=sorted(temp[cid]);z=np.array([r[0] for r in t]);T=np.array([r[1] for r in t])
         validate_profile(z,T,c["burner_T_K"])
         o=obs[cid]
-        if len({(r["species"],r["z_m"]) for r in o})!=len(o) or not any(r["species"]=="CO" for r in o):raise ValueError("Duplicate observation or missing CO")
+        if len({r["source_locator"] for r in o})!=len(o) or not any(r["species"]=="CO" for r in o):raise ValueError("Duplicate source cell or missing CO")
         if any(r["z_m"]>z[-1] for r in o):raise ValueError("Species point outside prescribed temperature domain")
         c.update(z_m=z,T_K=T,temperature_source_locators=[r[2] for r in t],observations=o)
     return manifest,list(cases.values())
@@ -122,6 +124,17 @@ def snapshot(flame,gas,z,T,mdot):
         raise RuntimeError(f"Numerical gate failed: mass flux={flux}, composition={closure}, fixed temperature={t_error}")
     return dict(grid_m=grid,T_K=np.array(flame.T),X=X,species_names=list(gas.species_names),mass_flux_residual=flux,composition_residual=closure,fixed_temperature_residual_K=t_error,grid_points=len(grid))
 
+def checked_snapshot(flame,gas,z,T,mdot):
+    # A converged Newton solve can still miss the independently checked raw-Y closure.
+    # Retry only on that grid, with stricter solver tolerances; never renormalize outputs.
+    try:
+        return snapshot(flame,gas,z,T,mdot)
+    except RuntimeError as err:
+        if not str(err).startswith("Numerical gate failed:"):raise
+        flame.flame.set_steady_tolerances(default=(1e-10,1e-15))
+        flame.solve(loglevel=0,auto=False,refine_grid=False)
+        return snapshot(flame,gas,z,T,mdot)
+
 def solve(case,mode="mixture_averaged",offset=0.,mechanism="gri30.yaml"):
     if mode not in MODES:raise ValueError("Unknown transport mode")
     z=np.asarray(case["z_m"]);T=shifted_temperature(z,np.asarray(case["T_K"]),offset)
@@ -131,6 +144,9 @@ def solve(case,mode="mixture_averaged",offset=0.,mechanism="gri30.yaml"):
     grid=np.unique(np.r_[np.linspace(0,z[-1],31),z])
     f=ct.BurnerFlame(gas,grid=grid);f.burner.mdot=case["mdot_kg_m2_s"]
     f.set_initial_guess()
+    # Tighten nonlinear solution tolerances instead of relaxing the composition acceptance gate.
+    f.flame.set_steady_tolerances(default=(1e-8,1e-13))
+    f.flame.set_transient_tolerances(default=(1e-6,1e-12))
     f.flame.set_fixed_temp_profile(z/z[-1],T);f.energy_enabled=False
     f.transport_model="mixture-averaged"
     f.set_refine_criteria(ratio=3.,slope=.1,curve=.2,prune=0.)
@@ -138,10 +154,10 @@ def solve(case,mode="mixture_averaged",offset=0.,mechanism="gri30.yaml"):
     model,soret=MODES[mode]
     if mode!="mixture_averaged":
         f.transport_model=model;f.soret_enabled=soret;f.solve(loglevel=0,auto=False)
-    coarse=snapshot(f,gas,z,T,case["mdot_kg_m2_s"])
+    coarse=checked_snapshot(f,gas,z,T,case["mdot_kg_m2_s"])
     f.set_refine_criteria(ratio=2.5,slope=.05,curve=.1,prune=0.)
     f.solve(loglevel=0,auto=False)
-    fine=snapshot(f,gas,z,T,case["mdot_kg_m2_s"])
+    fine=checked_snapshot(f,gas,z,T,case["mdot_kg_m2_s"])
     if f.transport_model!=model or bool(f.soret_enabled)!=soret:raise RuntimeError("Transport configuration mismatch")
     return coarse,fine
 
