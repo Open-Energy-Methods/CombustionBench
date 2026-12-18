@@ -1,0 +1,101 @@
+{
+  "planned_slots": 30,
+  "returned_manifests": 21,
+  "status_counts": {
+    "CRECK159_first": {
+      "missing_evidence": 5,
+      "numerical_gate_failed": 0,
+      "pass": 1,
+      "solver_failed": 0
+    },
+    "CRECK159_last": {
+      "missing_evidence": 4,
+      "numerical_gate_failed": 0,
+      "pass": 1,
+      "solver_failed": 1
+    },
+    "GRI30": {
+      "missing_evidence": 0,
+      "numerical_gate_failed": 1,
+      "pass": 0,
+      "solver_failed": 5
+    },
+    "RMech1": {
+      "missing_evidence": 0,
+      "numerical_gate_failed": 0,
+      "pass": 1,
+      "solver_failed": 5
+    },
+    "RMech2": {
+      "missing_evidence": 0,
+      "numerical_gate_failed": 0,
+      "pass": 1,
+      "solver_failed": 5
+    }
+  },
+  "profile_coverage_counts": {
+    "CRECK159_first": {
+      "missing_or_failed": 69,
+      "numerical_gate_failed": 0,
+      "pass": 12
+    },
+    "CRECK159_last": {
+      "missing_or_failed": 69,
+      "numerical_gate_failed": 0,
+      "pass": 12
+    },
+    "GRI30": {
+      "missing_or_failed": 69,
+      "numerical_gate_failed": 1,
+      "pass": 11
+    },
+    "RMech1": {
+      "missing_or_failed": 69,
+      "numerical_gate_failed": 0,
+      "pass": 12
+    },
+    "RMech2": {
+      "missing_or_failed": 69,
+      "numerical_gate_failed": 0,
+      "pass": 12
+    }
+  },
+  "five_way_matched_profile_groups": 11,
+  "co_five_way_cases": [
+    "G2023_P1_H25_PHI08"
+  ],
+  "co_five_way_metrics": [
+    {
+      "mechanism": "CRECK159_first",
+      "n_cases": 1,
+      "median_rmse_X": 0.0038203005025029754,
+      "median_peak_normalized_rmse": 0.11923627148321989
+    },
+    {
+      "mechanism": "CRECK159_last",
+      "n_cases": 1,
+      "median_rmse_X": 0.003818340729342623,
+      "median_peak_normalized_rmse": 0.1191751045555292
+    },
+    {
+      "mechanism": "GRI30",
+      "n_cases": 1,
+      "median_rmse_X": 0.003876301191426593,
+      "median_peak_normalized_rmse": 0.1209841217749362
+    },
+    {
+      "mechanism": "RMech1",
+      "n_cases": 1,
+      "median_rmse_X": 0.0028678240932641487,
+      "median_peak_normalized_rmse": 0.08950831274307501
+    },
+    {
+      "mechanism": "RMech2",
+      "n_cases": 1,
+      "median_rmse_X": 0.003386136694799921,
+      "median_peak_normalized_rmse": 0.10568548572446802
+    }
+  ],
+  "status": "incomplete_or_rejected_pilot",
+  "scope": "Five-way paired profile metrics only; no mechanism ranking from unmatched or partial coverage"
+}

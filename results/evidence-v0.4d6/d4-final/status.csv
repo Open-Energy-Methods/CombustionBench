@@ -1,0 +1,111 @@
+mechanism,case_id,mode,temperature_offset_K,status,domain_m,extended_domain_m,base_strategy,extended_strategy,wall_seconds,grid_points,mass_flux_residual,composition_residual,fixed_temperature_residual_K,extended_grid_points,extended_mass_flux_residual,extended_composition_residual,extended_fixed_temperature_residual_K,error,error_type
+CRECK159_first,G2023_P1_H25_PHI08,mixture_averaged,0.0,pass,0.005,0.00625,temperature_aligned,temperature_aligned,134.13382442600005,186.0,2.2411736669796042e-14,7.616129948928574e-14,4.547473508864641e-13,214.0,2.387562467192723e-13,2.6849633627534786e-12,4.547473508864641e-13,,
+CRECK159_first,G2023_P1_H75_PHI12,,,missing_evidence,,,,,,,,,,,,,,,
+CRECK159_first,G2023_P3_H50_PHI08,,,missing_evidence,,,,,,,,,,,,,,,
+CRECK159_first,G2023_P3_H50_PHI12,,,missing_evidence,,,,,,,,,,,,,,,
+CRECK159_first,G2023_P5_H25_PHI12,,,missing_evidence,,,,,,,,,,,,,,,
+CRECK159_first,G2023_P5_H75_PHI08,,,missing_evidence,,,,,,,,,,,,,,,
+CRECK159_last,G2023_P1_H25_PHI08,mixture_averaged,0.0,pass,0.005,0.00625,temperature_aligned,temperature_aligned,132.434996655,186.0,2.280037950222025e-14,7.66053886991358e-14,4.547473508864641e-13,214.0,2.386266991084642e-13,2.69473332537018e-12,4.547473508864641e-13,,
+CRECK159_last,G2023_P1_H75_PHI12,,,missing_evidence,,,,,,,,,,,,,,,
+CRECK159_last,G2023_P3_H50_PHI08,,,missing_evidence,,,,,,,,,,,,,,,
+CRECK159_last,G2023_P3_H50_PHI12,,,missing_evidence,,,,,,,,,,,,,,,
+CRECK159_last,G2023_P5_H25_PHI12,,,missing_evidence,,,,,,,,,,,,,,,
+CRECK159_last,G2023_P5_H75_PHI08,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+GRI30,G2023_P1_H25_PHI08,mixture_averaged,0.0,numerical_gate_failed,0.005,0.00625,temperature_aligned,temperature_aligned,9.796670276,153.0,7.902404259292246e-15,7.549516567451064e-15,4.547473508864641e-13,183.0,1.6076858501281438e-13,1.0789147353307271e-12,4.547473508864641e-13,,
+GRI30,G2023_P1_H75_PHI12,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+GRI30,G2023_P3_H50_PHI08,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+GRI30,G2023_P3_H50_PHI12,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+GRI30,G2023_P5_H25_PHI12,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+GRI30,G2023_P5_H75_PHI08,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+RMech1,G2023_P1_H25_PHI08,mixture_averaged,0.0,pass,0.005,0.00625,temperature_aligned,temperature_aligned,2.097324331999971,164.0,2.0455567746594192e-13,1.8818280267396403e-12,4.547473508864641e-13,195.0,1.5493894252645126e-13,4.340972026284362e-12,4.547473508864641e-13,,
+RMech1,G2023_P1_H75_PHI12,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+RMech1,G2023_P3_H50_PHI08,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+RMech1,G2023_P3_H50_PHI12,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+RMech1,G2023_P5_H25_PHI12,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+RMech1,G2023_P5_H75_PHI08,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+RMech2,G2023_P1_H25_PHI08,mixture_averaged,0.0,pass,0.005,0.00625,temperature_aligned,temperature_aligned,0.721951734000001,150.0,1.9341458293644792e-13,1.3344880755994382e-13,2.2737367544323206e-13,180.0,3.23869027020174e-14,2.6401103525586223e-13,4.547473508864641e-13,,
+RMech2,G2023_P1_H75_PHI12,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+RMech2,G2023_P3_H50_PHI08,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+RMech2,G2023_P3_H50_PHI12,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+RMech2,G2023_P5_H25_PHI12,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError
+RMech2,G2023_P5_H75_PHI08,mixture_averaged,0.0,solver_failed,,,,,,,,,,,,,,"
+*******************************************************************************
+CanteraError thrown by OneDim::timeStep:
+Took maximum number of timesteps allowed (800) without reaching steady-state solution.
+*******************************************************************************
+",CanteraError

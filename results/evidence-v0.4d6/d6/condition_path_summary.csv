@@ -1,0 +1,6 @@
+case_id,status,condition_trials,accepted_trials,highest_accepted_fraction,passed_profiles,failed_profiles
+G2023_P1_H75_PHI12,numerical_gate_failed,5,5,1.0,13,2
+G2023_P3_H50_PHI08,pass,5,5,1.0,12,0
+G2023_P3_H50_PHI12,pass,5,5,1.0,15,0
+G2023_P5_H25_PHI12,pass,5,5,1.0,15,0
+G2023_P5_H75_PHI08,pass,5,5,1.0,12,0
