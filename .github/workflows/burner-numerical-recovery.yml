@@ -1,12 +1,5 @@
 name: Numerical recovery and grid-domain ladder
 on:
-  push:
-    paths:
-      - 'combustion_bench/burner_numerical_recovery.py'
-      - 'scripts/run_burner_numerical_recovery.py'
-      - 'scripts/aggregate_burner_numerical_recovery.py'
-      - 'tests/test_burner_numerical_recovery.py'
-      - '.github/workflows/burner-numerical-recovery.yml'
   workflow_dispatch:
 jobs:
   verify:

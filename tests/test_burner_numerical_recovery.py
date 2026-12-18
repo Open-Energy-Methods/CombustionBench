@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import cantera as ct
 from combustion_bench.burner_numerical_recovery import (
-    SLOTS,DOMAINS,extended_case,continuation,profile_changes,solve_ladder,recover,require_original_rates
+    SLOTS,DOMAINS,extended_case,continuation,profile_changes,solve_ladder,recover,require_original_rates,fixed_checkpoint,restore_checkpoint,initialize
 )
 def fixture():
     return dict(z_m=np.array([0.,.0005,.001,.002,.003,.006,.010]),
@@ -51,3 +51,17 @@ def test_zero_rate_seed_smoke():
     gas,f=recover(c,"gri30.yaml",lambda **r:events.append(r))
     require_original_rates(f,gas)
     assert events[0]["stage"]=="zero_rate" and events[-1]["to_factor"]==1.
+
+
+def test_explicit_fixed_grid_checkpoint_roundtrip():
+    c=fixture();z,T=c["z_m"],c["T_K"]
+    gas,f=initialize(c,"gri30.yaml",z,T)
+    f.solve(loglevel=0,auto=False,refine_grid=False)
+    checkpoint=fixed_checkpoint(f)
+    # A fresh solver has no internal steady-state snapshot. Restore every
+    # raw component on exactly the original grid and verify field identity.
+    other,g=initialize(c,"gri30.yaml",z,T)
+    g.flame.set_values("velocity",np.full(len(g.grid),.123))
+    restore_checkpoint(g,checkpoint)
+    require_original_rates(g,other)
+    assert len(checkpoint["fields"])==len(f.flame.component_names)

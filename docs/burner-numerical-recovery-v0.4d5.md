@@ -34,3 +34,9 @@ python scripts/run_burner_numerical_recovery.py --dataset results/gerasimov_sour
 ```
 
 For reduced/CRECK sources use the independent strict conversions as in D4 and the corresponding `--preflight` directory. D5 CI runs the bounded matrix and uploads evidence independently of slot acceptance. A full numerical or mechanism-accuracy claim is withheld pending results.
+
+## D5.1 — measured checkpoint failure and targeted repair
+
+The [original D5 run](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/50282693739) verified 10 tests. GRI's common anchor passed all 12 supported measured profiles on all three domains; the legacy H2O2 grid rejection remains recorded, but the stricter final mesh comparison reduced the maximum variability to 1.5342%. See the archived anchor artifact.
+
+Three measured recovery jobs revealed a software flaw: after a failed fixed-grid solve, Cantera's internal steady-state restoration raised "No successful steady state solution" despite earlier successful lower-rate steps. D5.1 replaces this with an independent raw checkpoint of every flow component, creates a fresh fixed-grid flame on rollback, restores all components exactly and checks grid/field identity before another rate trial. No kinetics or acceptance criteria change. A new CI test exercises the explicit checkpoint round-trip on actual Cantera fields. The [targeted recovery workflow](../.github/workflows/burner-gri-checkpoint-recovery.yml) reruns only the five GRI conditions that originally hit the D4 timestep limit, preserving the original D5 anchor and other-label jobs instead of duplicating them. The original full D5 workflow remains available for manual dispatch. The targeted aggregate excludes the anchor and does not pool solver versions. Passes require matching manifest and complete per-source-cell evidence.

@@ -1,0 +1,44 @@
+{
+  "mechanism": "GRI30",
+  "case_id": "G2023_P1_H25_PHI08",
+  "cantera": "3.2.0",
+  "solver_sha256": "2cea01f79e08209c321582a279fdc19e7f81bdf8060158ec7948b926f0967f45",
+  "d4_solver_sha256": "5ec1f2b2bab7f93d7c6b134729e487e9e11cb5e633b04bc2ac2336b5c667a459",
+  "d3_solver_sha256": "c722574c529bcd2bde5e120e6ab06140c0d2e8aed221202f351cd6db0f546d7a",
+  "status": "pass",
+  "source": {
+    "source_kind": "measured",
+    "doi": "10.3390/en16227489",
+    "table": "S1",
+    "species_basis": "wet_mole_fraction",
+    "coordinate_basis": "height_above_burner_mm",
+    "raw_file": "Table_S1.xlsx",
+    "raw_sha256": "941baf1b30e7870ee6d8d67171548d5656b37866afa68daa294f20f97f46e713",
+    "supplied_archive_sha256": "0be5d2418621d2c807c64d3a70c5b904de70e12e883e46d93ee164292947829e",
+    "source_url": "https://www.mdpi.com/article/10.3390/en16227489/s1",
+    "normalization_notes": "Six pressure/phi worksheets, each three labeled H2 blocks; HAB in mm, T in K, reported species mole fractions including H2O (wet basis as described in article). A and labeled species columns are paired per original row; x, mm and T, K independent temperature columns. Preserve source numbers and original cell locators, exclude negative/fraction>1, outside-temperature-domain and formula-derived values; preserve repeated locations as separate observations with distinct cell locators. Blank cells missing, never zero-filled; explicit zero cells preserved. 368 K at HAB=0 is burner boundary assigned by authors. No shifts or fits.",
+    "normalized_sha256": {
+      "cases.csv": "7279a5fa267541dcae86a95d74d635ac1246eaf0039c8a27ca16e37d22a06c6f",
+      "temperature.csv": "7eb0e4a91b8e518fb017add09e60d53897cd19f80ac5cbbef282001b4fc7632c",
+      "species.csv": "99884575ebe4a404f1da2f03f1bdd010cf639d2ea6d6b030d31fb41dd5b036b6",
+      "source_exceptions.csv": "d836a64aa6754e41751778735127046e16da0299117345631d726dd14284b463",
+      "coverage.csv": "16a56aee3ad2d127c21b0ca462f5a4753aec7a20c9dfc01e6f82282a29a08989"
+    },
+    "source_temperature_rows": 246,
+    "source_species_cells": 3509,
+    "included_species_cells": 3475,
+    "dispositions": {
+      "included": 3475,
+      "formula_derived": 1,
+      "outside_temperature_domain": 16,
+      "negative_mole_fraction": 17
+    },
+    "duplicate_coordinate_cells": 16
+  },
+  "mechanism_sha256": "06650b1e0ee0012f6903d5328b1bb218cb6007d07f8ebe375d18f24811039345",
+  "preflight": {
+    "mechanism": "GRI30",
+    "status": "built_in",
+    "converted_sha256": "06650b1e0ee0012f6903d5328b1bb218cb6007d07f8ebe375d18f24811039345"
+  }
+}

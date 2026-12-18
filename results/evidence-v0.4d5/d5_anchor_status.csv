@@ -1,0 +1,2 @@
+mechanism,case_id,status,domain_grid_points,wall_seconds
+GRI30,G2023_P1_H25_PHI08,pass,"[[94, 153, 290], [114, 183, 328], [97, 164, 312]]",22.493714747999988

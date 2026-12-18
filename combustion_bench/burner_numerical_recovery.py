@@ -65,6 +65,17 @@ def require_original_rates(f,gas):
     if f.transport_model!="mixture-averaged" or f.soret_enabled or f.energy_enabled:
         raise RuntimeError("Final transport/energy mismatch")
 
+def fixed_checkpoint(f):
+    """Own copies of every flow component; do not rely on Sim1D's internal cache."""
+    return dict(grid=np.array(f.grid),fields={n:np.array(f.flame.values(n),copy=True)
+                                             for n in f.flame.component_names})
+
+def restore_checkpoint(f,checkpoint):
+    np.testing.assert_array_equal(f.grid,checkpoint["grid"])
+    if set(f.flame.component_names)!=set(checkpoint["fields"]):raise RuntimeError("Checkpoint component mismatch")
+    for n,v in checkpoint["fields"].items():f.flame.set_values(n,v)
+    for n,v in checkpoint["fields"].items():np.testing.assert_array_equal(f.flame.values(n),v)
+
 def recover(case,mechanism,record):
     z,T=case["z_m"],case["T_K"]
     gas,f=initialize(case,mechanism,z,T)
@@ -74,19 +85,24 @@ def recover(case,mechanism,record):
     try:
         f.solve(loglevel=0,auto=False,refine_grid=False)
         record(stage="zero_rate",status="pass")
-        # Save a copy of the last successful fixed-grid field to check rollback.
-        checkpoint=[np.array(f.Y),np.array(f.T),np.array(f.velocity),np.array(f.grid)]
+        checkpoint=fixed_checkpoint(f)
         def advance(factor):
             nonlocal checkpoint
             f.gas.set_multiplier(factor)
             try:f.solve(loglevel=0,auto=False,refine_grid=False)
             except ct.CanteraError as err:return str(err)
-            checkpoint=[np.array(f.Y),np.array(f.T),np.array(f.velocity),np.array(f.grid)]
+            checkpoint=fixed_checkpoint(f)
             return None
         def rollback(factor):
-            f.gas.set_multiplier(factor);f.restore_steady_solution()
-            for a,b in zip(checkpoint,(f.Y,f.T,f.velocity,f.grid),strict=True):
-                np.testing.assert_allclose(a,b,rtol=1e-12,atol=1e-14)
+            nonlocal gas,f
+            # A failed fixed-grid solve cleared Cantera's internal steady-state
+            # cache on measured cases. Rebuild the solver and restore our own
+            # exact component arrays instead of calling restore_steady_solution.
+            f.gas.set_multiplier(1.)
+            gas,f=initialize(case,mechanism,z,T)
+            f.max_time_step_count=150
+            f.gas.set_multiplier(factor)
+            restore_checkpoint(f,checkpoint)
         continuation(advance,rollback,record)
     finally:
         f.gas.set_multiplier(1.)
