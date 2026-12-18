@@ -1,0 +1,113 @@
+name: D12 common-state CH3 source decomposition
+on:
+  push:
+    paths:
+      - 'combustion_bench/common_state_ch3.py'
+      - 'scripts/*common_state_ch3.py'
+      - 'data/benchmarks/d12_common_state_identity.json'
+      - 'tests/test_common_state_ch3.py'
+      - '.github/workflows/burner-d12-common-state-ch3.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_common_state_ch3.py tests/test_c2_pathway_ablation.py tests/test_ch3_kinetic_diagnosis.py tests/test_burner_multimechanism_continuation.py tests/test_burner_condition_continuation.py tests/test_burner_numerical_recovery.py tests/test_burner_mechanism_comparison.py tests/test_gerasimov_source.py tests/test_burner_extended_domain.py tests/test_burner_experimental_accuracy.py
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - run: python scripts/aggregate_common_state_ch3.py --dataset results/gerasimov_source --archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --d9reg results/evidence-v0.4d9/d9_input_registry.json --d10reg data/benchmarks/d10_ch3_identity.json --d10archive results/evidence-v0.4d10/d10_aggregate_artifact.zip --d11reg data/benchmarks/d11_c2_ablation_identity.json --d11archive results/evidence-v0.4d11/d11_aggregate_artifact.zip --d11provenance results/evidence-v0.4d11/provenance.json --registry data/benchmarks/d12_common_state_identity.json --isolated absent --output results/baseline-check
+  diagnostics:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        mechanism: [GRI30, RMech1, CRECK159_first, CRECK159_last]
+        case: [G2023_P1_H25_PHI08, G2023_P3_H50_PHI08, G2023_P3_H50_PHI12, G2023_P5_H25_PHI12, G2023_P5_H75_PHI08]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - name: Download pinned D11 donor baseline (fresh original replay if unavailable)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50405735443
+          name: ${{ matrix.mechanism }}__${{ matrix.case }}
+          path: donor_raw
+      - name: Six equal-state source evaluations on both grids
+        timeout-minutes: 115
+        env:
+          MECHANISM: ${{ matrix.mechanism }}
+          CASE_ID: ${{ matrix.case }}
+        run: |
+          preflight=()
+          case "$MECHANISM" in
+            RMech1|RMech2)
+              python scripts/prepare_gerasimov_mechanisms.py --mechanism "$MECHANISM" --output results/preflight
+              preflight=(--preflight results/preflight)
+              ;;
+            CRECK159_first|CRECK159_last)
+              policy="${MECHANISM##*_}"
+              python scripts/fetch_creck_transport.py --policy "$policy"
+              preflight=(--preflight "results/creck_transport/$policy")
+              ;;
+          esac
+          python scripts/prepare_gerasimov_mechanisms.py --mechanism RMech2 --output results/preflight_reduced
+          python scripts/run_common_state_ch3.py --dataset results/gerasimov_source --archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --d9reg results/evidence-v0.4d9/d9_input_registry.json --d10reg data/benchmarks/d10_ch3_identity.json --d10archive results/evidence-v0.4d10/d10_aggregate_artifact.zip --d11reg data/benchmarks/d11_c2_ablation_identity.json --d11archive results/evidence-v0.4d11/d11_aggregate_artifact.zip --d11provenance results/evidence-v0.4d11/provenance.json --registry data/benchmarks/d12_common_state_identity.json --mechanism "$MECHANISM" --case-id "$CASE_ID" --donor-dir donor_raw --reduced-preflight results/preflight_reduced --output "results/${MECHANISM}__${CASE_ID}" "${preflight[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.mechanism }}__${{ matrix.case }}
+          path: results/${{ matrix.mechanism }}__${{ matrix.case }}/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d12-conversion-${{ matrix.mechanism }}-${{ matrix.case }}
+          path: |
+            results/preflight/manifest.json
+            results/preflight/conversion.log
+            results/preflight_reduced/manifest.json
+            results/preflight_reduced/conversion.log
+            results/creck_transport/*/manifest.json
+            results/creck_transport/*/conversion.log
+  aggregate:
+    needs: [verify,diagnostics]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: "*__G2023_*"
+          path: isolated
+      - run: python scripts/aggregate_common_state_ch3.py --dataset results/gerasimov_source --archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --d9reg results/evidence-v0.4d9/d9_input_registry.json --d10reg data/benchmarks/d10_ch3_identity.json --d10archive results/evidence-v0.4d10/d10_aggregate_artifact.zip --d11reg data/benchmarks/d11_c2_ablation_identity.json --d11archive results/evidence-v0.4d11/d11_aggregate_artifact.zip --d11provenance results/evidence-v0.4d11/provenance.json --registry data/benchmarks/d12_common_state_identity.json --isolated isolated --output results/d12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d12-common-state-ch3-audit
+          path: results/d12/

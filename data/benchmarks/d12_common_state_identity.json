@@ -1,0 +1,26 @@
+{
+  "protocol": "D12_common_state_ch3_decomposition_v1",
+  "d11_archive_sha256": "4bf4c6e73463e66e305da96e71163e3eed1eecf4ac5165b317eccb5a1f8a6dbe",
+  "d11_provenance_sha256": "316ca2487fcca0d82b01153ab7406b1aed49be35300562ae0c013583c14bacba",
+  "d11_registry_sha256": "a3c0a456789d7a9353e61673d9e50dabe3fc94cd3aa1ca4f767ff684d0907533",
+  "d11_solver_sha256": "8b9ef59a7b329a56d91e554c1e2863db1e3d7eafd979388aeb01d948866bcfee",
+  "donors": [
+    "GRI30",
+    "RMech1",
+    "CRECK159_first",
+    "CRECK159_last"
+  ],
+  "reduced": "RMech2",
+  "cases": [
+    "G2023_P1_H25_PHI08",
+    "G2023_P3_H50_PHI08",
+    "G2023_P3_H50_PHI12",
+    "G2023_P5_H25_PHI12",
+    "G2023_P5_H75_PHI08"
+  ],
+  "replay_gate": 0.001,
+  "native_budget_replay_gate": 0.005,
+  "decomposition_grid_gate": 0.05,
+  "closure_gate": 1e-09,
+  "projection_attention": 0.02
+}
