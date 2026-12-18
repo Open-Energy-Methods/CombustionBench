@@ -59,9 +59,9 @@ def test_explicit_fixed_grid_checkpoint_roundtrip():
     f.solve(loglevel=0,auto=False,refine_grid=False)
     checkpoint=fixed_checkpoint(f)
     # A fresh solver has no internal steady-state snapshot. Restore every
-    # raw component on exactly the original grid and verify field identity.
+    # active burner field on exactly the original grid and verify field identity.
     other,g=initialize(c,"gri30.yaml",z,T)
     g.flame.set_values("velocity",np.full(len(g.grid),.123))
     restore_checkpoint(g,checkpoint)
     require_original_rates(g,other)
-    assert len(checkpoint["fields"])==len(f.flame.component_names)
+    assert set(checkpoint["fields"])=={"velocity","T",*gas.species_names}

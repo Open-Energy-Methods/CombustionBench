@@ -65,14 +65,25 @@ def require_original_rates(f,gas):
     if f.transport_model!="mixture-averaged" or f.soret_enabled or f.energy_enabled:
         raise RuntimeError("Final transport/energy mismatch")
 
+def checkpoint_names(f):
+    # This protocol is the unstrained, neutral, prescribed-T burner problem;
+    # Cantera lists other Flow1D components but rejects access to unused
+    # spread-rate/radial-momentum/electric-field variables.
+    names=("velocity","T",*f.gas.species_names)
+    if not set(names)<=set(f.flame.component_names):
+        raise RuntimeError("Missing burner solution components")
+    if f.transport_model!="mixture-averaged" or f.soret_enabled or f.energy_enabled:
+        raise RuntimeError("Unexpected checkpoint configuration")
+    return names
+
 def fixed_checkpoint(f):
-    """Own copies of every flow component; do not rely on Sim1D's internal cache."""
+    """Own copies of the burner solution fields; no Sim1D internal cache."""
     return dict(grid=np.array(f.grid),fields={n:np.array(f.flame.values(n),copy=True)
-                                             for n in f.flame.component_names})
+                                             for n in checkpoint_names(f)})
 
 def restore_checkpoint(f,checkpoint):
     np.testing.assert_array_equal(f.grid,checkpoint["grid"])
-    if set(f.flame.component_names)!=set(checkpoint["fields"]):raise RuntimeError("Checkpoint component mismatch")
+    if set(checkpoint_names(f))!=set(checkpoint["fields"]):raise RuntimeError("Checkpoint component mismatch")
     for n,v in checkpoint["fields"].items():f.flame.set_values(n,v)
     for n,v in checkpoint["fields"].items():np.testing.assert_array_equal(f.flame.values(n),v)
 
