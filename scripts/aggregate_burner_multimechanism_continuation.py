@@ -34,7 +34,7 @@ def validate_manifest(m,label,case,reg):
     if m["preflight"]["converted_sha256"]!=m["mechanism_sha256"]:raise ValueError("Converted chemistry checksum mismatch")
 
 def read_csv(path):
-    try:return pd.read_csv(path,float_precision="round_trip",keep_default_na=False)
+    try:return pd.read_csv(path,dtype=str,keep_default_na=False)
     except pd.errors.EmptyDataError:return pd.DataFrame()
 
 def subset(d,label,case):
@@ -52,7 +52,7 @@ def validate_slot(status,profiles,points,source):
     p=points.set_index("source_locator").sort_index();s=source.set_index("source_locator").sort_index()
     if not p.species.equals(s.species):raise ValueError("Species mismatch")
     # CSV round-trip can change the final binary digit; scale-relative tolerance only.
-    for observed,expected in [(p.z_m,s.hab_mm/1000),(p.measured_X,s.mole_fraction)]:
+    for observed,expected in [(p.z_m,s.hab_mm.astype(float)/1000),(p.measured_X,s.mole_fraction)]:
         if not np.allclose(observed.astype(float),expected.astype(float),atol=1e-18,rtol=1e-13):raise ValueError("Source value/coordinate mismatch")
     for r in profiles.itertuples():
         part=points[points.species==r.species]
