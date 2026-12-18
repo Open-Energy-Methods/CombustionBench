@@ -66,6 +66,20 @@ def audit(raw,source,baseline,label):
     accepted=all(r["status"] in ("extended_pass","unsupported_species") for r in rows) and any(r["species"]=="CO" and r["status"]=="extended_pass" for r in rows)
     return dict(mechanism=label,case_id=OUTLET_CASE,original_case_status="numerical_gate_failed",status="extended_pass" if accepted else "extended_gate_failed"),rows
 
+def verify_reported(expected,scores):
+    if set(expected.species)!=set(r["species"] for r in scores) or expected.species.duplicated().any():raise ValueError("Reported profile roster mismatch")
+    by=expected.set_index("species",drop=False)
+    for r in scores:
+        for k,v in r.items():
+            actual=by.loc[r["species"],k]
+            if v is None:
+                if actual!="":raise ValueError("Reported metric differs")
+            elif isinstance(v,bool):
+                if str(v).lower()!=str(actual).lower():raise ValueError("Reported gate differs")
+            elif isinstance(v,(float,int)):
+                if not math.isclose(float(actual),v,rel_tol=1e-10,abs_tol=1e-13):raise ValueError("Reported metric differs")
+            elif str(v)!=str(actual):raise ValueError("Reported status differs")
+
 def run(dataset,registry,reference,isolated,output):
     reg,_,source,baseline=inputs(dataset,registry,reference)
     statuses=[];rows=[]
@@ -76,19 +90,7 @@ def run(dataset,registry,reference,isolated,output):
             raw=read_csv(folder/"raw_ladder.csv")
             status,scores=audit(raw,source,baseline[baseline.mechanism==label],label)
             if m["status"]!=status["status"]:raise ValueError("Case status mismatch")
-            expected=read_csv(folder/"profile_metrics.csv")
-            if set(expected.species)!=set(r["species"] for r in scores) or expected.species.duplicated().any():raise ValueError("Reported profile roster mismatch")
-            by=expected.set_index("species")
-            for r in scores:
-                for k,v in r.items():
-                    actual=by.loc[r["species"],k]
-                    if v is None:
-                        if actual!="":raise ValueError("Reported metric differs")
-                    elif isinstance(v,bool):
-                        if str(v).lower()!=str(actual).lower():raise ValueError("Reported gate differs")
-                    elif isinstance(v,(float,int)):
-                        if not math.isclose(float(actual),v,rel_tol=1e-10,abs_tol=1e-13):raise ValueError("Reported metric differs")
-                    elif str(v)!=str(actual):raise ValueError("Reported status differs")
+            verify_reported(read_csv(folder/"profile_metrics.csv"),scores)
             statuses.append(status);rows.extend(scores)
         except (OSError,ValueError,KeyError,TypeError,AttributeError) as e:
             statuses.append(dict(mechanism=label,case_id=OUTLET_CASE,original_case_status="numerical_gate_failed",status="missing_or_inadmissible_evidence",reason=str(e)))

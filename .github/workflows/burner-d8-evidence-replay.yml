@@ -1,0 +1,50 @@
+name: D8 evidence-only replay
+on:
+  workflow_run:
+    workflows: ["D8 cross-mechanism extended-domain recovery"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "D8 source campaign workflow run ID"
+        required: true
+        default: '50372923448'
+permissions:
+  actions: read
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_burner_extended_domain.py
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.SOURCE_RUN }}
+          pattern: d8-*
+          path: isolated
+      - run: |
+          for m in GRI30 RMech1 RMech2 CRECK159_first CRECK159_last; do
+            if [ -d "isolated/d8-$m" ]; then mv "isolated/d8-$m" "isolated/$m"; fi
+          done
+      - run: |
+          python scripts/aggregate_burner_extended_domain.py --dataset results/gerasimov_source --registry data/benchmarks/d8_rich_identity.json --reference data/benchmarks/d8_rich_original_reference.csv --isolated isolated --output results/d8
+          printf '{"source_workflow_run_id":"%s","audit_commit":"%s"}\n' "$SOURCE_RUN" "$GITHUB_SHA" > results/d8/replay_origin.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d8-replayed-evidence
+          path: results/d8/

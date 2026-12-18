@@ -53,3 +53,12 @@ def test_duplicate_and_unsupported_prediction_rejected():
     with pytest.raises(ValueError):audit(raw,source,base,"RMech2")
     raw,source,base=fixture();i=raw.index[raw.species=="C2H2"][0];raw.loc[i,"predicted_X"]="0.01"
     with pytest.raises(ValueError,match="Unsupported"):audit(raw,source,base,"RMech2")
+
+def test_reported_profile_csv_roundtrip():
+    import io
+    from scripts.aggregate_burner_extended_domain import verify_reported,read_csv
+    raw,source,base=fixture();_,scores=audit(raw,source,base,"RMech2")
+    reported=read_csv(io.StringIO(pd.DataFrame(scores).to_csv(index=False)))
+    verify_reported(reported,scores)
+    reported.loc[reported.species=="CO","rmse_3L_X"]="0.01"
+    with pytest.raises(ValueError,match="Reported metric differs"):verify_reported(reported,scores)
