@@ -1,0 +1,166 @@
+name: D7 matched mechanism matrix and outlet diagnostic
+on:
+  push:
+    paths:
+      - 'combustion_bench/burner_multimechanism_continuation.py'
+      - 'scripts/*burner_multimechanism_continuation.py'
+      - 'data/benchmarks/d7_baseline_identity.json'
+      - 'tests/test_burner_multimechanism_continuation.py'
+      - '.github/workflows/burner-d7-mechanism-matrix.yml'
+  workflow_dispatch:
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_burner_multimechanism_continuation.py tests/test_burner_condition_continuation.py tests/test_burner_numerical_recovery.py tests/test_burner_mechanism_comparison.py tests/test_gerasimov_source.py
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - run: python scripts/aggregate_burner_multimechanism_continuation.py --dataset results/gerasimov_source --baseline results/evidence-v0.4d6 --isolated absent --output results/baseline-check --registry data/benchmarks/d7_baseline_identity.json
+  outlet:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - name: GRI outlet and terminal temperature diagnostic
+        timeout-minutes: 50
+        run: python scripts/run_burner_multimechanism_continuation.py --dataset results/gerasimov_source --mechanism GRI30 --case-id G2023_P1_H75_PHI12 --outlet --output results/outlet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: outlet-diagnostic
+          path: results/outlet/
+  reduced:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        mechanism: [RMech1, RMech2]
+        case: [G2023_P1_H75_PHI12, G2023_P3_H50_PHI08, G2023_P3_H50_PHI12, G2023_P5_H75_PHI08, G2023_P5_H25_PHI12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - name: Convert and solve isolated full-rate condition
+        timeout-minutes: 55
+        env:
+          MECHANISM: ${{ matrix.mechanism }}
+          CASE: ${{ matrix.case }}
+        run: |
+          case "$MECHANISM" in
+            RMech1|RMech2)
+              python scripts/prepare_gerasimov_mechanisms.py --mechanism "$MECHANISM" --output results/preflight
+              preflight=results/preflight
+              ;;
+            CRECK159_first|CRECK159_last)
+              policy="${MECHANISM##*_}"
+              python scripts/fetch_creck_transport.py --policy "$policy"
+              preflight="results/creck_transport/$policy"
+              ;;
+          esac
+          python scripts/run_burner_multimechanism_continuation.py --dataset results/gerasimov_source --mechanism "$MECHANISM" --case-id "$CASE" --output "results/${MECHANISM}__${CASE}" --preflight "$preflight"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.mechanism }}__${{ matrix.case }}
+          path: results/${{ matrix.mechanism }}__${{ matrix.case }}/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conversion-${{ matrix.mechanism }}__${{ matrix.case }}
+          path: |
+            results/preflight/manifest.json
+            results/preflight/conversion.log
+            results/creck_transport/*/manifest.json
+            results/creck_transport/*/conversion.log
+  creck:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        mechanism: [CRECK159_first, CRECK159_last]
+        case: [G2023_P1_H75_PHI12, G2023_P3_H50_PHI08, G2023_P3_H50_PHI12, G2023_P5_H75_PHI08, G2023_P5_H25_PHI12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - name: Convert and solve isolated full-rate condition
+        timeout-minutes: 55
+        env:
+          MECHANISM: ${{ matrix.mechanism }}
+          CASE: ${{ matrix.case }}
+        run: |
+          case "$MECHANISM" in
+            RMech1|RMech2)
+              python scripts/prepare_gerasimov_mechanisms.py --mechanism "$MECHANISM" --output results/preflight
+              preflight=results/preflight
+              ;;
+            CRECK159_first|CRECK159_last)
+              policy="${MECHANISM##*_}"
+              python scripts/fetch_creck_transport.py --policy "$policy"
+              preflight="results/creck_transport/$policy"
+              ;;
+          esac
+          python scripts/run_burner_multimechanism_continuation.py --dataset results/gerasimov_source --mechanism "$MECHANISM" --case-id "$CASE" --output "results/${MECHANISM}__${CASE}" --preflight "$preflight"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.mechanism }}__${{ matrix.case }}
+          path: results/${{ matrix.mechanism }}__${{ matrix.case }}/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conversion-${{ matrix.mechanism }}__${{ matrix.case }}
+          path: |
+            results/preflight/manifest.json
+            results/preflight/conversion.log
+            results/creck_transport/*/manifest.json
+            results/creck_transport/*/conversion.log
+  aggregate:
+    needs: [verify,reduced,creck]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: '*__G2023_*'
+          path: isolated
+      - run: python scripts/aggregate_burner_multimechanism_continuation.py --dataset results/gerasimov_source --baseline results/evidence-v0.4d6 --isolated isolated --output results/d7 --registry data/benchmarks/d7_baseline_identity.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d7-matched-mechanism-matrix
+          path: results/d7/

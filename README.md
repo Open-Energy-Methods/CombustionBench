@@ -101,3 +101,7 @@ python scripts/run_hydrogen_experiment.py
 python scripts/plot_hydrogen_experiment.py
 python -m pytest -q
 ```
+
+## D7 — matched mechanism matrix and outlet sensitivity (campaign)
+
+D7 extends the verified full-rate D6 operating-condition path to RMech1, RMech2 and both CRECK159 transport policies at the same five targets. An independent downstream-boundary diagnostic investigates the rejected rich 1 atm GRI case without relaxing its original gate. The matrix combines pinned D5/D6 archives and new D7 runs; only exact-source, numerically admissible five-way profiles are compared. See the [D7 study protocol](docs/burner-d7-mechanism-matrix-v0.4d7.md). New physical results remain pending until CI artifacts are inspected.
