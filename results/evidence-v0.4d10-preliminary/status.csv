@@ -1,0 +1,26 @@
+mechanism,case_id,status,max_replay,species_checked,reason,sensitivity_passes
+GRI30,G2023_P1_H25_PHI08,budget_pass,0.0,12.0,,
+RMech1,G2023_P1_H25_PHI08,budget_pass,0.0,12.0,,
+RMech2,G2023_P1_H25_PHI08,budget_pass,0.0,12.0,,
+CRECK159_first,G2023_P1_H25_PHI08,missing_or_inadmissible_evidence,,,[Errno 2] No such file or directory: 'd10/check/CRECK159_first__G2023_P1_H25_PHI08/manifest.json',
+CRECK159_last,G2023_P1_H25_PHI08,missing_or_inadmissible_evidence,,,[Errno 2] No such file or directory: 'd10/check/CRECK159_last__G2023_P1_H25_PHI08/manifest.json',
+GRI30,G2023_P3_H50_PHI08,budget_pass,0.0,12.0,,
+RMech1,G2023_P3_H50_PHI08,budget_pass,1.1037019827374433e-13,12.0,,
+RMech2,G2023_P3_H50_PHI08,budget_pass,0.0,12.0,,
+CRECK159_first,G2023_P3_H50_PHI08,missing_or_inadmissible_evidence,,,[Errno 2] No such file or directory: 'd10/check/CRECK159_first__G2023_P3_H50_PHI08/manifest.json',
+CRECK159_last,G2023_P3_H50_PHI08,missing_or_inadmissible_evidence,,,[Errno 2] No such file or directory: 'd10/check/CRECK159_last__G2023_P3_H50_PHI08/manifest.json',
+GRI30,G2023_P3_H50_PHI12,budget_pass,0.0,15.0,,
+RMech1,G2023_P3_H50_PHI12,budget_pass,3.295521543034473e-13,15.0,,
+RMech2,G2023_P3_H50_PHI12,budget_pass,2.6841169937802205e-12,12.0,,
+CRECK159_first,G2023_P3_H50_PHI12,missing_or_inadmissible_evidence,,,[Errno 2] No such file or directory: 'd10/check/CRECK159_first__G2023_P3_H50_PHI12/manifest.json',
+CRECK159_last,G2023_P3_H50_PHI12,missing_or_inadmissible_evidence,,,[Errno 2] No such file or directory: 'd10/check/CRECK159_last__G2023_P3_H50_PHI12/manifest.json',
+GRI30,G2023_P5_H25_PHI12,budget_pass,6.6330460441e-13,15.0,,3.0
+RMech1,G2023_P5_H25_PHI12,budget_pass,0.0,15.0,,3.0
+RMech2,G2023_P5_H25_PHI12,budget_pass,7.650095119725797e-13,12.0,,3.0
+CRECK159_first,G2023_P5_H25_PHI12,missing_or_inadmissible_evidence,,,[Errno 2] No such file or directory: 'd10/check/CRECK159_first__G2023_P5_H25_PHI12/manifest.json',
+CRECK159_last,G2023_P5_H25_PHI12,missing_or_inadmissible_evidence,,,[Errno 2] No such file or directory: 'd10/check/CRECK159_last__G2023_P5_H25_PHI12/manifest.json',
+GRI30,G2023_P5_H75_PHI08,budget_pass,7.057107337535139e-12,12.0,,
+RMech1,G2023_P5_H75_PHI08,budget_pass,1.5059673374651544e-13,12.0,,
+RMech2,G2023_P5_H75_PHI08,budget_pass,0.0,12.0,,
+CRECK159_first,G2023_P5_H75_PHI08,missing_or_inadmissible_evidence,,,[Errno 2] No such file or directory: 'd10/check/CRECK159_first__G2023_P5_H75_PHI08/manifest.json',
+CRECK159_last,G2023_P5_H75_PHI08,missing_or_inadmissible_evidence,,,[Errno 2] No such file or directory: 'd10/check/CRECK159_last__G2023_P5_H75_PHI08/manifest.json',
