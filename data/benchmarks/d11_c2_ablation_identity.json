@@ -1,0 +1,50 @@
+{
+  "protocol": "D11_methyl_recombination_ablation_v1",
+  "d10_aggregate_sha256": "9cad2815a30ba888e3bb37647fddf2f46c41f33dc6b913ea7c19ce94489d607a",
+  "d10_registry_sha256": "c301e8ea38c17cb9406ba0bcc4179b13d62036b8cb6240a3be78d06d9ba316d1",
+  "d10_solver_sha256": "e53efab340e872d9e7974de22c0af0eb2d19b074cb9a45afe107ad0f008757ec",
+  "target_signature": "[[[\"C2H6\",1.0]],[[\"CH3\",2.0]]]",
+  "targets": {
+    "GRI30": [
+      157
+    ],
+    "RMech1": [
+      52
+    ],
+    "RMech2": [],
+    "CRECK159_first": [
+      153
+    ],
+    "CRECK159_last": [
+      153
+    ]
+  },
+  "cases": [
+    "G2023_P1_H25_PHI08",
+    "G2023_P3_H50_PHI08",
+    "G2023_P3_H50_PHI12",
+    "G2023_P5_H25_PHI12",
+    "G2023_P5_H75_PHI08"
+  ],
+  "levels": [
+    1.0,
+    0.5,
+    0.1,
+    0.0
+  ],
+  "rescue": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "grid_gate": 0.03,
+  "replay_gate": 0.001,
+  "rate_replay_gate": 0.005,
+  "reaction_counts": {
+    "GRI30": 325,
+    "RMech1": 70,
+    "RMech2": 31,
+    "CRECK159_first": 2459,
+    "CRECK159_last": 2459
+  }
+}

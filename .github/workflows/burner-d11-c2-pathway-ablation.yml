@@ -1,0 +1,99 @@
+name: D11 native methyl recombination ablation
+on:
+  push:
+    paths:
+      - 'combustion_bench/c2_pathway_ablation.py'
+      - 'scripts/*c2_pathway_ablation.py'
+      - 'data/benchmarks/d11_c2_ablation_identity.json'
+      - 'tests/test_c2_pathway_ablation.py'
+      - '.github/workflows/burner-d11-c2-pathway-ablation.yml'
+  workflow_dispatch:
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_c2_pathway_ablation.py tests/test_ch3_kinetic_diagnosis.py tests/test_burner_multimechanism_continuation.py tests/test_burner_condition_continuation.py tests/test_burner_numerical_recovery.py tests/test_burner_mechanism_comparison.py tests/test_gerasimov_source.py tests/test_burner_extended_domain.py tests/test_burner_experimental_accuracy.py
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - run: python scripts/aggregate_c2_pathway_ablation.py --dataset results/gerasimov_source --archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --d9reg results/evidence-v0.4d9/d9_input_registry.json --d10reg data/benchmarks/d10_ch3_identity.json --d10archive results/evidence-v0.4d10/d10_aggregate_artifact.zip --registry data/benchmarks/d11_c2_ablation_identity.json --isolated absent --output results/baseline-check
+  diagnostics:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        mechanism: [GRI30, RMech1, CRECK159_first, CRECK159_last]
+        case: [G2023_P1_H25_PHI08, G2023_P3_H50_PHI08, G2023_P3_H50_PHI12, G2023_P5_H25_PHI12, G2023_P5_H75_PHI08]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - name: Native reaction suppression and restoration on two grids
+        timeout-minutes: 115
+        env:
+          MECHANISM: ${{ matrix.mechanism }}
+          CASE_ID: ${{ matrix.case }}
+        run: |
+          preflight=()
+          case "$MECHANISM" in
+            RMech1|RMech2)
+              python scripts/prepare_gerasimov_mechanisms.py --mechanism "$MECHANISM" --output results/preflight
+              preflight=(--preflight results/preflight)
+              ;;
+            CRECK159_first|CRECK159_last)
+              policy="${MECHANISM##*_}"
+              python scripts/fetch_creck_transport.py --policy "$policy"
+              preflight=(--preflight "results/creck_transport/$policy")
+              ;;
+          esac
+          python scripts/run_c2_pathway_ablation.py --dataset results/gerasimov_source --archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --d9reg results/evidence-v0.4d9/d9_input_registry.json --d10reg data/benchmarks/d10_ch3_identity.json --d10archive results/evidence-v0.4d10/d10_aggregate_artifact.zip --registry data/benchmarks/d11_c2_ablation_identity.json --mechanism "$MECHANISM" --case-id "$CASE_ID" --output "results/${MECHANISM}__${CASE_ID}" "${preflight[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.mechanism }}__${{ matrix.case }}
+          path: results/${{ matrix.mechanism }}__${{ matrix.case }}/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d11-conversion-${{ matrix.mechanism }}-${{ matrix.case }}
+          path: |
+            results/preflight/manifest.json
+            results/preflight/conversion.log
+            results/creck_transport/*/manifest.json
+            results/creck_transport/*/conversion.log
+  aggregate:
+    needs: [verify,diagnostics]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: "*__G2023_*"
+          path: isolated
+      - run: python scripts/aggregate_c2_pathway_ablation.py --dataset results/gerasimov_source --archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --d9reg results/evidence-v0.4d9/d9_input_registry.json --d10reg data/benchmarks/d10_ch3_identity.json --d10archive results/evidence-v0.4d10/d10_aggregate_artifact.zip --registry data/benchmarks/d11_c2_ablation_identity.json --isolated isolated --output results/d11
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d11-c2-ablation-audit
+          path: results/d11/

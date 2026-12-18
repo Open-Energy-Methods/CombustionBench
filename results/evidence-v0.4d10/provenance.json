@@ -1,0 +1,181 @@
+{
+  "status": "complete_25_of_25_original_domain_slots",
+  "source_workflow_run_id": 50398278021,
+  "source_commit": "f8462578c7ad4e3d091c21f89937a1ec13b3f70c",
+  "artifact_registry": [
+    {
+      "name": "d10-ch3-kinetic-audit",
+      "id": 17273025377,
+      "size_in_bytes": 801370,
+      "downloaded_zip_sha256": "9cad2815a30ba888e3bb37647fddf2f46c41f33dc6b913ea7c19ce94489d607a"
+    },
+    {
+      "name": "CRECK159_first__G2023_P5_H25_PHI12",
+      "id": 17272831580,
+      "size_in_bytes": 1891937,
+      "downloaded_zip_sha256": "cc72a8ae7845fdc7d7c8b0f26dc36c583c59b17a51ed33c76469b63b5de30a7c"
+    },
+    {
+      "name": "GRI30__G2023_P5_H75_PHI08",
+      "id": 17272720081,
+      "size_in_bytes": 386879,
+      "downloaded_zip_sha256": "c54afc111326a7b782cdab7214eeb59ed9efc947945838879b35344960b1310e"
+    },
+    {
+      "name": "RMech1__G2023_P5_H75_PHI08",
+      "id": 17272680619,
+      "size_in_bytes": 197961,
+      "downloaded_zip_sha256": "48512d396914e179d9e400e61d1c4a69b89a3cdfc2db923bc2a85af5eb6442f5"
+    },
+    {
+      "name": "CRECK159_last__G2023_P1_H25_PHI08",
+      "id": 17272631084,
+      "size_in_bytes": 2005645,
+      "downloaded_zip_sha256": "8f2d864a93f871d259d95021f99d61a857e4c83656a32a3443c3ba6d43bda5e3"
+    },
+    {
+      "name": "CRECK159_first__G2023_P1_H25_PHI08",
+      "id": 17272500781,
+      "size_in_bytes": 1835325,
+      "downloaded_zip_sha256": "0fe43bd292e744a75ccff97df33269cbaf48123a97f934d36e4a9e405f12d220"
+    },
+    {
+      "name": "CRECK159_first__G2023_P3_H50_PHI08",
+      "id": 17272422241,
+      "size_in_bytes": 2148364,
+      "downloaded_zip_sha256": "f7fd94378203fe59b94dcd5a7df96d51491f3d5350d4c9fbfec11a384440e591"
+    },
+    {
+      "name": "CRECK159_first__G2023_P5_H75_PHI08",
+      "id": 17272417570,
+      "size_in_bytes": 2024399,
+      "downloaded_zip_sha256": "08bb454a50411a46706515d2fc5f69b2fb64c67a4a39ae9118e76300d7ef4b73"
+    },
+    {
+      "name": "RMech1__G2023_P1_H25_PHI08",
+      "id": 17272245316,
+      "size_in_bytes": 187898,
+      "downloaded_zip_sha256": "e17e507a8df4e59c97f74d30f394c9ed46417f88fffc9b7723f4c0cbba63c434"
+    },
+    {
+      "name": "RMech2__G2023_P5_H75_PHI08",
+      "id": 17272176048,
+      "size_in_bytes": 106398,
+      "downloaded_zip_sha256": "e9f73f4cd2c62e96a80632bc6d65fa33041be8a1e3c61dade487c0841fbc9650"
+    },
+    {
+      "name": "RMech2__G2023_P1_H25_PHI08",
+      "id": 17272156671,
+      "size_in_bytes": 112458,
+      "downloaded_zip_sha256": "6fb4f73babf96d689b6bf49e683fe43572701a17e34d66eb9b54237ae7813b92"
+    },
+    {
+      "name": "GRI30__G2023_P3_H50_PHI08",
+      "id": 17272130586,
+      "size_in_bytes": 407272,
+      "downloaded_zip_sha256": "ed8f9be27bbd0850224beb77bde10ce9cc14d51dd5794b608099c716be151bd6"
+    },
+    {
+      "name": "GRI30__G2023_P3_H50_PHI12",
+      "id": 17272035622,
+      "size_in_bytes": 416503,
+      "downloaded_zip_sha256": "8ac49e099ec22306a483e8e14965278e8d7c3de243c3fd4c54ec18e2594f7b83"
+    },
+    {
+      "name": "GRI30__G2023_P5_H25_PHI12",
+      "id": 17272007379,
+      "size_in_bytes": 407391,
+      "downloaded_zip_sha256": "62d81a11b3d80533ae413acff8ff2ea68b6078c1c10368e1adaff1747d70579a"
+    },
+    {
+      "name": "RMech2__G2023_P3_H50_PHI12",
+      "id": 17271791157,
+      "size_in_bytes": 119748,
+      "downloaded_zip_sha256": "dd7a882f3a90ddffd5e42733fe13112e8b8a691633f9847f2f0acda69ff47174"
+    },
+    {
+      "name": "CRECK159_first__G2023_P3_H50_PHI12",
+      "id": 17271622826,
+      "size_in_bytes": 2068511,
+      "downloaded_zip_sha256": "a7a1da877a645815a4320fe93929d7fdb0aa56c794ab31b353de50b513e1e42e"
+    },
+    {
+      "name": "CRECK159_last__G2023_P3_H50_PHI08",
+      "id": 17271622670,
+      "size_in_bytes": 1985988,
+      "downloaded_zip_sha256": "938d79de46a03d625ef3951492f47459dfe92e0bb9fd542016e150b1198c1fd0"
+    },
+    {
+      "name": "RMech1__G2023_P3_H50_PHI12",
+      "id": 17271527138,
+      "size_in_bytes": 212628,
+      "downloaded_zip_sha256": "241876b272160db1b7e8ac49695532660b6ca33e8cb04ec2dd7d5a5cb682ba64"
+    },
+    {
+      "name": "RMech2__G2023_P5_H25_PHI12",
+      "id": 17271142342,
+      "size_in_bytes": 140733,
+      "downloaded_zip_sha256": "8d10fea63f76959721da3bd8b36a69d3bc5e7acd1986994b785d8604c267dfef"
+    },
+    {
+      "name": "CRECK159_last__G2023_P5_H75_PHI08",
+      "id": 17271088188,
+      "size_in_bytes": 1900101,
+      "downloaded_zip_sha256": "01bbe6949dca0ef27b360b394b5f440eb93b4e05c636ce214f5fad3a59cfcef1"
+    },
+    {
+      "name": "CRECK159_last__G2023_P5_H25_PHI12",
+      "id": 17271073769,
+      "size_in_bytes": 1855148,
+      "downloaded_zip_sha256": "f87fbd9283d9b451e017686b93a823ad0acec7ab325b07f9ef00103eeb7e03ae"
+    },
+    {
+      "name": "CRECK159_last__G2023_P3_H50_PHI12",
+      "id": 17271033421,
+      "size_in_bytes": 2005050,
+      "downloaded_zip_sha256": "4de9a0402017b8f1901612c1afc9add92329b591fdbdab1661a6026cf62bf888"
+    },
+    {
+      "name": "GRI30__G2023_P1_H25_PHI08",
+      "id": 17270952473,
+      "size_in_bytes": 379265,
+      "downloaded_zip_sha256": "b66f64f71fd99d64ca3742b3c653d1e4ca98070d381701207204e51721946526"
+    },
+    {
+      "name": "RMech1__G2023_P5_H25_PHI12",
+      "id": 17270772907,
+      "size_in_bytes": 239128,
+      "downloaded_zip_sha256": "2d5ad4a0c07c05f4dd91aed8a9d04e4c3db95f6850005f0abcf35738ce64f61a"
+    },
+    {
+      "name": "RMech1__G2023_P3_H50_PHI08",
+      "id": 17270318487,
+      "size_in_bytes": 202579,
+      "downloaded_zip_sha256": "c09c8ba75d0852484bb74c53b89a001e6e0ccfdb636017364cf4a4553b06a899"
+    },
+    {
+      "name": "RMech2__G2023_P3_H50_PHI08",
+      "id": 17270239694,
+      "size_in_bytes": 115942,
+      "downloaded_zip_sha256": "cf79ac6f0311b563fd8b5c105a8f2709f7a404cb1b940b77c7495befa9ba3767"
+    }
+  ],
+  "independent_table_sha256": {
+    "summary.json": "39ca6477176955868ef1412617309a274ed6e3541579b1094dfeac1142a4f1fe",
+    "reaction_budget.csv": "7250e32df966fddebf972c740437dc913f774e117bc2a9c42de326c1d080005e",
+    "status.csv": "bc78535c18665257e3f057848d8f726f3ce7acbe2d6f15ad95667f51ea3c33c7",
+    "stoichiometric_family_budget.csv": "08d8fba8a8d6b66f811257830334871f3000e4407a23e9e7c32a41534ad6c5e0",
+    "budget_summary.csv": "a986d9990ea3e9db8d59c61784a6c73bc74a915f978e524820edf376ac0e4831",
+    "sensitivity.csv": "8b9b1efde5f382d92c6e80dc574cd1611c0360551df0dd0136d53d92f3805431"
+  },
+  "ci_table_sha256": {
+    "summary.json": "39ca6477176955868ef1412617309a274ed6e3541579b1094dfeac1142a4f1fe",
+    "reaction_budget.csv": "7250e32df966fddebf972c740437dc913f774e117bc2a9c42de326c1d080005e",
+    "status.csv": "bc78535c18665257e3f057848d8f726f3ce7acbe2d6f15ad95667f51ea3c33c7",
+    "stoichiometric_family_budget.csv": "08d8fba8a8d6b66f811257830334871f3000e4407a23e9e7c32a41534ad6c5e0",
+    "budget_summary.csv": "a986d9990ea3e9db8d59c61784a6c73bc74a915f978e524820edf376ac0e4831",
+    "sensitivity.csv": "9650e5279b8ea9e2bf4078b4156593097d50804a3146f0954224e727206165b5"
+  },
+  "all_five_tables_independently_reproduced": true,
+  "ci_verification_tests": 34
+}

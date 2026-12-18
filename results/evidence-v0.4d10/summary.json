@@ -1,0 +1,9 @@
+{
+  "expected_slots": 25,
+  "budget_passes": 25,
+  "budget_grid_failures": 0,
+  "missing_or_inadmissible": 0,
+  "sensitivity_expected": 15,
+  "sensitivity_passes": 15,
+  "no_rate_fitting": true
+}
