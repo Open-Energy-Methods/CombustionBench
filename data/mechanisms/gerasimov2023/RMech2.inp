@@ -1,0 +1,65 @@
+! Compact mechanism for CH4/H2 fuel mixtures at near-stoichiometric conditions and pressures of 1-18 atm based on Aramco 2.0
+! "Flame structure at elevated pressure and a compact reaction mechanism for combustion of CH4/H2 mixtures"
+! Denis Knyazkov, Ilya Gerasimov, Tatyana Bolshova, Ksenia Osipova, Artëm Dmitriev, Andrey Shmakov
+! submitted to Energies
+
+ELEMENTS
+AR C H O N
+END 
+SPECIES
+H2 H O2 O H2O OH H2O2 HO2 CO CO2 CH4 CH3 CH2 CH3O CH2OH 
+CH2O HCO 
+AR N2
+END 
+REACTIONS CAL/MOLE MOLES
+H2 + O <=> H + OH                            50800.000    2.670  6292.00 
+H2 + OH <=> H + H2O                          4.380E+13    0.000  6990.00 
+O2 + H <=> O + OH                            1.040E+14    0.000 15286.00 
+H2O2 (+ M) <=> 2OH (+ M)                     2.000E+12    0.900 48749.00 
+  H2/3.7/   O2/1.2/   H2O/7.65/   H2O2/7.7/   CO/2.8/   CO2/1.6/
+  LOW/2.490E+24 -2.300 48749.00/ 
+  TROE/0.43 1.0E-30 1.0E+30/ 
+HO2 + H <=> 2OH                              7.079E+13    0.000   295.00 
+H + O2 (+ M) <=> HO2 (+ M)                   4.650E+12    0.440     0.00 
+  H2/1.3/   H2O/10.0/   CO/1.9/   CO2/3.8/   CH4/2.0/  AR/0.5/  N2/1.5/
+  LOW/1.737E+19 -1.230 0.00/ 
+  TROE/0.67 1.0E-30 1.0E+30 1.0E+30/ 
+HO2+HO2<=>H2O2+O2                 0.14    4.000   -4000.00		! approximation of two reactions
+CH3+O<=>CH2O+H                                 1.00E+13    0.1     -136.0
+CO + OH <=> CO2 + H                          70150.000    2.053  -355.70 
+CH3 + H (+ M) <=> CH4 (+ M)                  1.270E+16   -0.630   383.00 
+  H2/2.0/   H2O/6.0/   CO/1.5/   CO2/2.0/   CH4/2.0/  AR/0.7/  N2/1.5/
+  LOW/2.477E+33 -4.760 2440.00/ 
+  TROE/0.783 74.0 2941.0 6964.0/ 
+CH4 + H <=> CH3 + H2                        614000.000    2.500  9587.00 
+CH4 + O <=> CH3 + OH                         1.020E+09    1.500  8600.00 
+CH4 + OH <=> CH3 + H2O                       58300.000    2.600  2190.00 
+CH3 + HO2 <=> CH4 + O2                      232000.000    2.230 -3022.00 !*2
+CH2 + O2 <=> HCO + OH                        1.060E+13    0.000  1500.00 
+CH3 + O2 <=> CH2O + OH                           2.641    3.283  8105.00 
+CH3 + OH <=> CH2OH + H                           1.000    0.000     0.00 
+  PLOG/1.0 4.686E+10 0.833 3566.00/ 
+  PLOG/10.0 0.7E+13 0.134 5641.00/					!/2
+  PLOG/100.0 1.2590E+14 -0.186 8601.00/ 				!/2
+CH3 + OH <=> CH2 + H2O                       42930.000     2.56    3997.80 
+CH3 + HO2 <=> CH3O + OH                      0.500E+12    0.269  -687.50 !/2
+CH2OH + O2 <=> CH2O + HO2                    2.410E+14    0.000  5017.00 
+CH3O + O2 <=> CH2O + HO2                     4.380E-19    9.500 -5501.00 
+CH2O + H <=> HCO + H2                        5.740E+07    1.900  2740.00 
+CH2O + OH <=> HCO + H2O                      7.820E+07    1.630 -1055.00 
+CH2O + CH3 <=> HCO + CH4                        38.300    3.360  4312.00 
+HCO + M <=> H + CO + M                       5.700E+11    0.660 14870.00 
+  H2/2.0/   H2O/6.0/   CO/1.5/   CO2/2.0/   CH4/2.0/   
+HCO + O2 <=> CO + HO2                        7.580E+12    0.000   410.00 
+HCO + H <=> CO + H2                          7.340E+13    0.000     0.00 
+HCO + OH <=> CO + H2O                        3.011E+13    0.000     0.00 
+HCO + CH3 <=> CH4 + CO                       2.650E+13    0.000     0.00 
+CH2O + H (+ M) <=> CH2OH (+ M)               5.400E+11    0.454  3600.00 
+  H2/2.0/   H2O/6.0/   CO/1.5/   CO2/2.0/   CH4/2.0/   
+  LOW/1.270E+32 -4.820 6530.00/ 
+  TROE/0.7187 103.0 1291.0 4160.0/ 
+CH3O (+ M) <=> CH2O + H (+ M)                6.800E+13    0.000 26170.00 
+  H2/2.0/   H2O/6.0/   CO/1.5/   CO2/2.0/   CH4/2.0/   
+  LOW/1.867E+25 -3.000 24307.00/ 
+  TROE/0.9 2500.0 1300.0 1.0E+99/ 
+END 

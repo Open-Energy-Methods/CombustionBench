@@ -1,0 +1,121 @@
+name: Reduced mechanism matched burner pilot
+on:
+  push:
+    paths:
+      - 'data/mechanisms/gerasimov2023/**'
+      - 'scripts/prepare_gerasimov_mechanisms.py'
+      - 'combustion_bench/burner_mechanism_comparison.py'
+      - 'scripts/run_burner_mechanism_pilot.py'
+      - 'scripts/aggregate_burner_mechanism_pilot.py'
+      - 'tests/test_burner_mechanism_comparison.py'
+      - '.github/workflows/reduced-burner-pilot.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_burner_mechanism_comparison.py tests/test_gerasimov_source.py
+  reduced-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        mechanism: [RMech1,RMech2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/prepare_gerasimov_mechanisms.py --mechanism ${{ matrix.mechanism }} --output results/preflight
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preflight-${{ matrix.mechanism }}
+          path: |
+            results/preflight/manifest.json
+            results/preflight/conversion.log
+  pilot:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        mechanism: [GRI30,CRECK159_first,CRECK159_last,RMech1,RMech2]
+        case: [G2023_P1_H25_PHI08,G2023_P1_H75_PHI12,G2023_P3_H50_PHI08,G2023_P3_H50_PHI12,G2023_P5_H75_PHI08,G2023_P5_H25_PHI12]
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - name: Strict conversion and preflight, then run one isolated case
+        env:
+          MECHANISM: ${{ matrix.mechanism }}
+          CASE: ${{ matrix.case }}
+        run: |
+          preflight=()
+          case "$MECHANISM" in
+            RMech1|RMech2)
+              python scripts/prepare_gerasimov_mechanisms.py --mechanism "$MECHANISM" --output results/preflight
+              preflight=(--preflight results/preflight)
+              ;;
+            CRECK159_first|CRECK159_last)
+              policy="${MECHANISM##*_}"
+              python scripts/fetch_creck_transport.py --policy "$policy"
+              preflight=(--preflight "results/creck_transport/$policy")
+              ;;
+          esac
+          python scripts/run_burner_mechanism_pilot.py --dataset results/gerasimov_source --mechanism "$MECHANISM" --case-id "$CASE" --output "results/${MECHANISM}__${CASE}" "${preflight[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.mechanism }}__${{ matrix.case }}
+          path: results/${{ matrix.mechanism }}__${{ matrix.case }}/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conversion-${{ matrix.mechanism }}__${{ matrix.case }}
+          path: |
+            results/preflight/manifest.json
+            results/preflight/conversion.log
+            results/creck_transport/*/manifest.json
+            results/creck_transport/*/conversion.log
+  aggregate:
+    needs: [verify,pilot]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*__G2023_*'
+          path: isolated
+      - run: python scripts/aggregate_burner_mechanism_pilot.py --input isolated --dataset results/gerasimov_source --output results/reduced_burner_pilot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reduced-burner-pilot
+          path: results/reduced_burner_pilot/
