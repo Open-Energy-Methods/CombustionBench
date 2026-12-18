@@ -1,0 +1,13 @@
+{
+  "planned_slots": 5,
+  "returned_manifests": 5,
+  "counts": {
+    "solver_failed": 5
+  },
+  "gri_counts": {
+    "solver_failed": 5
+  },
+  "five_way_matched_anchor_species": [],
+  "scope": "Five failed GRI conditions only; no new anchor comparison",
+  "status": "incomplete_or_rejected"
+}

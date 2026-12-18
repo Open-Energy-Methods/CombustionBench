@@ -1,0 +1,6 @@
+mechanism,case_id,status,error_type,error,stage,wall_seconds
+GRI30,G2023_P1_H75_PHI12,solver_failed,RuntimeError,Rate continuation exhausted at 0.042536621; no scored state,solution,100.995766396
+GRI30,G2023_P3_H50_PHI08,solver_failed,RuntimeError,Rate continuation exhausted at 0.00578125; no scored state,solution,70.29512432599999
+GRI30,G2023_P3_H50_PHI12,solver_failed,RuntimeError,Rate continuation exhausted at 0.010126953; no scored state,solution,127.152213354
+GRI30,G2023_P5_H75_PHI08,solver_failed,RuntimeError,Rate continuation exhausted at 0.0021875; no scored state,solution,99.563760666
+GRI30,G2023_P5_H25_PHI12,solver_failed,RuntimeError,Rate continuation exhausted at 0.0025; no scored state,solution,131.323189999

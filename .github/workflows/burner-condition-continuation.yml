@@ -1,0 +1,84 @@
+name: D6 full-rate condition continuation
+on:
+  push:
+    paths:
+      - 'combustion_bench/burner_condition_continuation.py'
+      - 'scripts/run_burner_condition_continuation.py'
+      - 'tests/test_burner_condition_continuation.py'
+      - '.github/workflows/burner-condition-continuation.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_burner_condition_continuation.py tests/test_burner_numerical_recovery.py tests/test_burner_mechanism_comparison.py tests/test_gerasimov_source.py
+  pilot:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - mechanism: GRI30
+            case: G2023_P1_H75_PHI12
+          - mechanism: GRI30
+            case: G2023_P3_H50_PHI08
+          - mechanism: GRI30
+            case: G2023_P3_H50_PHI12
+          - mechanism: GRI30
+            case: G2023_P5_H75_PHI08
+          - mechanism: GRI30
+            case: G2023_P5_H25_PHI12
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - name: Full-rate condition path and numerical ladder
+        timeout-minutes: 50
+        env:
+          CASE: ${{ matrix.case }}
+        run: python scripts/run_burner_condition_continuation.py --dataset results/gerasimov_source --case-id "$CASE" --output "results/GRI30__${CASE}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.mechanism }}__${{ matrix.case }}
+          path: results/${{ matrix.mechanism }}__${{ matrix.case }}/
+  aggregate:
+    needs: [verify,pilot]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*__G2023_*'
+          path: isolated
+      - run: python scripts/aggregate_burner_numerical_recovery.py --recovery-only --input isolated --dataset results/gerasimov_source --output results/d6_condition_continuation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d6-condition-continuation
+          path: results/d6_condition_continuation/

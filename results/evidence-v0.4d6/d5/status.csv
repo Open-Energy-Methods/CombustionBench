@@ -1,0 +1,36 @@
+mechanism,case_id,status,domain_grid_points,wall_seconds,error_type,error,stage
+GRI30,G2023_P1_H25_PHI08,pass,"[[94, 153, 290], [114, 183, 328], [97, 164, 312]]",22.493714747999988,,,
+GRI30,G2023_P1_H75_PHI12,solver_failed,,11.038913947999987,CanteraError,"
+*******************************************************************************
+CanteraError thrown by Sim1D::restoreSteadySolution:
+No successful steady state solution
+*******************************************************************************
+",solution
+GRI30,G2023_P3_H50_PHI08,solver_failed,,14.705414433999977,CanteraError,"
+*******************************************************************************
+CanteraError thrown by Sim1D::restoreSteadySolution:
+No successful steady state solution
+*******************************************************************************
+",solution
+GRI30,G2023_P3_H50_PHI12,solver_failed,,23.48481134699999,CanteraError,"
+*******************************************************************************
+CanteraError thrown by Sim1D::restoreSteadySolution:
+No successful steady state solution
+*******************************************************************************
+",solution
+GRI30,G2023_P5_H75_PHI08,solver_failed,,22.011239583000005,CanteraError,"
+*******************************************************************************
+CanteraError thrown by Sim1D::restoreSteadySolution:
+No successful steady state solution
+*******************************************************************************
+",solution
+GRI30,G2023_P5_H25_PHI12,solver_failed,,8.140850350999997,CanteraError,"
+*******************************************************************************
+CanteraError thrown by Sim1D::restoreSteadySolution:
+No successful steady state solution
+*******************************************************************************
+",solution
+CRECK159_first,G2023_P1_H25_PHI08,pass,"[[110, 186, 352], [131, 214, 388], [111, 191, 369]]",297.30986594700005,,,
+CRECK159_last,G2023_P1_H25_PHI08,pass,"[[110, 186, 352], [131, 214, 388], [111, 191, 369]]",438.9074735170001,,,
+RMech1,G2023_P1_H25_PHI08,pass,"[[101, 164, 308], [122, 195, 349], [105, 176, 332]]",6.408235826000009,,,
+RMech2,G2023_P1_H25_PHI08,pass,"[[96, 150, 287], [112, 180, 323], [98, 166, 316]]",1.3091416179999982,,,

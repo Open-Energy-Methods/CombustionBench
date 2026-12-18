@@ -1,0 +1,28 @@
+{
+  "planned_slots": 10,
+  "returned_manifests": 10,
+  "counts": {
+    "pass": 5,
+    "solver_failed": 5
+  },
+  "gri_counts": {
+    "solver_failed": 5,
+    "pass": 1
+  },
+  "five_way_matched_anchor_species": [
+    "CH2O",
+    "CH3",
+    "CH4",
+    "CO",
+    "CO2",
+    "H",
+    "H2",
+    "H2O",
+    "H2O2",
+    "HO2",
+    "O2",
+    "OH"
+  ],
+  "scope": "One common anchor only; no overall mechanism ranking or experimental validation",
+  "status": "incomplete_or_rejected"
+}

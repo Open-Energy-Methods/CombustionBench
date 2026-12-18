@@ -1,0 +1,6 @@
+case_id,status,rate_trials,accepted_trials,rollbacks_passed,highest_accepted_rate_multiplier
+G2023_P1_H75_PHI12,solver_failed,15,6,9,0.042536621093750004
+G2023_P3_H50_PHI08,solver_failed,11,3,8,0.00578125
+G2023_P3_H50_PHI12,solver_failed,14,5,9,0.010126953125000001
+G2023_P5_H25_PHI12,solver_failed,7,1,6,0.0025
+G2023_P5_H75_PHI08,solver_failed,9,2,7,0.0021875
