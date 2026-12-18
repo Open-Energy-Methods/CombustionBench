@@ -1,0 +1,112 @@
+{
+  "protocol": "D10_CH3_budget_v1",
+  "cantera": "3.2.0",
+  "source": {
+    "raw_sha256": "941baf1b30e7870ee6d8d67171548d5656b37866afa68daa294f20f97f46e713",
+    "normalized_sha256": {
+      "cases.csv": "7279a5fa267541dcae86a95d74d635ac1246eaf0039c8a27ca16e37d22a06c6f",
+      "temperature.csv": "7eb0e4a91b8e518fb017add09e60d53897cd19f80ac5cbbef282001b4fc7632c",
+      "species.csv": "99884575ebe4a404f1da2f03f1bdd010cf639d2ea6d6b030d31fb41dd5b036b6",
+      "source_exceptions.csv": "d836a64aa6754e41751778735127046e16da0299117345631d726dd14284b463",
+      "coverage.csv": "16a56aee3ad2d127c21b0ca462f5a4753aec7a20c9dfc01e6f82282a29a08989"
+    }
+  },
+  "mechanisms": {
+    "GRI30": {
+      "mechanism_sha256": "06650b1e0ee0012f6903d5328b1bb218cb6007d07f8ebe375d18f24811039345"
+    },
+    "RMech1": {
+      "source_sha256": {
+        "RMech1.inp": "49863ffe10c6956958759f1b438ed464f9a943db22c878f0c1a1eaf3524d102a",
+        "therm.dat": "c1770dcd283f17f92603a15f31c55f197e754ff5baa92de10e7870376bf49a98",
+        "tran.dat": "cb569c03ba8cad3cea35f500fec11c2c33d0080eac5e15eb1902ce04d0336d3a"
+      },
+      "selected_transport_sha256": "fa050878f0b0a452f291acd7544605cbdfaecf49f11e439e26264e8b42a3907e",
+      "n_species": 30,
+      "n_reactions": 70,
+      "cantera": "3.2.0",
+      "status": "preflight_passed"
+    },
+    "RMech2": {
+      "source_sha256": {
+        "RMech2.inp": "b56b041d97e631e39ad56da342c04424acd0e7bf2a23a3bb0d41745fe1fc8a63",
+        "therm.dat": "c1770dcd283f17f92603a15f31c55f197e754ff5baa92de10e7870376bf49a98",
+        "tran.dat": "cb569c03ba8cad3cea35f500fec11c2c33d0080eac5e15eb1902ce04d0336d3a"
+      },
+      "selected_transport_sha256": "a61aa5d1edbf9a15f07f8d6a3f9da312498bd7bd9d15e26be2cda19d11b25289",
+      "n_species": 19,
+      "n_reactions": 31,
+      "cantera": "3.2.0",
+      "status": "preflight_passed"
+    },
+    "CRECK159_first": {
+      "policy": "first",
+      "revision": "640d5b492d849e33c08bfbbd9d3de25dd074c9a4",
+      "transport_sha256": "270e97cbb505606496004757a747b373ea6e7c3bd3b2679bbe1fde0f5e577941",
+      "selected_table_sha256": "b0671d775b13d30b20ee743830cc6fed371298b095d04df9ee0e0b85d50f9934",
+      "n_species": 159,
+      "n_reactions": 2459,
+      "cantera": "3.2.0",
+      "status": "preflight_passed",
+      "source_files": {
+        "kinetics.CHEMKIN.CKI": {
+          "url": "https://raw.githubusercontent.com/CRECKMODELING/Kinetic-Mechanisms/640d5b492d849e33c08bfbbd9d3de25dd074c9a4/Gas-Phase/CoreMechanism_C0-C4/Soot-NOx/C1_C3_HT_NOX_159_2459/kinetics.CHEMKIN.CKI",
+          "git_blob_sha1": "086298b5614a08ea1755bc1196f7c97be98eb144",
+          "sha256": "edb943704aff0c1996760e63cbc4c842fb32f6ebab8e4e92b5c6c52e20ca4479",
+          "bytes": 331707
+        },
+        "thermo.CHEMKIN.CKT": {
+          "url": "https://raw.githubusercontent.com/CRECKMODELING/Kinetic-Mechanisms/640d5b492d849e33c08bfbbd9d3de25dd074c9a4/Gas-Phase/CoreMechanism_C0-C4/Soot-NOx/C1_C3_HT_NOX_159_2459/thermo.CHEMKIN.CKT",
+          "git_blob_sha1": "da1bf8cfea10f220944f89a0e7f4a851e8d2fa39",
+          "sha256": "c85f93b6e86487238428be35d4184045f536ca2bccab251607f1a1848c2175cc",
+          "bytes": 52013
+        }
+      }
+    },
+    "CRECK159_last": {
+      "policy": "last",
+      "revision": "640d5b492d849e33c08bfbbd9d3de25dd074c9a4",
+      "transport_sha256": "270e97cbb505606496004757a747b373ea6e7c3bd3b2679bbe1fde0f5e577941",
+      "selected_table_sha256": "238b9fe67442704531ed5ba845791bbaa9d834c0a4ba56701eedc0d5baf94866",
+      "n_species": 159,
+      "n_reactions": 2459,
+      "cantera": "3.2.0",
+      "status": "preflight_passed",
+      "source_files": {
+        "kinetics.CHEMKIN.CKI": {
+          "url": "https://raw.githubusercontent.com/CRECKMODELING/Kinetic-Mechanisms/640d5b492d849e33c08bfbbd9d3de25dd074c9a4/Gas-Phase/CoreMechanism_C0-C4/Soot-NOx/C1_C3_HT_NOX_159_2459/kinetics.CHEMKIN.CKI",
+          "git_blob_sha1": "086298b5614a08ea1755bc1196f7c97be98eb144",
+          "sha256": "edb943704aff0c1996760e63cbc4c842fb32f6ebab8e4e92b5c6c52e20ca4479",
+          "bytes": 331707
+        },
+        "thermo.CHEMKIN.CKT": {
+          "url": "https://raw.githubusercontent.com/CRECKMODELING/Kinetic-Mechanisms/640d5b492d849e33c08bfbbd9d3de25dd074c9a4/Gas-Phase/CoreMechanism_C0-C4/Soot-NOx/C1_C3_HT_NOX_159_2459/thermo.CHEMKIN.CKT",
+          "git_blob_sha1": "da1bf8cfea10f220944f89a0e7f4a851e8d2fa39",
+          "sha256": "c85f93b6e86487238428be35d4184045f536ca2bccab251607f1a1848c2175cc",
+          "bytes": 52013
+        }
+      }
+    }
+  },
+  "solver_hashes": {
+    "d6_solver_sha256": "0ac3eb08b0e66ae72776a9debc5d608ecfd9284ede03a2ef82be12acde81e9a6",
+    "d3_solver_sha256": "c722574c529bcd2bde5e120e6ab06140c0d2e8aed221202f351cd6db0f546d7a",
+    "d4_solver_sha256": "5ec1f2b2bab7f93d7c6b134729e487e9e11cb5e633b04bc2ac2336b5c667a459",
+    "d5_solver_sha256": "1933552299df40dfad3e2b53c5681070ee35fa58ffa149fc7e413ed5037d140c",
+    "d7_solver_sha256": "ccc59f957379d0677c5603e57838a11d544c9b4f08631d89dcaf0cf164e02e0c"
+  },
+  "archive_sha256": "704b951b137dfec9035ce81c45a296252529919aae8df87bbe299a003c986e02",
+  "d9_registry_sha256": "6d6359d60219353ceefa8e8f66ac879cb55d75a4f5143880104a4d41f810e7ac",
+  "cases": [
+    "G2023_P1_H25_PHI08",
+    "G2023_P3_H50_PHI08",
+    "G2023_P3_H50_PHI12",
+    "G2023_P5_H25_PHI12",
+    "G2023_P5_H75_PHI08"
+  ],
+  "sensitivity_case": "G2023_P5_H25_PHI12",
+  "replay_limit": 0.001,
+  "budget_grid_limit": 0.05,
+  "perturbation_multiplier": 1.05,
+  "top_sensitivity_reactions": 3
+}
