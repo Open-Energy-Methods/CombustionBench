@@ -1,0 +1,26 @@
+mechanism,case_id,status,profile_grid_pass,target_rate_grid_pass,reversal_pass,max_native_CH3_reversal,reason
+GRI30,G2023_P1_H25_PHI08,pass,True,True,True,4.045558654675048e-09,
+GRI30,G2023_P3_H50_PHI08,pass,True,True,True,1.4542021075198361e-08,
+GRI30,G2023_P3_H50_PHI12,pass,True,True,True,1.0415254893240827e-08,
+GRI30,G2023_P5_H25_PHI12,pass,True,True,True,8.23912236181187e-09,
+GRI30,G2023_P5_H75_PHI08,pass,True,True,True,1.3630401840681255e-08,
+RMech1,G2023_P1_H25_PHI08,pass,True,True,True,8.984910925360605e-09,
+RMech1,G2023_P3_H50_PHI08,pass,True,True,True,7.889673706239976e-09,
+RMech1,G2023_P3_H50_PHI12,pass,True,True,True,8.796520507040035e-09,
+RMech1,G2023_P5_H25_PHI12,pass,True,True,True,1.1098235234143137e-08,
+RMech1,G2023_P5_H75_PHI08,pass,True,True,True,8.086138030389719e-09,
+RMech2,G2023_P1_H25_PHI08,structural_control_no_target,,,,,
+RMech2,G2023_P3_H50_PHI08,structural_control_no_target,,,,,
+RMech2,G2023_P3_H50_PHI12,structural_control_no_target,,,,,
+RMech2,G2023_P5_H25_PHI12,structural_control_no_target,,,,,
+RMech2,G2023_P5_H75_PHI08,structural_control_no_target,,,,,
+CRECK159_first,G2023_P1_H25_PHI08,missing_or_inadmissible,,,,,[Errno 2] No such file or directory: 'd11/check/CRECK159_first__G2023_P1_H25_PHI08/manifest.json'
+CRECK159_first,G2023_P3_H50_PHI08,missing_or_inadmissible,,,,,[Errno 2] No such file or directory: 'd11/check/CRECK159_first__G2023_P3_H50_PHI08/manifest.json'
+CRECK159_first,G2023_P3_H50_PHI12,missing_or_inadmissible,,,,,[Errno 2] No such file or directory: 'd11/check/CRECK159_first__G2023_P3_H50_PHI12/manifest.json'
+CRECK159_first,G2023_P5_H25_PHI12,missing_or_inadmissible,,,,,[Errno 2] No such file or directory: 'd11/check/CRECK159_first__G2023_P5_H25_PHI12/manifest.json'
+CRECK159_first,G2023_P5_H75_PHI08,missing_or_inadmissible,,,,,[Errno 2] No such file or directory: 'd11/check/CRECK159_first__G2023_P5_H75_PHI08/manifest.json'
+CRECK159_last,G2023_P1_H25_PHI08,missing_or_inadmissible,,,,,[Errno 2] No such file or directory: 'd11/check/CRECK159_last__G2023_P1_H25_PHI08/manifest.json'
+CRECK159_last,G2023_P3_H50_PHI08,missing_or_inadmissible,,,,,[Errno 2] No such file or directory: 'd11/check/CRECK159_last__G2023_P3_H50_PHI08/manifest.json'
+CRECK159_last,G2023_P3_H50_PHI12,missing_or_inadmissible,,,,,[Errno 2] No such file or directory: 'd11/check/CRECK159_last__G2023_P3_H50_PHI12/manifest.json'
+CRECK159_last,G2023_P5_H25_PHI12,missing_or_inadmissible,,,,,[Errno 2] No such file or directory: 'd11/check/CRECK159_last__G2023_P5_H25_PHI12/manifest.json'
+CRECK159_last,G2023_P5_H75_PHI08,missing_or_inadmissible,,,,,[Errno 2] No such file or directory: 'd11/check/CRECK159_last__G2023_P5_H75_PHI08/manifest.json'

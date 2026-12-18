@@ -1,0 +1,8 @@
+{
+  "expected_intervention_slots": 20,
+  "structural_controls": 5,
+  "passes": 10,
+  "numerical_gate_failures": 0,
+  "missing_or_inadmissible": 10,
+  "baseline_mechanisms_unchanged": true
+}
