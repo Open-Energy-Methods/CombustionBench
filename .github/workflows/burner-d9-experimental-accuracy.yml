@@ -1,0 +1,33 @@
+name: D9 source-matched experimental accuracy
+on:
+  push:
+    paths:
+      - 'scripts/assess_burner_experimental_accuracy.py'
+      - 'scripts/plot_burner_experimental_accuracy.py'
+      - 'tests/test_burner_experimental_accuracy.py'
+      - 'results/evidence-v0.4d9/**'
+      - '.github/workflows/burner-d9-experimental-accuracy.yml'
+  workflow_dispatch:
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_burner_experimental_accuracy.py tests/test_burner_extended_domain.py tests/test_burner_multimechanism_continuation.py tests/test_burner_condition_continuation.py tests/test_burner_numerical_recovery.py tests/test_burner_mechanism_comparison.py tests/test_gerasimov_source.py
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - run: |
+          python scripts/assess_burner_experimental_accuracy.py --dataset results/gerasimov_source --archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --registry results/evidence-v0.4d9/d9_input_registry.json --output results/d9/accuracy
+          python scripts/plot_burner_experimental_accuracy.py --analysis results/d9/accuracy --archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --output results/d9/figures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d9-experimental-accuracy
+          path: results/d9/

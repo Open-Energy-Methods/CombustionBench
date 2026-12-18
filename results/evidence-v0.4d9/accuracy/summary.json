@@ -1,0 +1,36 @@
+{
+  "accepted_original_slots": 25,
+  "rejected_original_slots": 5,
+  "strict_conditions": [
+    "G2023_P1_H25_PHI08",
+    "G2023_P3_H50_PHI08",
+    "G2023_P3_H50_PHI12",
+    "G2023_P5_H25_PHI12",
+    "G2023_P5_H75_PHI08"
+  ],
+  "strict_species": [
+    "CH2O",
+    "CH3",
+    "CH4",
+    "CO",
+    "CO2",
+    "H",
+    "H2",
+    "H2O",
+    "H2O2",
+    "HO2",
+    "O2",
+    "OH"
+  ],
+  "strict_profiles_per_mechanism": 60,
+  "strict_source_cells_per_mechanism": 877,
+  "strict_prediction_rows": 4385,
+  "creck_max_relative_prediction_difference": 0.006464871269272817,
+  "creck_max_abs_peak_nrmse_delta": 0.006114872137762406,
+  "nominal_one_factor_contrasts": [
+    "nominal_phi"
+  ],
+  "d8_effect": "not pooled",
+  "no_global_ranking": true,
+  "source_archive_sha256": "704b951b137dfec9035ce81c45a296252529919aae8df87bbe299a003c986e02"
+}

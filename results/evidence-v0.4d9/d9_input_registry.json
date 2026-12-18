@@ -1,0 +1,41 @@
+{
+  "protocol": "D9_strict_original_accuracy_v1",
+  "source": {
+    "raw_sha256": "941baf1b30e7870ee6d8d67171548d5656b37866afa68daa294f20f97f46e713",
+    "normalized_sha256": {
+      "cases.csv": "7279a5fa267541dcae86a95d74d635ac1246eaf0039c8a27ca16e37d22a06c6f",
+      "temperature.csv": "7eb0e4a91b8e518fb017add09e60d53897cd19f80ac5cbbef282001b4fc7632c",
+      "species.csv": "99884575ebe4a404f1da2f03f1bdd010cf639d2ea6d6b030d31fb41dd5b036b6",
+      "source_exceptions.csv": "d836a64aa6754e41751778735127046e16da0299117345631d726dd14284b463",
+      "coverage.csv": "16a56aee3ad2d127c21b0ca462f5a4753aec7a20c9dfc01e6f82282a29a08989"
+    }
+  },
+  "source_run_id": 50368589230,
+  "source_artifact_id": 17262135621,
+  "source_archive_filename": "d7_aggregate_artifact.zip",
+  "source_archive_sha256": "704b951b137dfec9035ce81c45a296252529919aae8df87bbe299a003c986e02",
+  "independent_reconstruction": "byte-identical all seven files",
+  "source_artifact_members_sha256": {
+    "five_way_coverage.csv": "256534b4a78cd03af693b29a44053aa52d1bd02bf5482c696cd93b92f1632998",
+    "five_way_profile_metrics.csv": "9cfcfa8581bf536fccd7da14779cec5d7786c130cc2c8716e35ff94d92c1bb87",
+    "five_way_strict_case_metrics.csv": "2ba24d54d4f2968932c087fda37d0ec1c0252730a038ac265b04a80164f75393",
+    "matched_points.csv": "a0a7e18bfb5b26ba3d226de7818291bb87f8dd4e87f59aca5dd5e4b30e8922aa",
+    "profile_metrics.csv": "9cea815061ff9d15b0ae3bc37ea591d2bb721bc7dc35ab9c9f9b79aaaa5aba12",
+    "status.csv": "2246fe1dca7d4555f3a79434c1440b13d8f65a71467cdef61019adff319f853b",
+    "summary.json": "e286a77a3fe03f4866e4deef94864a422d5ac010b1a86245ecd9a6f8fd1fca1e"
+  },
+  "expected_slots": 30,
+  "expected_accepted": 25,
+  "expected_rejected": 5,
+  "expected_strict_profiles": 60,
+  "expected_strict_source_cells_per_mechanism": 877,
+  "expected_strict_cases": [
+    "G2023_P1_H25_PHI08",
+    "G2023_P3_H50_PHI08",
+    "G2023_P3_H50_PHI12",
+    "G2023_P5_H25_PHI12",
+    "G2023_P5_H75_PHI08"
+  ],
+  "strict_cohort": "all five case gates and all five species gates pass; original protocol only",
+  "d8_policy": "separate; never used to replace original rejection"
+}
