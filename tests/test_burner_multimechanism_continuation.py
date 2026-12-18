@@ -1,10 +1,11 @@
+import io
 import numpy as np
 import pandas as pd
 import pytest
 from combustion_bench.burner_multimechanism_continuation import (
     tail_case,tail_metrics,score_ladder,TAIL_FACTORS,TAIL_OFFSETS,SLOTS,OUTLET_CASE
 )
-from scripts.aggregate_burner_multimechanism_continuation import validate_slot,matched_rows,LABELS,ANCHOR
+from scripts.aggregate_burner_multimechanism_continuation import validate_slot,matched_rows,LABELS,ANCHOR,read_csv
 
 def case():
     return dict(case_id=OUTLET_CASE,z_m=np.array([0.,.001,.002]),T_K=np.array([368.,1200.,1700.]),
@@ -33,10 +34,11 @@ def test_unsupported_and_original_gate_failure():
     by={r["species"]:r["status"] for r in p}
     assert by=={"CO":"pass","H":"numerical_gate_failed","C2H2":"unsupported_species"}
     source=pd.DataFrame([dict(species=r["species"],source_locator=r["source_locator"],hab_mm=r["z_m"]*1000,mole_fraction=r["measured_X"]) for r in c["observations"]])
-    pp=pd.DataFrame(pts).fillna("")
-    validate_slot(pd.DataFrame([s]),pd.DataFrame(p).fillna(""),pp,source)
+    pp=read_csv(io.StringIO(pd.DataFrame(pts).to_csv(index=False)))
+    pm=read_csv(io.StringIO(pd.DataFrame(p).to_csv(index=False)))
+    validate_slot(pd.DataFrame([s]),pm,pp,source)
     pp.loc[pp.species=="CO","measured_X"]=.02
-    with pytest.raises(ValueError,match="Source value"):validate_slot(pd.DataFrame([s]),pd.DataFrame(p).fillna(""),pp,source)
+    with pytest.raises(ValueError,match="Source value"):validate_slot(pd.DataFrame([s]),pm,pp,source)
 
 def test_tail_diagnostic_does_not_rehabilitate_original():
     c=case()
