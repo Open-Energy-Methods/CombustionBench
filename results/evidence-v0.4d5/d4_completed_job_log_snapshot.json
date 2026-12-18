@@ -1,0 +1,46 @@
+{
+  "run_id": 50277461133,
+  "scope": "Partial D4 snapshot: completed jobs visible when D5 began; not final campaign",
+  "jobs": [
+    {
+      "job": 155075208322,
+      "name": "pilot (GRI30, G2023_P3_H50_PHI08)",
+      "status": "2026-12-18T10:43:18.5729884Z {'mechanism': 'GRI30', 'case_id': 'G2023_P3_H50_PHI08', 'mode': 'mixture_averaged', 'temperature_offset_K': 0.0, 'status': 'solver_failed', 'error_type': 'CanteraError', 'error': '\\n*******************************************************************************\\nCanteraError thrown by OneDim::timeStep:\\nTook maximum number of timesteps allowed (800) without reaching steady-state solution.\\n*******************************************************************************\\n'}"
+    },
+    {
+      "job": 155075208383,
+      "name": "pilot (GRI30, G2023_P1_H75_PHI12)",
+      "status": "2026-12-18T10:41:50.6576513Z {'mechanism': 'GRI30', 'case_id': 'G2023_P1_H75_PHI12', 'mode': 'mixture_averaged', 'temperature_offset_K': 0.0, 'status': 'solver_failed', 'error_type': 'CanteraError', 'error': '\\n*******************************************************************************\\nCanteraError thrown by OneDim::timeStep:\\nTook maximum number of timesteps allowed (800) without reaching steady-state solution.\\n*******************************************************************************\\n'}"
+    },
+    {
+      "job": 155075208423,
+      "name": "pilot (GRI30, G2023_P5_H25_PHI12)",
+      "status": "2026-12-18T10:41:53.5026490Z {'mechanism': 'GRI30', 'case_id': 'G2023_P5_H25_PHI12', 'mode': 'mixture_averaged', 'temperature_offset_K': 0.0, 'status': 'solver_failed', 'error_type': 'CanteraError', 'error': '\\n*******************************************************************************\\nCanteraError thrown by OneDim::timeStep:\\nTook maximum number of timesteps allowed (800) without reaching steady-state solution.\\n*******************************************************************************\\n'}"
+    },
+    {
+      "job": 155075208463,
+      "name": "pilot (GRI30, G2023_P3_H50_PHI12)",
+      "status": "2026-12-18T10:43:53.4568661Z {'mechanism': 'GRI30', 'case_id': 'G2023_P3_H50_PHI12', 'mode': 'mixture_averaged', 'temperature_offset_K': 0.0, 'status': 'solver_failed', 'error_type': 'CanteraError', 'error': '\\n*******************************************************************************\\nCanteraError thrown by OneDim::timeStep:\\nTook maximum number of timesteps allowed (800) without reaching steady-state solution.\\n*******************************************************************************\\n'}"
+    },
+    {
+      "job": 155075208508,
+      "name": "pilot (CRECK159_last, G2023_P1_H25_PHI08)",
+      "status": "2026-12-18T10:46:39.6197013Z {'mechanism': 'CRECK159_last', 'case_id': 'G2023_P1_H25_PHI08', 'mode': 'mixture_averaged', 'temperature_offset_K': 0.0, 'status': 'pass', 'domain_m': 0.005, 'extended_domain_m': 0.00625, 'base_strategy': 'temperature_aligned', 'extended_strategy': 'temperature_aligned', 'wall_seconds': 132.434996655, 'grid_points': 186, 'mass_flux_residual': 2.280037950222025e-14, 'composition_residual': 7.66053886991358e-14, 'fixed_temperature_residual_K': 4.547473508864641e-13, 'extended_grid_points': 214, 'extended_mass_flux_residual': 2.386266991084642e-13, 'extended_composition_residual': 2.69473332537018e-12, 'extended_fixed_temperature_residual_K': 4.547473508864641e-13}"
+    },
+    {
+      "job": 155075208515,
+      "name": "pilot (GRI30, G2023_P5_H75_PHI08)",
+      "status": "2026-12-18T10:41:35.8571238Z {'mechanism': 'GRI30', 'case_id': 'G2023_P5_H75_PHI08', 'mode': 'mixture_averaged', 'temperature_offset_K': 0.0, 'status': 'solver_failed', 'error_type': 'CanteraError', 'error': '\\n*******************************************************************************\\nCanteraError thrown by OneDim::timeStep:\\nTook maximum number of timesteps allowed (800) without reaching steady-state solution.\\n*******************************************************************************\\n'}"
+    },
+    {
+      "job": 155075208577,
+      "name": "pilot (GRI30, G2023_P1_H25_PHI08)",
+      "status": "2026-12-18T10:37:00.2706369Z {'mechanism': 'GRI30', 'case_id': 'G2023_P1_H25_PHI08', 'mode': 'mixture_averaged', 'temperature_offset_K': 0.0, 'status': 'numerical_gate_failed', 'domain_m': 0.005, 'extended_domain_m': 0.00625, 'base_strategy': 'temperature_aligned', 'extended_strategy': 'temperature_aligned', 'wall_seconds': 9.796670276, 'grid_points': 153, 'mass_flux_residual': 7.902404259292246e-15, 'composition_residual': 7.549516567451064e-15, 'fixed_temperature_residual_K': 4.547473508864641e-13, 'extended_grid_points': 183, 'extended_mass_flux_residual': 1.6076858501281438e-13, 'extended_composition_residual': 1.0789147353307271e-12, 'extended_fixed_temperature_residual_K': 4.547473508864641e-13}"
+    },
+    {
+      "job": 155075208584,
+      "name": "pilot (CRECK159_first, G2023_P1_H25_PHI08)",
+      "status": "2026-12-18T10:40:06.3132151Z {'mechanism': 'CRECK159_first', 'case_id': 'G2023_P1_H25_PHI08', 'mode': 'mixture_averaged', 'temperature_offset_K': 0.0, 'status': 'pass', 'domain_m': 0.005, 'extended_domain_m': 0.00625, 'base_strategy': 'temperature_aligned', 'extended_strategy': 'temperature_aligned', 'wall_seconds': 134.13382442600005, 'grid_points': 186, 'mass_flux_residual': 2.2411736669796042e-14, 'composition_residual': 7.616129948928574e-14, 'fixed_temperature_residual_K': 4.547473508864641e-13, 'extended_grid_points': 214, 'extended_mass_flux_residual': 2.387562467192723e-13, 'extended_composition_residual': 2.6849633627534786e-12, 'extended_fixed_temperature_residual_K': 4.547473508864641e-13}"
+    }
+  ]
+}
