@@ -37,7 +37,7 @@ def test_unsupported_and_original_gate_failure():
     pp=read_csv(io.StringIO(pd.DataFrame(pts).to_csv(index=False)))
     pm=read_csv(io.StringIO(pd.DataFrame(p).to_csv(index=False)))
     validate_slot(pd.DataFrame([s]),pm,pp,source)
-    pp.loc[pp.species=="CO","measured_X"]=.02
+    pp.loc[pp.species=="CO","measured_X"]="0.02"
     with pytest.raises(ValueError,match="Source value"):validate_slot(pd.DataFrame([s]),pm,pp,source)
 
 def test_tail_diagnostic_does_not_rehabilitate_original():
