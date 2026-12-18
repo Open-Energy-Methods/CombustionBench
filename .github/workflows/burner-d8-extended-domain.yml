@@ -1,0 +1,101 @@
+name: D8 cross-mechanism extended-domain recovery
+on:
+  push:
+    paths:
+      - 'combustion_bench/burner_extended_domain.py'
+      - 'scripts/*burner_extended_domain.py'
+      - 'data/benchmarks/d8_rich_*'
+      - 'tests/test_burner_extended_domain.py'
+      - '.github/workflows/burner-d8-extended-domain.yml'
+  workflow_dispatch:
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_burner_extended_domain.py tests/test_burner_multimechanism_continuation.py tests/test_burner_condition_continuation.py tests/test_burner_numerical_recovery.py tests/test_burner_mechanism_comparison.py tests/test_gerasimov_source.py
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - run: python scripts/aggregate_burner_extended_domain.py --dataset results/gerasimov_source --registry data/benchmarks/d8_rich_identity.json --reference data/benchmarks/d8_rich_original_reference.csv --isolated absent --output results/baseline-check
+  extended:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        mechanism: [GRI30, RMech1, RMech2, CRECK159_first, CRECK159_last]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - name: Original replay and extended-domain ladders
+        timeout-minutes: 80
+        env:
+          MECHANISM: ${{ matrix.mechanism }}
+        run: |
+          preflight=()
+          case "$MECHANISM" in
+            RMech1|RMech2)
+              python scripts/prepare_gerasimov_mechanisms.py --mechanism "$MECHANISM" --output results/preflight
+              preflight=(--preflight results/preflight)
+              ;;
+            CRECK159_first|CRECK159_last)
+              policy="${MECHANISM##*_}"
+              python scripts/fetch_creck_transport.py --policy "$policy"
+              preflight=(--preflight "results/creck_transport/$policy")
+              ;;
+          esac
+          python scripts/run_burner_extended_domain.py --dataset results/gerasimov_source --registry data/benchmarks/d8_rich_identity.json --reference data/benchmarks/d8_rich_original_reference.csv --mechanism "$MECHANISM" --output "results/${MECHANISM}" "${preflight[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d8-${{ matrix.mechanism }}
+          path: results/${{ matrix.mechanism }}/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d8-conversion-${{ matrix.mechanism }}
+          path: |
+            results/preflight/manifest.json
+            results/preflight/conversion.log
+            results/creck_transport/*/manifest.json
+            results/creck_transport/*/conversion.log
+  aggregate:
+    needs: [verify,extended]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: d8-*
+          path: isolated
+      - run: |
+          for m in GRI30 RMech1 RMech2 CRECK159_first CRECK159_last; do
+            if [ -d "isolated/d8-$m" ]; then mv "isolated/d8-$m" "isolated/$m"; fi
+          done
+      - run: python scripts/aggregate_burner_extended_domain.py --dataset results/gerasimov_source --registry data/benchmarks/d8_rich_identity.json --reference data/benchmarks/d8_rich_original_reference.csv --isolated isolated --output results/d8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d8-extended-domain-audit
+          path: results/d8/
