@@ -1,0 +1,48 @@
+{
+  "planned": 72,
+  "cases": 18,
+  "returned_statuses": 72,
+  "completed_case_manifests": 18,
+  "counts": {
+    "solver_failed": 64,
+    "pass": 5,
+    "numerical_gate_failed": 3
+  },
+  "profile_metric_rows": 108,
+  "matched_point_rows": 1576,
+  "profile_status_counts": {
+    "pass": 105,
+    "numerical_gate_failed": 3
+  },
+  "eligible_CO_per_configuration": [
+    {
+      "mode": "mixture_averaged",
+      "temperature_offset_K": -40,
+      "n_cases": 2,
+      "median_rmse_X": 0.003949717188367511,
+      "median_peak_normalized_rmse": 0.13996445025234547
+    },
+    {
+      "mode": "mixture_averaged",
+      "temperature_offset_K": 0,
+      "n_cases": 2,
+      "median_rmse_X": 0.0038808335167902224,
+      "median_peak_normalized_rmse": 0.13734810448299947
+    },
+    {
+      "mode": "mixture_averaged",
+      "temperature_offset_K": 40,
+      "n_cases": 2,
+      "median_rmse_X": 0.0038545850624612525,
+      "median_peak_normalized_rmse": 0.13630730376562375
+    },
+    {
+      "mode": "multicomponent_soret",
+      "temperature_offset_K": 0,
+      "n_cases": 2,
+      "median_rmse_X": 0.003933688253556968,
+      "median_peak_normalized_rmse": 0.13940223570144714
+    }
+  ],
+  "status": "incomplete"
+}

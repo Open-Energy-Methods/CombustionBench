@@ -1,0 +1,123 @@
+{
+  "mechanism": "RMech1",
+  "doi": "10.3390/en16227489",
+  "source_sha256": {
+    "RMech1.inp": "49863ffe10c6956958759f1b438ed464f9a943db22c878f0c1a1eaf3524d102a",
+    "therm.dat": "c1770dcd283f17f92603a15f31c55f197e754ff5baa92de10e7870376bf49a98",
+    "tran.dat": "cb569c03ba8cad3cea35f500fec11c2c33d0080eac5e15eb1902ce04d0336d3a"
+  },
+  "cantera": "3.2.0",
+  "status": "preflight_passed",
+  "declared_species": [
+    "H2",
+    "H",
+    "O2",
+    "O",
+    "H2O",
+    "OH",
+    "H2O2",
+    "HO2",
+    "CO",
+    "CO2",
+    "CH4",
+    "CH3",
+    "CH2",
+    "CH2(S)",
+    "CH",
+    "CH3O2H",
+    "CH3O2",
+    "CH3OH",
+    "CH3O",
+    "CH2OH",
+    "CH2O",
+    "HCO",
+    "C2H6",
+    "C2H5",
+    "C2H4",
+    "C2H3",
+    "C2H2",
+    "HCCO",
+    "AR",
+    "N2"
+  ],
+  "declared_n_species": 30,
+  "declared_n_reactions": 70,
+  "paper_reported_species": 30,
+  "unused_transport_species": [],
+  "selected_transport_sha256": "fa050878f0b0a452f291acd7544605cbdfaecf49f11e439e26264e8b42a3907e",
+  "observed_supported": [
+    "C2H2",
+    "C2H4",
+    "C2H6",
+    "CH2O",
+    "CH3",
+    "CH4",
+    "CO",
+    "CO2",
+    "H",
+    "H2",
+    "H2O",
+    "H2O2",
+    "HO2",
+    "O2",
+    "OH"
+  ],
+  "observed_unsupported": [],
+  "n_species": 30,
+  "n_reactions": 70,
+  "converted_sha256": "2b9fa8f3cd982deb45a213da771023bef406ce5028b839df6907c0b266d04b7d",
+  "min_thermo_K": 300,
+  "max_thermo_K": 5000,
+  "max_element_stoich_residual": 0,
+  "probe_states": [
+    {
+      "pressure_atm": 1,
+      "T_K": 368
+    },
+    {
+      "pressure_atm": 1,
+      "T_K": 800
+    },
+    {
+      "pressure_atm": 1,
+      "T_K": 1500
+    },
+    {
+      "pressure_atm": 1,
+      "T_K": 2200
+    },
+    {
+      "pressure_atm": 3,
+      "T_K": 368
+    },
+    {
+      "pressure_atm": 3,
+      "T_K": 800
+    },
+    {
+      "pressure_atm": 3,
+      "T_K": 1500
+    },
+    {
+      "pressure_atm": 3,
+      "T_K": 2200
+    },
+    {
+      "pressure_atm": 5,
+      "T_K": 368
+    },
+    {
+      "pressure_atm": 5,
+      "T_K": 800
+    },
+    {
+      "pressure_atm": 5,
+      "T_K": 1500
+    },
+    {
+      "pressure_atm": 5,
+      "T_K": 2200
+    }
+  ],
+  "warnings": []
+}
