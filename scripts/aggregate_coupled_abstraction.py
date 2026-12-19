@@ -197,5 +197,5 @@ def run(dataset,registry,prior,d7archive,axis_registry,d16raw,isolated,output):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    for k in ("dataset","registry","prior","d7archive","axis_registry","d16raw","isolated","output"):p.add_argument("--"+k,type=Path,required=True)
+    for k in ("dataset","registry","prior","d7archive","axis_registry","d16raw","isolated","output"):p.add_argument("--"+k.replace("_","-"),type=Path,required=True)
     run(**vars(p.parse_args()))

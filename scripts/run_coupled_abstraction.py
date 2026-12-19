@@ -40,5 +40,5 @@ def run(a):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--mechanism",required=True);p.add_argument("--case-id",required=True);p.add_argument("--preflight",type=Path)
-    for k in ("dataset","registry","prior","d7archive","axis_registry","baseline","output"):p.add_argument("--"+k,type=Path,required=True)
+    for k in ("dataset","registry","prior","d7archive","axis_registry","baseline","output"):p.add_argument("--"+k.replace("_","-"),type=Path,required=True)
     run(p.parse_args())
