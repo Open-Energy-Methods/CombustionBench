@@ -1,0 +1,59 @@
+{
+  "status": "preliminary",
+  "workflow_run": 50523445850,
+  "implementation_commit": "cfb38f11eacf8ed90b8ede98475bc63ad3238897",
+  "ci_tests_passed": 65,
+  "independent_worker_table_match": true,
+  "ci_aggregate_match": "pending",
+  "artifacts": {
+    "GRI30__G2023_P5_H25_PHI12": {
+      "artifact_id": 17324550481,
+      "sha256": "fd2f250dde268db0626b48d8aedbc46742fac1e77dd74e37192bd110da0d7eb0"
+    },
+    "RMech1__G2023_P1_H25_PHI08": {
+      "artifact_id": 17324380799,
+      "sha256": "4efc568dba7a955132aac63e197f236a8d23661215569312d087d3fc7ec8725e"
+    },
+    "RMech1__G2023_P5_H25_PHI12": {
+      "artifact_id": 17324007728,
+      "sha256": "11588c908047de5c06f1d284daf8664f850510630fed00b38c79b0861e575f77"
+    },
+    "RMech2__G2023_P5_H25_PHI12": {
+      "artifact_id": 17323927270,
+      "sha256": "f5d7720d56c0781f424bcb1f58f6f2e358355222990cb5cbfdc97416acde7b94"
+    },
+    "RMech2__G2023_P1_H25_PHI08": {
+      "artifact_id": 17323877133,
+      "sha256": "8e3d05d65ca7df51676af1005b2fbf2d8c6dfc80fcc0dce36165357857fa6ada"
+    },
+    "RMech2__G2023_P3_H50_PHI12": {
+      "artifact_id": 17323762884,
+      "sha256": "4c69f04f065f04a7c5d0cc2cfa1c1647f009d1cf5a0745b527bd0b5b47102f5c"
+    },
+    "GRI30__G2023_P3_H50_PHI08": {
+      "artifact_id": 17323757642,
+      "sha256": "f35108b4650ec976db506c83ff3c042c41a8d95aad3bbdb793027a2944e2c232"
+    },
+    "RMech1__G2023_P3_H50_PHI12": {
+      "artifact_id": 17323749283,
+      "sha256": "ac0b75ff0cd899907c5d1c7b52eeeaa6c79e4c0699360a0cb280e881a7271f26"
+    },
+    "RMech1__G2023_P3_H50_PHI08": {
+      "artifact_id": 17323578222,
+      "sha256": "30dd32e36c0b5e3fc9c87a7a9e4632cde9ca06c9d805d897a6c863d324d9a577"
+    },
+    "GRI30__G2023_P1_H25_PHI08": {
+      "artifact_id": 17323573184,
+      "sha256": "9efe67104188bd683f767ac54d68e9b967c5926b0de46a84b8dd865797be2750"
+    },
+    "GRI30__G2023_P3_H50_PHI12": {
+      "artifact_id": 17323503823,
+      "sha256": "9209703e0168487f32ad4173ada2bae7e33d189bd066765b529f6ca7d4cc1948"
+    },
+    "RMech2__G2023_P3_H50_PHI08": {
+      "artifact_id": 17323468723,
+      "sha256": "0b1b91d0d6acedd9403d09ea26018e7699782c7ceae98b60e980aa7d532f08c5"
+    }
+  },
+  "independent_preliminary_tables_sha256": "184829527e93d6fbb16e0a28b4edbc8f6b76057b5c0d25c6f85751e7db45daaf"
+}
