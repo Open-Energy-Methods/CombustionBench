@@ -1,0 +1,190 @@
+name: D16 native methane abstraction response
+on:
+  push:
+    paths:
+      - 'combustion_bench/abstraction_response.py'
+      - 'scripts/*abstraction_response.py'
+      - 'data/benchmarks/d16_abstraction_response_identity.json'
+      - 'tests/test_abstraction_response.py'
+      - '.github/workflows/burner-d16-abstraction-response.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_abstraction_response.py tests/test_family_nested_attribution.py tests/test_nested_radical_pools.py tests/test_radical_pool_factorial.py tests/test_common_state_ch3.py tests/test_c2_pathway_ablation.py tests/test_ch3_kinetic_diagnosis.py tests/test_burner_multimechanism_continuation.py tests/test_burner_condition_continuation.py tests/test_burner_numerical_recovery.py tests/test_burner_mechanism_comparison.py tests/test_gerasimov_source.py tests/test_burner_extended_domain.py tests/test_burner_experimental_accuracy.py
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - run: python scripts/aggregate_abstraction_response.py --dataset results/gerasimov_source --registry data/benchmarks/d16_abstraction_response_identity.json --d12prior results/evidence-v0.4d12 --d15prior results/evidence-v0.4d15 --d10archive results/evidence-v0.4d10/d10_aggregate_artifact.zip --d7archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --d12raw absent --isolated absent --output results/baseline-check
+  diagnostics:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - mechanism: GRI30
+            case: G2023_P5_H25_PHI12
+            baseline: GRI30
+          - mechanism: RMech1
+            case: G2023_P5_H25_PHI12
+            baseline: RMech1
+          - mechanism: RMech2
+            case: G2023_P5_H25_PHI12
+            baseline: GRI30
+          - mechanism: CRECK159_first
+            case: G2023_P5_H25_PHI12
+            baseline: CRECK159_first
+          - mechanism: CRECK159_last
+            case: G2023_P5_H25_PHI12
+            baseline: CRECK159_last
+          - mechanism: GRI30
+            case: G2023_P1_H25_PHI08
+            baseline: GRI30
+          - mechanism: RMech1
+            case: G2023_P1_H25_PHI08
+            baseline: RMech1
+          - mechanism: RMech2
+            case: G2023_P1_H25_PHI08
+            baseline: GRI30
+          - mechanism: CRECK159_first
+            case: G2023_P1_H25_PHI08
+            baseline: CRECK159_first
+          - mechanism: CRECK159_last
+            case: G2023_P1_H25_PHI08
+            baseline: CRECK159_last
+          - mechanism: GRI30
+            case: G2023_P3_H50_PHI08
+            baseline: GRI30
+          - mechanism: RMech1
+            case: G2023_P3_H50_PHI08
+            baseline: RMech1
+          - mechanism: RMech2
+            case: G2023_P3_H50_PHI08
+            baseline: GRI30
+          - mechanism: CRECK159_first
+            case: G2023_P3_H50_PHI08
+            baseline: CRECK159_first
+          - mechanism: CRECK159_last
+            case: G2023_P3_H50_PHI08
+            baseline: CRECK159_last
+          - mechanism: GRI30
+            case: G2023_P3_H50_PHI12
+            baseline: GRI30
+          - mechanism: RMech1
+            case: G2023_P3_H50_PHI12
+            baseline: RMech1
+          - mechanism: RMech2
+            case: G2023_P3_H50_PHI12
+            baseline: GRI30
+          - mechanism: CRECK159_first
+            case: G2023_P3_H50_PHI12
+            baseline: CRECK159_first
+          - mechanism: CRECK159_last
+            case: G2023_P3_H50_PHI12
+            baseline: CRECK159_last
+          - mechanism: GRI30
+            case: G2023_P5_H75_PHI08
+            baseline: GRI30
+          - mechanism: RMech1
+            case: G2023_P5_H75_PHI08
+            baseline: RMech1
+          - mechanism: RMech2
+            case: G2023_P5_H75_PHI08
+            baseline: GRI30
+          - mechanism: CRECK159_first
+            case: G2023_P5_H75_PHI08
+            baseline: CRECK159_first
+          - mechanism: CRECK159_last
+            case: G2023_P5_H75_PHI08
+            baseline: CRECK159_last
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - name: Download exact pinned native D12 flame state
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50409021310
+          name: ${{ matrix.baseline }}__${{ matrix.case }}
+          path: d12_raw
+      - name: Perturb three native abstraction families on both fixed grids
+        timeout-minutes: 115
+        env:
+          MECHANISM: ${{ matrix.mechanism }}
+          CASE_ID: ${{ matrix.case }}
+        run: |
+          preflight=()
+          case "$MECHANISM" in
+            RMech1|RMech2)
+              python scripts/prepare_gerasimov_mechanisms.py --mechanism "$MECHANISM" --output results/preflight
+              preflight=(--preflight results/preflight)
+              ;;
+            CRECK159_first|CRECK159_last)
+              policy="${MECHANISM##*_}"
+              python scripts/fetch_creck_transport.py --policy "$policy"
+              preflight=(--preflight "results/creck_transport/$policy")
+              ;;
+          esac
+          python scripts/run_abstraction_response.py --dataset results/gerasimov_source --registry data/benchmarks/d16_abstraction_response_identity.json --d12prior results/evidence-v0.4d12 --d15prior results/evidence-v0.4d15 --d10archive results/evidence-v0.4d10/d10_aggregate_artifact.zip --d7archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --mechanism "$MECHANISM" --case-id "$CASE_ID" --baseline d12_raw --output "results/${MECHANISM}__${CASE_ID}" "${preflight[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.mechanism }}__${{ matrix.case }}
+          path: results/${{ matrix.mechanism }}__${{ matrix.case }}/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d16-conversion-${{ matrix.mechanism }}-${{ matrix.case }}
+          path: |
+            results/preflight/manifest.json
+            results/preflight/conversion.log
+            results/creck_transport/*/manifest.json
+            results/creck_transport/*/conversion.log
+  aggregate:
+    needs: [verify,diagnostics]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: "*__G2023_*"
+          path: isolated
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50409021310
+          pattern: "*__G2023_*"
+          path: d12_raw
+      - run: python scripts/aggregate_abstraction_response.py --dataset results/gerasimov_source --registry data/benchmarks/d16_abstraction_response_identity.json --d12prior results/evidence-v0.4d12 --d15prior results/evidence-v0.4d15 --d10archive results/evidence-v0.4d10/d10_aggregate_artifact.zip --d7archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --d12raw d12_raw --isolated isolated --output results/d16
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d16-abstraction-response-audit
+          path: results/d16/

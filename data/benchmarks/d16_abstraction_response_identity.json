@@ -1,0 +1,138 @@
+{
+  "protocol": "D16_native_abstraction_response_v1",
+  "families": [
+    "CH4+H",
+    "CH4+OH",
+    "CH4+O"
+  ],
+  "log_steps": [
+    0.05,
+    0.1
+  ],
+  "states": [
+    "baseline",
+    "CH4+H__minus_05",
+    "CH4+H__minus_10",
+    "CH4+H__minus_restored",
+    "CH4+H__plus_05",
+    "CH4+H__plus_10",
+    "CH4+H__plus_restored",
+    "CH4+OH__minus_05",
+    "CH4+OH__minus_10",
+    "CH4+OH__minus_restored",
+    "CH4+OH__plus_05",
+    "CH4+OH__plus_10",
+    "CH4+OH__plus_restored",
+    "CH4+O__minus_05",
+    "CH4+O__minus_10",
+    "CH4+O__minus_restored",
+    "CH4+O__plus_05",
+    "CH4+O__plus_10",
+    "CH4+O__plus_restored"
+  ],
+  "replay_gate": 0.001,
+  "grid_gate": 0.03,
+  "rate_grid_gate": 0.05,
+  "rate_replay_gate": 0.005,
+  "response_relative_gate": 0.2,
+  "response_floor": 0.0001,
+  "restore_relative_gate": 0.1,
+  "reduced_baseline_donor": "GRI30",
+  "d12_run": 50409021310,
+  "d15_run": 50484807206,
+  "mechanisms": [
+    "GRI30",
+    "RMech1",
+    "CRECK159_first",
+    "CRECK159_last",
+    "RMech2"
+  ],
+  "cases": [
+    "G2023_P1_H25_PHI08",
+    "G2023_P3_H50_PHI08",
+    "G2023_P3_H50_PHI12",
+    "G2023_P5_H25_PHI12",
+    "G2023_P5_H75_PHI08"
+  ],
+  "source": {
+    "raw_sha256": "941baf1b30e7870ee6d8d67171548d5656b37866afa68daa294f20f97f46e713",
+    "normalized_sha256": {
+      "cases.csv": "7279a5fa267541dcae86a95d74d635ac1246eaf0039c8a27ca16e37d22a06c6f",
+      "temperature.csv": "7eb0e4a91b8e518fb017add09e60d53897cd19f80ac5cbbef282001b4fc7632c",
+      "species.csv": "99884575ebe4a404f1da2f03f1bdd010cf639d2ea6d6b030d31fb41dd5b036b6",
+      "source_exceptions.csv": "d836a64aa6754e41751778735127046e16da0299117345631d726dd14284b463",
+      "coverage.csv": "16a56aee3ad2d127c21b0ca462f5a4753aec7a20c9dfc01e6f82282a29a08989"
+    }
+  },
+  "reaction_counts": {
+    "GRI30": 325,
+    "RMech1": 70,
+    "RMech2": 31,
+    "CRECK159_first": 2459,
+    "CRECK159_last": 2459
+  },
+  "d12_archive_sha256": "7376a73e7be0b8b3d0fbf517bc603cf0817fafe1fcd9ca79c30a68c688aca85b",
+  "d12_provenance_sha256": "5c736ec569f1e01a8b0cab9de26848061fd6944fa165c8dc3eba30505f34aa6c",
+  "d15_archive_sha256": "cc012b05184ce3a0e4475c1dcc728e1377052797f14ad7191e955013332e3657",
+  "d15_provenance_sha256": "f64d232dde9088ef2e2d79245bd38c132b315ed23486871bb1db7bc585e0a5fd",
+  "d15_registry_sha256": "cff0f26352c8e7491f38f5342bb58147523d908975bc4060666938d2f51f5d05",
+  "d10_archive_sha256": "9cad2815a30ba888e3bb37647fddf2f46c41f33dc6b913ea7c19ce94489d607a",
+  "d7_archive_sha256": "704b951b137dfec9035ce81c45a296252529919aae8df87bbe299a003c986e02",
+  "targets": {
+    "GRI30": {
+      "CH4+H": [
+        52
+      ],
+      "CH4+OH": [
+        97
+      ],
+      "CH4+O": [
+        10
+      ]
+    },
+    "RMech1": {
+      "CH4+H": [
+        15
+      ],
+      "CH4+OH": [
+        17
+      ],
+      "CH4+O": [
+        16
+      ]
+    },
+    "CRECK159_first": {
+      "CH4+H": [
+        31
+      ],
+      "CH4+OH": [
+        33
+      ],
+      "CH4+O": [
+        32
+      ]
+    },
+    "CRECK159_last": {
+      "CH4+H": [
+        31
+      ],
+      "CH4+OH": [
+        33
+      ],
+      "CH4+O": [
+        32
+      ]
+    },
+    "RMech2": {
+      "CH4+H": [
+        10
+      ],
+      "CH4+OH": [
+        12
+      ],
+      "CH4+O": [
+        11
+      ]
+    }
+  }
+}
