@@ -1,0 +1,20 @@
+--- a/scripts/aggregate_radical_pool_factorial.py
++++ b/scripts/aggregate_radical_pool_factorial.py
+@@ -24,7 +24,7 @@
+     pairs={f"{m}__{c}" for m in reg["donors"] for c in reg["cases"]}
+     if len(pairs)!=20 or set(prov["baseline_member_sha256"])!=pairs or prov["workflow_run"]!=reg["d12_run"] or not prov["independent_table_match"]:raise ValueError("D12 provenance incomplete")
+     with zipfile.ZipFile(prior/"d12_aggregate_artifact.zip") as f:
+-        summary=json.loads(f.read("summary.json"));status=pd.read_csv(io.BytesIO(f.read("status.csv")));results=pd.read_csv(io.BytesIO(f.read("summary.csv")))
++        summary=json.loads(f.read("summary.json"));status=pd.read_csv(io.BytesIO(f.read("status.csv")));results=pd.read_csv(io.BytesIO(f.read("summary.csv")),float_precision="round_trip")
+     if summary!=dict(expected_pairs=20,passes=20,grid_failures=0,missing_or_inadmissible=0,baseline_mechanisms_unchanged=True) or len(status)!=20 or set(zip(status.mechanism,status.case_id,status.status))!={(m,c,"pass") for m in reg["donors"] for c in reg["cases"]}:raise ValueError("D12 scientific evidence incomplete")
+     if len(results)!=40 or set(zip(results.mechanism,results.case_id,results.scope))!={(m,c,s) for m in reg["donors"] for c in reg["cases"] for s in SCOPES} or not results.accepted.all():raise ValueError("D12 summary roster mismatch")
+     source,cases=load_dataset(dataset)
+@@ -88,7 +88,7 @@
+                 wanted="pass" if all(r["grid_pass"] for r in rows["summary"]) else "grid_failed"
+                 if m["status"]!=wanted:raise ValueError("D13 numerical status mismatch")
+                 for k,r in rows.items():
+-                    reported=pd.read_csv(folder/(k+".csv"),keep_default_na=False)
++                    reported=pd.read_csv(folder/(k+".csv"),keep_default_na=False,float_precision="round_trip")
+                     pd.testing.assert_frame_equal(reported,pd.DataFrame(r),check_exact=False,rtol=1e-10,atol=1e-15,check_dtype=False)
+                     allrows[k].extend(dict(**ident,accepted=wanted=="pass",**x) for x in r)
+                 status.append(dict(**ident,status=wanted))
