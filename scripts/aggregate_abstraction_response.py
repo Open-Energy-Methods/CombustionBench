@@ -156,9 +156,9 @@ def run(dataset,registry,d12prior,d15prior,d10archive,d7archive,d12raw,isolated,
             accepted=all(gates[k] for k in ("profile_grid_pass","rate_grid_pass","restoration_pass"));wanted="pass" if accepted else "numerical_gate_failed"
             if m["status"]!=wanted:raise ValueError("Status mismatch")
             for k,rr in result.items():
-                reported=pd.read_csv(folder/(k+".csv"),float_precision="round_trip",keep_default_na=False)
-                # Blank optional values in CSV correspond to absent values in rows.
-                pd.testing.assert_frame_equal(reported,pd.DataFrame(rr).fillna(""),check_exact=False,rtol=1e-10,atol=1e-15,check_dtype=False)
+                reported=pd.read_csv(folder/(k+".csv"),float_precision="round_trip")
+                # Blank optional numeric values must parse as NaN rather than mixed strings.
+                pd.testing.assert_frame_equal(reported,pd.DataFrame(rr),check_exact=False,rtol=1e-10,atol=1e-15,check_dtype=False)
                 allrows[k].extend(dict(**ident,accepted=accepted,**r) for r in rr)
             status.append(dict(**ident,status=wanted,**gates))
         except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError,AssertionError) as e:
