@@ -1,0 +1,41 @@
+{
+  "protocol": "D15_family_nested_attribution_v1",
+  "d14_run": 50482729333,
+  "d14_archive_sha256": "e84b12ee65297852e96738eeaa81208af69a8c9d9d5d725dc494dba123f46808",
+  "d14_provenance_sha256": "5b219da39fa0c6dfb2c37cf8c6d8db4f35ccf069f91451328c7244e4fca3eca7",
+  "d14_registry_sha256": "b2f7360bffbe0dffbda8437c1e353a587080b1cc36b8ed3049dacb0ddbd68b71",
+  "d14_solver_sha256": "afa1e62948227670d6c1793562ca908a9485e03dae56b66331cc92bd602c5eb7",
+  "donors": [
+    "GRI30",
+    "RMech1",
+    "CRECK159_first",
+    "CRECK159_last"
+  ],
+  "cases": [
+    "G2023_P1_H25_PHI08",
+    "G2023_P3_H50_PHI08",
+    "G2023_P3_H50_PHI12",
+    "G2023_P5_H25_PHI12",
+    "G2023_P5_H75_PHI08"
+  ],
+  "reduced": "RMech2",
+  "focus_children": [
+    "CH4",
+    "minor"
+  ],
+  "focus_metrics": [
+    "nested_other",
+    "H+other",
+    "OH+other"
+  ],
+  "buckets": [
+    "CH4+H",
+    "CH4+OH",
+    "CH4+O",
+    "other_CH4_CH3",
+    "other_CH3"
+  ],
+  "endpoint_gate": 1e-08,
+  "grid_gate": 0.05,
+  "closure_gate": 1e-09
+}
