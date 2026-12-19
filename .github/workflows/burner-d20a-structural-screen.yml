@@ -1,0 +1,54 @@
+name: D20a structural closure replay
+on:
+  push:
+    paths:
+      - 'scripts/inspect_reduced_methyl_closure.py'
+      - 'tests/test_inspect_reduced_methyl_closure.py'
+      - '.github/workflows/burner-d20a-structural-screen.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -p test_inspect_reduced_methyl_closure.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50543976513
+          pattern: "*__G2023_*"
+          path: d18_raw
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50550582560
+          pattern: "*__G2023_*"
+          path: d19_raw
+      - run: python scripts/inspect_reduced_methyl_closure.py --registry data/benchmarks/d19_methyl_pair_removal_identity.json --evidence results/evidence-v0.4d19 --d18raw d18_raw --d19raw d19_raw --output results/d20a-replay
+      - name: Reproduce local evidence tables
+        run: |
+          python - <<'PY'
+          import io,json,zipfile
+          import pandas as pd
+          from pathlib import Path
+          with zipfile.ZipFile("results/evidence-v0.4d20a/d20a_structural_screen.zip") as z:
+              for n in z.namelist():
+                  a=Path("results/d20a-replay")/n
+                  if n.endswith(".csv"):
+                      pd.testing.assert_frame_equal(pd.read_csv(io.BytesIO(z.read(n))),pd.read_csv(a),check_exact=False,rtol=1e-10,atol=1e-15,check_dtype=False)
+                  elif n.endswith(".json"):
+                      assert json.loads(z.read(n))==json.loads(a.read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d20a-structural-closure-replay
+          path: results/d20a-replay/

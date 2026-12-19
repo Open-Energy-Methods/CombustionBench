@@ -1,0 +1,13 @@
+mechanism,species_count,CH3_reaction_entries,topology,entries,unique_signatures
+GRI30,53,56,missing_signature_existing_participants,8,8
+GRI30,53,56,missing_signature_new_species,36,36
+GRI30,53,56,shared_stoichiometric_signature,12,12
+RMech1,30,21,missing_signature_existing_participants,2,2
+RMech1,30,21,missing_signature_new_species,7,7
+RMech1,30,21,shared_stoichiometric_signature,12,12
+CRECK159_first,159,306,missing_signature_existing_participants,12,12
+CRECK159_first,159,306,missing_signature_new_species,282,258
+CRECK159_first,159,306,shared_stoichiometric_signature,12,12
+CRECK159_last,159,306,missing_signature_existing_participants,12,12
+CRECK159_last,159,306,missing_signature_new_species,282,258
+CRECK159_last,159,306,shared_stoichiometric_signature,12,12
