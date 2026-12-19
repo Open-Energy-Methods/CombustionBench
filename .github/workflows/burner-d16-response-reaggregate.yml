@@ -1,0 +1,45 @@
+name: D16 independent native response reaggregate
+on:
+  push:
+    paths:
+      - '.github/workflows/burner-d16-response-reaggregate.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50487865221
+          pattern: "*__G2023_*"
+          path: isolated
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50409021310
+          pattern: "*__G2023_*"
+          path: d12_raw
+      - run: python scripts/aggregate_abstraction_response.py --dataset results/gerasimov_source --registry data/benchmarks/d16_abstraction_response_identity.json --d12prior results/evidence-v0.4d12 --d15prior results/evidence-v0.4d15 --d10archive results/evidence-v0.4d10/d10_aggregate_artifact.zip --d7archive results/evidence-v0.4d9/d7_aggregate_artifact.zip --d12raw d12_raw --isolated isolated --output results/d16
+      - name: Require all registered slots be present and classified
+        run: python -c 'import json; d=json.load(open("results/d16/summary.json")); assert d["passes"]+d["numerical_gate_failures"]==25 and d["missing_or_inadmissible"]==0, d'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d16-native-response-reaggregate
+          path: results/d16/
