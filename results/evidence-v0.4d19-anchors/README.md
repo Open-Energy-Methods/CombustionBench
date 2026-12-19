@@ -1,3 +1,5 @@
+> The D19 new native campaign is now complete: [full verified evidence](../evidence-v0.4d19/README.md). Historical inherited D18 anchors retained below.
+
 # D19 inherited axis evidence — no new D19 flame solutions
 
 Sixty matched-cell CH3 donor-versus-RMech2 comparisons from exact D18 baseline and negative-wide individual axes (20 donor slots × three inherited extra-grid vertices). Raw members pinned by the D19 registry, D18 verified archive and source hashes validated. Reproduce with scripts/summarize_methyl_pair_anchors.py.

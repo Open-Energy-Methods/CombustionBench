@@ -1,0 +1,12 @@
+{
+  "expected_slots": 20,
+  "passes": 20,
+  "numerical_gate_failures": 0,
+  "missing_or_inadmissible": 0,
+  "planned_new_states": 1520,
+  "inherited_axis_states": 120,
+  "reduced_baseline_states": 10,
+  "rmech2_interventions": 0,
+  "baseline_mechanisms_unchanged": true,
+  "no_rate_fitting": true
+}
