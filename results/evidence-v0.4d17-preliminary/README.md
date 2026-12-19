@@ -1,3 +1,5 @@
+> **Superseded by the full verified D17 evidence:** [25/25 final results](../evidence-v0.4d17/README.md). Historical 17-slot snapshot retained below.
+
 # D17 preliminary verified slots (17/25)
 
 This snapshot is **not the full campaign result**. [Registered workflow](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/50523445850) continues with 8 unaccepted/unfinished slots. All 65 regression tests passed and the 17 accepted slots passed independent raw-data reconstruction, worker table replay and both-grid/corner-control gates. Numerical-gate failures: 0. Full CI aggregate verification remains pending.
