@@ -1,3 +1,5 @@
+> The D18 native perturbation campaign is now complete: [full verified evidence](../evidence-v0.4d18/README.md). Historical baseline reanalysis retained below.
+
 # D18 preliminary baseline partition — no D18 perturbation results
 
 This is a new disjoint stoichiometric regrouping of exact, previously accepted D10 native raw rate arrays on both grids. All 25 D10 ZIP digests are validated against the original archive; all per-reaction creation/destruction/net integrals match D10. D16 native roster and D17 final evidence are pinned. The 600 rows include absent groups and non-intervened remainder, not inferred rates. Reproduce using scripts/summarize_methyl_sink_baseline.py after retrieving the pinned D10 and D16 raw artifacts.

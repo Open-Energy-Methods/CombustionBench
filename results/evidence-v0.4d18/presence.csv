@@ -1,0 +1,301 @@
+mechanism,case_id,accepted,family,present,intervened,reaction_count,reaction_indices,rate_types,third_body_count
+GRI30,G2023_P1_H25_PHI08,True,CH3+O,True,True,2,"[9, 283]","[""ArrheniusRate""]",0
+GRI30,G2023_P1_H25_PHI08,True,CH3+OH,True,True,6,"[60, 65, 94, 95, 96, 287]","[""ArrheniusRate"", ""TroeRate""]",1
+GRI30,G2023_P1_H25_PHI08,True,CH3+O2,True,True,2,"[154, 155]","[""ArrheniusRate""]",0
+GRI30,G2023_P1_H25_PHI08,True,CH3+HO2,True,True,2,"[117, 118]","[""ArrheniusRate""]",0
+GRI30,G2023_P1_H25_PHI08,True,CH3+H_assoc,True,True,1,[51],"[""TroeRate""]",1
+GRI30,G2023_P1_H25_PHI08,True,2CH3_assoc_C2H6,True,True,1,[157],"[""TroeRate""]",1
+GRI30,G2023_P1_H25_PHI08,True,2CH3_other,True,True,3,"[138, 149, 158]","[""ArrheniusRate""]",0
+GRI30,G2023_P1_H25_PHI08,True,CH4+H,True,False,1,[52],"[""ArrheniusRate""]",0
+GRI30,G2023_P1_H25_PHI08,True,CH4+OH,True,False,1,[97],"[""ArrheniusRate""]",0
+GRI30,G2023_P1_H25_PHI08,True,CH4+O,True,False,1,[10],"[""ArrheniusRate""]",0
+GRI30,G2023_P1_H25_PHI08,True,other_net_CH3,True,False,36,"[24, 25, 49, 80, 109, 123, 128, 135, 137, 145, 148, 153, 156, 159, 160, 161, 162, 163, 164, 210, 254, 255, 274, 275, 288, 296, 297, 299, 300, 301, 307, 311, 316, 317, 320, 324]","[""ArrheniusRate"", ""TroeRate""]",4
+GRI30,G2023_P1_H25_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+GRI30,G2023_P3_H50_PHI08,True,CH3+O,True,True,2,"[9, 283]","[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI08,True,CH3+OH,True,True,6,"[60, 65, 94, 95, 96, 287]","[""ArrheniusRate"", ""TroeRate""]",1
+GRI30,G2023_P3_H50_PHI08,True,CH3+O2,True,True,2,"[154, 155]","[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI08,True,CH3+HO2,True,True,2,"[117, 118]","[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI08,True,CH3+H_assoc,True,True,1,[51],"[""TroeRate""]",1
+GRI30,G2023_P3_H50_PHI08,True,2CH3_assoc_C2H6,True,True,1,[157],"[""TroeRate""]",1
+GRI30,G2023_P3_H50_PHI08,True,2CH3_other,True,True,3,"[138, 149, 158]","[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI08,True,CH4+H,True,False,1,[52],"[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI08,True,CH4+OH,True,False,1,[97],"[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI08,True,CH4+O,True,False,1,[10],"[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI08,True,other_net_CH3,True,False,36,"[24, 25, 49, 80, 109, 123, 128, 135, 137, 145, 148, 153, 156, 159, 160, 161, 162, 163, 164, 210, 254, 255, 274, 275, 288, 296, 297, 299, 300, 301, 307, 311, 316, 317, 320, 324]","[""ArrheniusRate"", ""TroeRate""]",4
+GRI30,G2023_P3_H50_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+GRI30,G2023_P3_H50_PHI12,True,CH3+O,True,True,2,"[9, 283]","[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI12,True,CH3+OH,True,True,6,"[60, 65, 94, 95, 96, 287]","[""ArrheniusRate"", ""TroeRate""]",1
+GRI30,G2023_P3_H50_PHI12,True,CH3+O2,True,True,2,"[154, 155]","[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI12,True,CH3+HO2,True,True,2,"[117, 118]","[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI12,True,CH3+H_assoc,True,True,1,[51],"[""TroeRate""]",1
+GRI30,G2023_P3_H50_PHI12,True,2CH3_assoc_C2H6,True,True,1,[157],"[""TroeRate""]",1
+GRI30,G2023_P3_H50_PHI12,True,2CH3_other,True,True,3,"[138, 149, 158]","[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI12,True,CH4+H,True,False,1,[52],"[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI12,True,CH4+OH,True,False,1,[97],"[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI12,True,CH4+O,True,False,1,[10],"[""ArrheniusRate""]",0
+GRI30,G2023_P3_H50_PHI12,True,other_net_CH3,True,False,36,"[24, 25, 49, 80, 109, 123, 128, 135, 137, 145, 148, 153, 156, 159, 160, 161, 162, 163, 164, 210, 254, 255, 274, 275, 288, 296, 297, 299, 300, 301, 307, 311, 316, 317, 320, 324]","[""ArrheniusRate"", ""TroeRate""]",4
+GRI30,G2023_P3_H50_PHI12,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+GRI30,G2023_P5_H25_PHI12,True,CH3+O,True,True,2,"[9, 283]","[""ArrheniusRate""]",0
+GRI30,G2023_P5_H25_PHI12,True,CH3+OH,True,True,6,"[60, 65, 94, 95, 96, 287]","[""ArrheniusRate"", ""TroeRate""]",1
+GRI30,G2023_P5_H25_PHI12,True,CH3+O2,True,True,2,"[154, 155]","[""ArrheniusRate""]",0
+GRI30,G2023_P5_H25_PHI12,True,CH3+HO2,True,True,2,"[117, 118]","[""ArrheniusRate""]",0
+GRI30,G2023_P5_H25_PHI12,True,CH3+H_assoc,True,True,1,[51],"[""TroeRate""]",1
+GRI30,G2023_P5_H25_PHI12,True,2CH3_assoc_C2H6,True,True,1,[157],"[""TroeRate""]",1
+GRI30,G2023_P5_H25_PHI12,True,2CH3_other,True,True,3,"[138, 149, 158]","[""ArrheniusRate""]",0
+GRI30,G2023_P5_H25_PHI12,True,CH4+H,True,False,1,[52],"[""ArrheniusRate""]",0
+GRI30,G2023_P5_H25_PHI12,True,CH4+OH,True,False,1,[97],"[""ArrheniusRate""]",0
+GRI30,G2023_P5_H25_PHI12,True,CH4+O,True,False,1,[10],"[""ArrheniusRate""]",0
+GRI30,G2023_P5_H25_PHI12,True,other_net_CH3,True,False,36,"[24, 25, 49, 80, 109, 123, 128, 135, 137, 145, 148, 153, 156, 159, 160, 161, 162, 163, 164, 210, 254, 255, 274, 275, 288, 296, 297, 299, 300, 301, 307, 311, 316, 317, 320, 324]","[""ArrheniusRate"", ""TroeRate""]",4
+GRI30,G2023_P5_H25_PHI12,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+GRI30,G2023_P5_H75_PHI08,True,CH3+O,True,True,2,"[9, 283]","[""ArrheniusRate""]",0
+GRI30,G2023_P5_H75_PHI08,True,CH3+OH,True,True,6,"[60, 65, 94, 95, 96, 287]","[""ArrheniusRate"", ""TroeRate""]",1
+GRI30,G2023_P5_H75_PHI08,True,CH3+O2,True,True,2,"[154, 155]","[""ArrheniusRate""]",0
+GRI30,G2023_P5_H75_PHI08,True,CH3+HO2,True,True,2,"[117, 118]","[""ArrheniusRate""]",0
+GRI30,G2023_P5_H75_PHI08,True,CH3+H_assoc,True,True,1,[51],"[""TroeRate""]",1
+GRI30,G2023_P5_H75_PHI08,True,2CH3_assoc_C2H6,True,True,1,[157],"[""TroeRate""]",1
+GRI30,G2023_P5_H75_PHI08,True,2CH3_other,True,True,3,"[138, 149, 158]","[""ArrheniusRate""]",0
+GRI30,G2023_P5_H75_PHI08,True,CH4+H,True,False,1,[52],"[""ArrheniusRate""]",0
+GRI30,G2023_P5_H75_PHI08,True,CH4+OH,True,False,1,[97],"[""ArrheniusRate""]",0
+GRI30,G2023_P5_H75_PHI08,True,CH4+O,True,False,1,[10],"[""ArrheniusRate""]",0
+GRI30,G2023_P5_H75_PHI08,True,other_net_CH3,True,False,36,"[24, 25, 49, 80, 109, 123, 128, 135, 137, 145, 148, 153, 156, 159, 160, 161, 162, 163, 164, 210, 254, 255, 274, 275, 288, 296, 297, 299, 300, 301, 307, 311, 316, 317, 320, 324]","[""ArrheniusRate"", ""TroeRate""]",4
+GRI30,G2023_P5_H75_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+RMech1,G2023_P1_H25_PHI08,True,CH3+O,True,True,1,[29],"[""ArrheniusRate""]",0
+RMech1,G2023_P1_H25_PHI08,True,CH3+OH,True,True,3,"[30, 31, 32]","[""ArrheniusRate"", ""PlogRate""]",0
+RMech1,G2023_P1_H25_PHI08,True,CH3+O2,True,True,3,"[26, 27, 28]","[""ArrheniusRate"", ""TroeRate""]",1
+RMech1,G2023_P1_H25_PHI08,True,CH3+HO2,True,True,2,"[20, 33]","[""ArrheniusRate""]",0
+RMech1,G2023_P1_H25_PHI08,True,CH3+H_assoc,True,True,1,[14],"[""TroeRate""]",1
+RMech1,G2023_P1_H25_PHI08,True,2CH3_assoc_C2H6,True,True,1,[52],"[""TroeRate""]",1
+RMech1,G2023_P1_H25_PHI08,True,2CH3_other,True,True,1,[58],"[""PlogRate""]",0
+RMech1,G2023_P1_H25_PHI08,True,CH4+H,True,False,1,[15],"[""ArrheniusRate""]",0
+RMech1,G2023_P1_H25_PHI08,True,CH4+OH,True,False,1,[17],"[""ArrheniusRate""]",0
+RMech1,G2023_P1_H25_PHI08,True,CH4+O,True,False,1,[16],"[""ArrheniusRate""]",0
+RMech1,G2023_P1_H25_PHI08,True,other_net_CH3,True,False,6,"[18, 19, 34, 43, 48, 61]","[""ArrheniusRate""]",0
+RMech1,G2023_P1_H25_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+RMech1,G2023_P3_H50_PHI08,True,CH3+O,True,True,1,[29],"[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI08,True,CH3+OH,True,True,3,"[30, 31, 32]","[""ArrheniusRate"", ""PlogRate""]",0
+RMech1,G2023_P3_H50_PHI08,True,CH3+O2,True,True,3,"[26, 27, 28]","[""ArrheniusRate"", ""TroeRate""]",1
+RMech1,G2023_P3_H50_PHI08,True,CH3+HO2,True,True,2,"[20, 33]","[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI08,True,CH3+H_assoc,True,True,1,[14],"[""TroeRate""]",1
+RMech1,G2023_P3_H50_PHI08,True,2CH3_assoc_C2H6,True,True,1,[52],"[""TroeRate""]",1
+RMech1,G2023_P3_H50_PHI08,True,2CH3_other,True,True,1,[58],"[""PlogRate""]",0
+RMech1,G2023_P3_H50_PHI08,True,CH4+H,True,False,1,[15],"[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI08,True,CH4+OH,True,False,1,[17],"[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI08,True,CH4+O,True,False,1,[16],"[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI08,True,other_net_CH3,True,False,6,"[18, 19, 34, 43, 48, 61]","[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+RMech1,G2023_P3_H50_PHI12,True,CH3+O,True,True,1,[29],"[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI12,True,CH3+OH,True,True,3,"[30, 31, 32]","[""ArrheniusRate"", ""PlogRate""]",0
+RMech1,G2023_P3_H50_PHI12,True,CH3+O2,True,True,3,"[26, 27, 28]","[""ArrheniusRate"", ""TroeRate""]",1
+RMech1,G2023_P3_H50_PHI12,True,CH3+HO2,True,True,2,"[20, 33]","[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI12,True,CH3+H_assoc,True,True,1,[14],"[""TroeRate""]",1
+RMech1,G2023_P3_H50_PHI12,True,2CH3_assoc_C2H6,True,True,1,[52],"[""TroeRate""]",1
+RMech1,G2023_P3_H50_PHI12,True,2CH3_other,True,True,1,[58],"[""PlogRate""]",0
+RMech1,G2023_P3_H50_PHI12,True,CH4+H,True,False,1,[15],"[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI12,True,CH4+OH,True,False,1,[17],"[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI12,True,CH4+O,True,False,1,[16],"[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI12,True,other_net_CH3,True,False,6,"[18, 19, 34, 43, 48, 61]","[""ArrheniusRate""]",0
+RMech1,G2023_P3_H50_PHI12,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+RMech1,G2023_P5_H25_PHI12,True,CH3+O,True,True,1,[29],"[""ArrheniusRate""]",0
+RMech1,G2023_P5_H25_PHI12,True,CH3+OH,True,True,3,"[30, 31, 32]","[""ArrheniusRate"", ""PlogRate""]",0
+RMech1,G2023_P5_H25_PHI12,True,CH3+O2,True,True,3,"[26, 27, 28]","[""ArrheniusRate"", ""TroeRate""]",1
+RMech1,G2023_P5_H25_PHI12,True,CH3+HO2,True,True,2,"[20, 33]","[""ArrheniusRate""]",0
+RMech1,G2023_P5_H25_PHI12,True,CH3+H_assoc,True,True,1,[14],"[""TroeRate""]",1
+RMech1,G2023_P5_H25_PHI12,True,2CH3_assoc_C2H6,True,True,1,[52],"[""TroeRate""]",1
+RMech1,G2023_P5_H25_PHI12,True,2CH3_other,True,True,1,[58],"[""PlogRate""]",0
+RMech1,G2023_P5_H25_PHI12,True,CH4+H,True,False,1,[15],"[""ArrheniusRate""]",0
+RMech1,G2023_P5_H25_PHI12,True,CH4+OH,True,False,1,[17],"[""ArrheniusRate""]",0
+RMech1,G2023_P5_H25_PHI12,True,CH4+O,True,False,1,[16],"[""ArrheniusRate""]",0
+RMech1,G2023_P5_H25_PHI12,True,other_net_CH3,True,False,6,"[18, 19, 34, 43, 48, 61]","[""ArrheniusRate""]",0
+RMech1,G2023_P5_H25_PHI12,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+RMech1,G2023_P5_H75_PHI08,True,CH3+O,True,True,1,[29],"[""ArrheniusRate""]",0
+RMech1,G2023_P5_H75_PHI08,True,CH3+OH,True,True,3,"[30, 31, 32]","[""ArrheniusRate"", ""PlogRate""]",0
+RMech1,G2023_P5_H75_PHI08,True,CH3+O2,True,True,3,"[26, 27, 28]","[""ArrheniusRate"", ""TroeRate""]",1
+RMech1,G2023_P5_H75_PHI08,True,CH3+HO2,True,True,2,"[20, 33]","[""ArrheniusRate""]",0
+RMech1,G2023_P5_H75_PHI08,True,CH3+H_assoc,True,True,1,[14],"[""TroeRate""]",1
+RMech1,G2023_P5_H75_PHI08,True,2CH3_assoc_C2H6,True,True,1,[52],"[""TroeRate""]",1
+RMech1,G2023_P5_H75_PHI08,True,2CH3_other,True,True,1,[58],"[""PlogRate""]",0
+RMech1,G2023_P5_H75_PHI08,True,CH4+H,True,False,1,[15],"[""ArrheniusRate""]",0
+RMech1,G2023_P5_H75_PHI08,True,CH4+OH,True,False,1,[17],"[""ArrheniusRate""]",0
+RMech1,G2023_P5_H75_PHI08,True,CH4+O,True,False,1,[16],"[""ArrheniusRate""]",0
+RMech1,G2023_P5_H75_PHI08,True,other_net_CH3,True,False,6,"[18, 19, 34, 43, 48, 61]","[""ArrheniusRate""]",0
+RMech1,G2023_P5_H75_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+CRECK159_first,G2023_P1_H25_PHI08,True,CH3+O,True,True,2,"[68, 1006]","[""ArrheniusRate""]",1
+CRECK159_first,G2023_P1_H25_PHI08,True,CH3+OH,True,True,6,"[69, 70, 71, 72, 73, 85]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",1
+CRECK159_first,G2023_P1_H25_PHI08,True,CH3+O2,True,True,3,"[65, 66, 67]","[""ArrheniusRate"", ""TroeRate""]",1
+CRECK159_first,G2023_P1_H25_PHI08,True,CH3+HO2,True,True,2,"[36, 74]","[""ArrheniusRate""]",0
+CRECK159_first,G2023_P1_H25_PHI08,True,CH3+H_assoc,True,True,1,[30],"[""TroeRate""]",1
+CRECK159_first,G2023_P1_H25_PHI08,True,2CH3_assoc_C2H6,True,True,1,[153],"[""TroeRate""]",1
+CRECK159_first,G2023_P1_H25_PHI08,True,2CH3_other,True,True,4,"[37, 173, 888, 891]","[""ArrheniusRate"", ""PlogRate""]",0
+CRECK159_first,G2023_P1_H25_PHI08,True,CH4+H,True,False,1,[31],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P1_H25_PHI08,True,CH4+OH,True,False,1,[33],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P1_H25_PHI08,True,CH4+O,True,False,1,[32],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P1_H25_PHI08,True,other_net_CH3,True,False,284,"[34, 35, 47, 51, 80, 98, 99, 116, 125, 134, 150, 161, 162, 169, 189, 192, 197, 211, 212, 213, 216, 217, 236, 237, 240, 252, 257, 266, 267, 273, 275, 278, 279, 284, 293, 299, 307, 315, 320, 324, 334, 345, 352, 355, 358, 359, 360, 365, 366, 367, 368, 369, 370, 377, 378, 385, 395, 402, 404, 408, 409, 412, 413, 417, 422, 424, 426, 435, 436, 437, 468, 486, 498, 506, 518, 519, 524, 528, 530, 531, 532, 533, 553, 569, 574, 581, 592, 595, 606, 617, 618, 629, 639, 640, 641, 642, 647, 648, 663, 680, 681, 684, 685, 691, 698, 700, 703, 710, 711, 713, 740, 772, 786, 801, 802, 803, 820, 824, 834, 835, 836, 840, 841, 847, 854, 859, 876, 877, 878, 879, 880, 886, 887, 896, 898, 908, 911, 914, 918, 945, 952, 968, 979, 980, 984, 986, 988, 991, 994, 1005, 1024, 1038, 1045, 1062, 1063, 1066, 1068, 1069, 1070, 1073, 1083, 1084, 1085, 1086, 1087, 1090, 1094, 1095, 1102, 1107, 1110, 1111, 1113, 1119, 1122, 1123, 1142, 1144, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1377, 1398, 1422, 1470, 1496, 1523, 1550, 1577, 1604, 1630, 1656, 1695, 1722, 1748, 1775, 1824, 1843, 1865, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1913, 1952, 1997, 2078, 2089, 2113, 2122, 2153, 2157, 2158, 2159, 2160, 2161, 2162, 2163, 2164, 2167, 2170, 2183, 2184, 2280, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2296, 2301, 2308, 2317, 2318, 2322, 2327, 2329, 2330, 2369, 2370, 2371, 2374, 2377, 2378, 2381, 2382, 2384, 2403, 2410, 2411, 2423]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",13
+CRECK159_first,G2023_P1_H25_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+CRECK159_first,G2023_P3_H50_PHI08,True,CH3+O,True,True,2,"[68, 1006]","[""ArrheniusRate""]",1
+CRECK159_first,G2023_P3_H50_PHI08,True,CH3+OH,True,True,6,"[69, 70, 71, 72, 73, 85]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",1
+CRECK159_first,G2023_P3_H50_PHI08,True,CH3+O2,True,True,3,"[65, 66, 67]","[""ArrheniusRate"", ""TroeRate""]",1
+CRECK159_first,G2023_P3_H50_PHI08,True,CH3+HO2,True,True,2,"[36, 74]","[""ArrheniusRate""]",0
+CRECK159_first,G2023_P3_H50_PHI08,True,CH3+H_assoc,True,True,1,[30],"[""TroeRate""]",1
+CRECK159_first,G2023_P3_H50_PHI08,True,2CH3_assoc_C2H6,True,True,1,[153],"[""TroeRate""]",1
+CRECK159_first,G2023_P3_H50_PHI08,True,2CH3_other,True,True,4,"[37, 173, 888, 891]","[""ArrheniusRate"", ""PlogRate""]",0
+CRECK159_first,G2023_P3_H50_PHI08,True,CH4+H,True,False,1,[31],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P3_H50_PHI08,True,CH4+OH,True,False,1,[33],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P3_H50_PHI08,True,CH4+O,True,False,1,[32],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P3_H50_PHI08,True,other_net_CH3,True,False,284,"[34, 35, 47, 51, 80, 98, 99, 116, 125, 134, 150, 161, 162, 169, 189, 192, 197, 211, 212, 213, 216, 217, 236, 237, 240, 252, 257, 266, 267, 273, 275, 278, 279, 284, 293, 299, 307, 315, 320, 324, 334, 345, 352, 355, 358, 359, 360, 365, 366, 367, 368, 369, 370, 377, 378, 385, 395, 402, 404, 408, 409, 412, 413, 417, 422, 424, 426, 435, 436, 437, 468, 486, 498, 506, 518, 519, 524, 528, 530, 531, 532, 533, 553, 569, 574, 581, 592, 595, 606, 617, 618, 629, 639, 640, 641, 642, 647, 648, 663, 680, 681, 684, 685, 691, 698, 700, 703, 710, 711, 713, 740, 772, 786, 801, 802, 803, 820, 824, 834, 835, 836, 840, 841, 847, 854, 859, 876, 877, 878, 879, 880, 886, 887, 896, 898, 908, 911, 914, 918, 945, 952, 968, 979, 980, 984, 986, 988, 991, 994, 1005, 1024, 1038, 1045, 1062, 1063, 1066, 1068, 1069, 1070, 1073, 1083, 1084, 1085, 1086, 1087, 1090, 1094, 1095, 1102, 1107, 1110, 1111, 1113, 1119, 1122, 1123, 1142, 1144, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1377, 1398, 1422, 1470, 1496, 1523, 1550, 1577, 1604, 1630, 1656, 1695, 1722, 1748, 1775, 1824, 1843, 1865, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1913, 1952, 1997, 2078, 2089, 2113, 2122, 2153, 2157, 2158, 2159, 2160, 2161, 2162, 2163, 2164, 2167, 2170, 2183, 2184, 2280, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2296, 2301, 2308, 2317, 2318, 2322, 2327, 2329, 2330, 2369, 2370, 2371, 2374, 2377, 2378, 2381, 2382, 2384, 2403, 2410, 2411, 2423]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",13
+CRECK159_first,G2023_P3_H50_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+CRECK159_first,G2023_P3_H50_PHI12,True,CH3+O,True,True,2,"[68, 1006]","[""ArrheniusRate""]",1
+CRECK159_first,G2023_P3_H50_PHI12,True,CH3+OH,True,True,6,"[69, 70, 71, 72, 73, 85]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",1
+CRECK159_first,G2023_P3_H50_PHI12,True,CH3+O2,True,True,3,"[65, 66, 67]","[""ArrheniusRate"", ""TroeRate""]",1
+CRECK159_first,G2023_P3_H50_PHI12,True,CH3+HO2,True,True,2,"[36, 74]","[""ArrheniusRate""]",0
+CRECK159_first,G2023_P3_H50_PHI12,True,CH3+H_assoc,True,True,1,[30],"[""TroeRate""]",1
+CRECK159_first,G2023_P3_H50_PHI12,True,2CH3_assoc_C2H6,True,True,1,[153],"[""TroeRate""]",1
+CRECK159_first,G2023_P3_H50_PHI12,True,2CH3_other,True,True,4,"[37, 173, 888, 891]","[""ArrheniusRate"", ""PlogRate""]",0
+CRECK159_first,G2023_P3_H50_PHI12,True,CH4+H,True,False,1,[31],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P3_H50_PHI12,True,CH4+OH,True,False,1,[33],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P3_H50_PHI12,True,CH4+O,True,False,1,[32],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P3_H50_PHI12,True,other_net_CH3,True,False,284,"[34, 35, 47, 51, 80, 98, 99, 116, 125, 134, 150, 161, 162, 169, 189, 192, 197, 211, 212, 213, 216, 217, 236, 237, 240, 252, 257, 266, 267, 273, 275, 278, 279, 284, 293, 299, 307, 315, 320, 324, 334, 345, 352, 355, 358, 359, 360, 365, 366, 367, 368, 369, 370, 377, 378, 385, 395, 402, 404, 408, 409, 412, 413, 417, 422, 424, 426, 435, 436, 437, 468, 486, 498, 506, 518, 519, 524, 528, 530, 531, 532, 533, 553, 569, 574, 581, 592, 595, 606, 617, 618, 629, 639, 640, 641, 642, 647, 648, 663, 680, 681, 684, 685, 691, 698, 700, 703, 710, 711, 713, 740, 772, 786, 801, 802, 803, 820, 824, 834, 835, 836, 840, 841, 847, 854, 859, 876, 877, 878, 879, 880, 886, 887, 896, 898, 908, 911, 914, 918, 945, 952, 968, 979, 980, 984, 986, 988, 991, 994, 1005, 1024, 1038, 1045, 1062, 1063, 1066, 1068, 1069, 1070, 1073, 1083, 1084, 1085, 1086, 1087, 1090, 1094, 1095, 1102, 1107, 1110, 1111, 1113, 1119, 1122, 1123, 1142, 1144, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1377, 1398, 1422, 1470, 1496, 1523, 1550, 1577, 1604, 1630, 1656, 1695, 1722, 1748, 1775, 1824, 1843, 1865, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1913, 1952, 1997, 2078, 2089, 2113, 2122, 2153, 2157, 2158, 2159, 2160, 2161, 2162, 2163, 2164, 2167, 2170, 2183, 2184, 2280, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2296, 2301, 2308, 2317, 2318, 2322, 2327, 2329, 2330, 2369, 2370, 2371, 2374, 2377, 2378, 2381, 2382, 2384, 2403, 2410, 2411, 2423]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",13
+CRECK159_first,G2023_P3_H50_PHI12,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+CRECK159_first,G2023_P5_H25_PHI12,True,CH3+O,True,True,2,"[68, 1006]","[""ArrheniusRate""]",1
+CRECK159_first,G2023_P5_H25_PHI12,True,CH3+OH,True,True,6,"[69, 70, 71, 72, 73, 85]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",1
+CRECK159_first,G2023_P5_H25_PHI12,True,CH3+O2,True,True,3,"[65, 66, 67]","[""ArrheniusRate"", ""TroeRate""]",1
+CRECK159_first,G2023_P5_H25_PHI12,True,CH3+HO2,True,True,2,"[36, 74]","[""ArrheniusRate""]",0
+CRECK159_first,G2023_P5_H25_PHI12,True,CH3+H_assoc,True,True,1,[30],"[""TroeRate""]",1
+CRECK159_first,G2023_P5_H25_PHI12,True,2CH3_assoc_C2H6,True,True,1,[153],"[""TroeRate""]",1
+CRECK159_first,G2023_P5_H25_PHI12,True,2CH3_other,True,True,4,"[37, 173, 888, 891]","[""ArrheniusRate"", ""PlogRate""]",0
+CRECK159_first,G2023_P5_H25_PHI12,True,CH4+H,True,False,1,[31],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P5_H25_PHI12,True,CH4+OH,True,False,1,[33],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P5_H25_PHI12,True,CH4+O,True,False,1,[32],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P5_H25_PHI12,True,other_net_CH3,True,False,284,"[34, 35, 47, 51, 80, 98, 99, 116, 125, 134, 150, 161, 162, 169, 189, 192, 197, 211, 212, 213, 216, 217, 236, 237, 240, 252, 257, 266, 267, 273, 275, 278, 279, 284, 293, 299, 307, 315, 320, 324, 334, 345, 352, 355, 358, 359, 360, 365, 366, 367, 368, 369, 370, 377, 378, 385, 395, 402, 404, 408, 409, 412, 413, 417, 422, 424, 426, 435, 436, 437, 468, 486, 498, 506, 518, 519, 524, 528, 530, 531, 532, 533, 553, 569, 574, 581, 592, 595, 606, 617, 618, 629, 639, 640, 641, 642, 647, 648, 663, 680, 681, 684, 685, 691, 698, 700, 703, 710, 711, 713, 740, 772, 786, 801, 802, 803, 820, 824, 834, 835, 836, 840, 841, 847, 854, 859, 876, 877, 878, 879, 880, 886, 887, 896, 898, 908, 911, 914, 918, 945, 952, 968, 979, 980, 984, 986, 988, 991, 994, 1005, 1024, 1038, 1045, 1062, 1063, 1066, 1068, 1069, 1070, 1073, 1083, 1084, 1085, 1086, 1087, 1090, 1094, 1095, 1102, 1107, 1110, 1111, 1113, 1119, 1122, 1123, 1142, 1144, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1377, 1398, 1422, 1470, 1496, 1523, 1550, 1577, 1604, 1630, 1656, 1695, 1722, 1748, 1775, 1824, 1843, 1865, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1913, 1952, 1997, 2078, 2089, 2113, 2122, 2153, 2157, 2158, 2159, 2160, 2161, 2162, 2163, 2164, 2167, 2170, 2183, 2184, 2280, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2296, 2301, 2308, 2317, 2318, 2322, 2327, 2329, 2330, 2369, 2370, 2371, 2374, 2377, 2378, 2381, 2382, 2384, 2403, 2410, 2411, 2423]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",13
+CRECK159_first,G2023_P5_H25_PHI12,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+CRECK159_first,G2023_P5_H75_PHI08,True,CH3+O,True,True,2,"[68, 1006]","[""ArrheniusRate""]",1
+CRECK159_first,G2023_P5_H75_PHI08,True,CH3+OH,True,True,6,"[69, 70, 71, 72, 73, 85]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",1
+CRECK159_first,G2023_P5_H75_PHI08,True,CH3+O2,True,True,3,"[65, 66, 67]","[""ArrheniusRate"", ""TroeRate""]",1
+CRECK159_first,G2023_P5_H75_PHI08,True,CH3+HO2,True,True,2,"[36, 74]","[""ArrheniusRate""]",0
+CRECK159_first,G2023_P5_H75_PHI08,True,CH3+H_assoc,True,True,1,[30],"[""TroeRate""]",1
+CRECK159_first,G2023_P5_H75_PHI08,True,2CH3_assoc_C2H6,True,True,1,[153],"[""TroeRate""]",1
+CRECK159_first,G2023_P5_H75_PHI08,True,2CH3_other,True,True,4,"[37, 173, 888, 891]","[""ArrheniusRate"", ""PlogRate""]",0
+CRECK159_first,G2023_P5_H75_PHI08,True,CH4+H,True,False,1,[31],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P5_H75_PHI08,True,CH4+OH,True,False,1,[33],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P5_H75_PHI08,True,CH4+O,True,False,1,[32],"[""ArrheniusRate""]",0
+CRECK159_first,G2023_P5_H75_PHI08,True,other_net_CH3,True,False,284,"[34, 35, 47, 51, 80, 98, 99, 116, 125, 134, 150, 161, 162, 169, 189, 192, 197, 211, 212, 213, 216, 217, 236, 237, 240, 252, 257, 266, 267, 273, 275, 278, 279, 284, 293, 299, 307, 315, 320, 324, 334, 345, 352, 355, 358, 359, 360, 365, 366, 367, 368, 369, 370, 377, 378, 385, 395, 402, 404, 408, 409, 412, 413, 417, 422, 424, 426, 435, 436, 437, 468, 486, 498, 506, 518, 519, 524, 528, 530, 531, 532, 533, 553, 569, 574, 581, 592, 595, 606, 617, 618, 629, 639, 640, 641, 642, 647, 648, 663, 680, 681, 684, 685, 691, 698, 700, 703, 710, 711, 713, 740, 772, 786, 801, 802, 803, 820, 824, 834, 835, 836, 840, 841, 847, 854, 859, 876, 877, 878, 879, 880, 886, 887, 896, 898, 908, 911, 914, 918, 945, 952, 968, 979, 980, 984, 986, 988, 991, 994, 1005, 1024, 1038, 1045, 1062, 1063, 1066, 1068, 1069, 1070, 1073, 1083, 1084, 1085, 1086, 1087, 1090, 1094, 1095, 1102, 1107, 1110, 1111, 1113, 1119, 1122, 1123, 1142, 1144, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1377, 1398, 1422, 1470, 1496, 1523, 1550, 1577, 1604, 1630, 1656, 1695, 1722, 1748, 1775, 1824, 1843, 1865, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1913, 1952, 1997, 2078, 2089, 2113, 2122, 2153, 2157, 2158, 2159, 2160, 2161, 2162, 2163, 2164, 2167, 2170, 2183, 2184, 2280, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2296, 2301, 2308, 2317, 2318, 2322, 2327, 2329, 2330, 2369, 2370, 2371, 2374, 2377, 2378, 2381, 2382, 2384, 2403, 2410, 2411, 2423]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",13
+CRECK159_first,G2023_P5_H75_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+CRECK159_last,G2023_P1_H25_PHI08,True,CH3+O,True,True,2,"[68, 1006]","[""ArrheniusRate""]",1
+CRECK159_last,G2023_P1_H25_PHI08,True,CH3+OH,True,True,6,"[69, 70, 71, 72, 73, 85]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",1
+CRECK159_last,G2023_P1_H25_PHI08,True,CH3+O2,True,True,3,"[65, 66, 67]","[""ArrheniusRate"", ""TroeRate""]",1
+CRECK159_last,G2023_P1_H25_PHI08,True,CH3+HO2,True,True,2,"[36, 74]","[""ArrheniusRate""]",0
+CRECK159_last,G2023_P1_H25_PHI08,True,CH3+H_assoc,True,True,1,[30],"[""TroeRate""]",1
+CRECK159_last,G2023_P1_H25_PHI08,True,2CH3_assoc_C2H6,True,True,1,[153],"[""TroeRate""]",1
+CRECK159_last,G2023_P1_H25_PHI08,True,2CH3_other,True,True,4,"[37, 173, 888, 891]","[""ArrheniusRate"", ""PlogRate""]",0
+CRECK159_last,G2023_P1_H25_PHI08,True,CH4+H,True,False,1,[31],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P1_H25_PHI08,True,CH4+OH,True,False,1,[33],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P1_H25_PHI08,True,CH4+O,True,False,1,[32],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P1_H25_PHI08,True,other_net_CH3,True,False,284,"[34, 35, 47, 51, 80, 98, 99, 116, 125, 134, 150, 161, 162, 169, 189, 192, 197, 211, 212, 213, 216, 217, 236, 237, 240, 252, 257, 266, 267, 273, 275, 278, 279, 284, 293, 299, 307, 315, 320, 324, 334, 345, 352, 355, 358, 359, 360, 365, 366, 367, 368, 369, 370, 377, 378, 385, 395, 402, 404, 408, 409, 412, 413, 417, 422, 424, 426, 435, 436, 437, 468, 486, 498, 506, 518, 519, 524, 528, 530, 531, 532, 533, 553, 569, 574, 581, 592, 595, 606, 617, 618, 629, 639, 640, 641, 642, 647, 648, 663, 680, 681, 684, 685, 691, 698, 700, 703, 710, 711, 713, 740, 772, 786, 801, 802, 803, 820, 824, 834, 835, 836, 840, 841, 847, 854, 859, 876, 877, 878, 879, 880, 886, 887, 896, 898, 908, 911, 914, 918, 945, 952, 968, 979, 980, 984, 986, 988, 991, 994, 1005, 1024, 1038, 1045, 1062, 1063, 1066, 1068, 1069, 1070, 1073, 1083, 1084, 1085, 1086, 1087, 1090, 1094, 1095, 1102, 1107, 1110, 1111, 1113, 1119, 1122, 1123, 1142, 1144, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1377, 1398, 1422, 1470, 1496, 1523, 1550, 1577, 1604, 1630, 1656, 1695, 1722, 1748, 1775, 1824, 1843, 1865, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1913, 1952, 1997, 2078, 2089, 2113, 2122, 2153, 2157, 2158, 2159, 2160, 2161, 2162, 2163, 2164, 2167, 2170, 2183, 2184, 2280, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2296, 2301, 2308, 2317, 2318, 2322, 2327, 2329, 2330, 2369, 2370, 2371, 2374, 2377, 2378, 2381, 2382, 2384, 2403, 2410, 2411, 2423]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",13
+CRECK159_last,G2023_P1_H25_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+CRECK159_last,G2023_P3_H50_PHI08,True,CH3+O,True,True,2,"[68, 1006]","[""ArrheniusRate""]",1
+CRECK159_last,G2023_P3_H50_PHI08,True,CH3+OH,True,True,6,"[69, 70, 71, 72, 73, 85]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",1
+CRECK159_last,G2023_P3_H50_PHI08,True,CH3+O2,True,True,3,"[65, 66, 67]","[""ArrheniusRate"", ""TroeRate""]",1
+CRECK159_last,G2023_P3_H50_PHI08,True,CH3+HO2,True,True,2,"[36, 74]","[""ArrheniusRate""]",0
+CRECK159_last,G2023_P3_H50_PHI08,True,CH3+H_assoc,True,True,1,[30],"[""TroeRate""]",1
+CRECK159_last,G2023_P3_H50_PHI08,True,2CH3_assoc_C2H6,True,True,1,[153],"[""TroeRate""]",1
+CRECK159_last,G2023_P3_H50_PHI08,True,2CH3_other,True,True,4,"[37, 173, 888, 891]","[""ArrheniusRate"", ""PlogRate""]",0
+CRECK159_last,G2023_P3_H50_PHI08,True,CH4+H,True,False,1,[31],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P3_H50_PHI08,True,CH4+OH,True,False,1,[33],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P3_H50_PHI08,True,CH4+O,True,False,1,[32],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P3_H50_PHI08,True,other_net_CH3,True,False,284,"[34, 35, 47, 51, 80, 98, 99, 116, 125, 134, 150, 161, 162, 169, 189, 192, 197, 211, 212, 213, 216, 217, 236, 237, 240, 252, 257, 266, 267, 273, 275, 278, 279, 284, 293, 299, 307, 315, 320, 324, 334, 345, 352, 355, 358, 359, 360, 365, 366, 367, 368, 369, 370, 377, 378, 385, 395, 402, 404, 408, 409, 412, 413, 417, 422, 424, 426, 435, 436, 437, 468, 486, 498, 506, 518, 519, 524, 528, 530, 531, 532, 533, 553, 569, 574, 581, 592, 595, 606, 617, 618, 629, 639, 640, 641, 642, 647, 648, 663, 680, 681, 684, 685, 691, 698, 700, 703, 710, 711, 713, 740, 772, 786, 801, 802, 803, 820, 824, 834, 835, 836, 840, 841, 847, 854, 859, 876, 877, 878, 879, 880, 886, 887, 896, 898, 908, 911, 914, 918, 945, 952, 968, 979, 980, 984, 986, 988, 991, 994, 1005, 1024, 1038, 1045, 1062, 1063, 1066, 1068, 1069, 1070, 1073, 1083, 1084, 1085, 1086, 1087, 1090, 1094, 1095, 1102, 1107, 1110, 1111, 1113, 1119, 1122, 1123, 1142, 1144, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1377, 1398, 1422, 1470, 1496, 1523, 1550, 1577, 1604, 1630, 1656, 1695, 1722, 1748, 1775, 1824, 1843, 1865, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1913, 1952, 1997, 2078, 2089, 2113, 2122, 2153, 2157, 2158, 2159, 2160, 2161, 2162, 2163, 2164, 2167, 2170, 2183, 2184, 2280, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2296, 2301, 2308, 2317, 2318, 2322, 2327, 2329, 2330, 2369, 2370, 2371, 2374, 2377, 2378, 2381, 2382, 2384, 2403, 2410, 2411, 2423]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",13
+CRECK159_last,G2023_P3_H50_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+CRECK159_last,G2023_P3_H50_PHI12,True,CH3+O,True,True,2,"[68, 1006]","[""ArrheniusRate""]",1
+CRECK159_last,G2023_P3_H50_PHI12,True,CH3+OH,True,True,6,"[69, 70, 71, 72, 73, 85]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",1
+CRECK159_last,G2023_P3_H50_PHI12,True,CH3+O2,True,True,3,"[65, 66, 67]","[""ArrheniusRate"", ""TroeRate""]",1
+CRECK159_last,G2023_P3_H50_PHI12,True,CH3+HO2,True,True,2,"[36, 74]","[""ArrheniusRate""]",0
+CRECK159_last,G2023_P3_H50_PHI12,True,CH3+H_assoc,True,True,1,[30],"[""TroeRate""]",1
+CRECK159_last,G2023_P3_H50_PHI12,True,2CH3_assoc_C2H6,True,True,1,[153],"[""TroeRate""]",1
+CRECK159_last,G2023_P3_H50_PHI12,True,2CH3_other,True,True,4,"[37, 173, 888, 891]","[""ArrheniusRate"", ""PlogRate""]",0
+CRECK159_last,G2023_P3_H50_PHI12,True,CH4+H,True,False,1,[31],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P3_H50_PHI12,True,CH4+OH,True,False,1,[33],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P3_H50_PHI12,True,CH4+O,True,False,1,[32],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P3_H50_PHI12,True,other_net_CH3,True,False,284,"[34, 35, 47, 51, 80, 98, 99, 116, 125, 134, 150, 161, 162, 169, 189, 192, 197, 211, 212, 213, 216, 217, 236, 237, 240, 252, 257, 266, 267, 273, 275, 278, 279, 284, 293, 299, 307, 315, 320, 324, 334, 345, 352, 355, 358, 359, 360, 365, 366, 367, 368, 369, 370, 377, 378, 385, 395, 402, 404, 408, 409, 412, 413, 417, 422, 424, 426, 435, 436, 437, 468, 486, 498, 506, 518, 519, 524, 528, 530, 531, 532, 533, 553, 569, 574, 581, 592, 595, 606, 617, 618, 629, 639, 640, 641, 642, 647, 648, 663, 680, 681, 684, 685, 691, 698, 700, 703, 710, 711, 713, 740, 772, 786, 801, 802, 803, 820, 824, 834, 835, 836, 840, 841, 847, 854, 859, 876, 877, 878, 879, 880, 886, 887, 896, 898, 908, 911, 914, 918, 945, 952, 968, 979, 980, 984, 986, 988, 991, 994, 1005, 1024, 1038, 1045, 1062, 1063, 1066, 1068, 1069, 1070, 1073, 1083, 1084, 1085, 1086, 1087, 1090, 1094, 1095, 1102, 1107, 1110, 1111, 1113, 1119, 1122, 1123, 1142, 1144, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1377, 1398, 1422, 1470, 1496, 1523, 1550, 1577, 1604, 1630, 1656, 1695, 1722, 1748, 1775, 1824, 1843, 1865, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1913, 1952, 1997, 2078, 2089, 2113, 2122, 2153, 2157, 2158, 2159, 2160, 2161, 2162, 2163, 2164, 2167, 2170, 2183, 2184, 2280, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2296, 2301, 2308, 2317, 2318, 2322, 2327, 2329, 2330, 2369, 2370, 2371, 2374, 2377, 2378, 2381, 2382, 2384, 2403, 2410, 2411, 2423]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",13
+CRECK159_last,G2023_P3_H50_PHI12,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+CRECK159_last,G2023_P5_H25_PHI12,True,CH3+O,True,True,2,"[68, 1006]","[""ArrheniusRate""]",1
+CRECK159_last,G2023_P5_H25_PHI12,True,CH3+OH,True,True,6,"[69, 70, 71, 72, 73, 85]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",1
+CRECK159_last,G2023_P5_H25_PHI12,True,CH3+O2,True,True,3,"[65, 66, 67]","[""ArrheniusRate"", ""TroeRate""]",1
+CRECK159_last,G2023_P5_H25_PHI12,True,CH3+HO2,True,True,2,"[36, 74]","[""ArrheniusRate""]",0
+CRECK159_last,G2023_P5_H25_PHI12,True,CH3+H_assoc,True,True,1,[30],"[""TroeRate""]",1
+CRECK159_last,G2023_P5_H25_PHI12,True,2CH3_assoc_C2H6,True,True,1,[153],"[""TroeRate""]",1
+CRECK159_last,G2023_P5_H25_PHI12,True,2CH3_other,True,True,4,"[37, 173, 888, 891]","[""ArrheniusRate"", ""PlogRate""]",0
+CRECK159_last,G2023_P5_H25_PHI12,True,CH4+H,True,False,1,[31],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P5_H25_PHI12,True,CH4+OH,True,False,1,[33],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P5_H25_PHI12,True,CH4+O,True,False,1,[32],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P5_H25_PHI12,True,other_net_CH3,True,False,284,"[34, 35, 47, 51, 80, 98, 99, 116, 125, 134, 150, 161, 162, 169, 189, 192, 197, 211, 212, 213, 216, 217, 236, 237, 240, 252, 257, 266, 267, 273, 275, 278, 279, 284, 293, 299, 307, 315, 320, 324, 334, 345, 352, 355, 358, 359, 360, 365, 366, 367, 368, 369, 370, 377, 378, 385, 395, 402, 404, 408, 409, 412, 413, 417, 422, 424, 426, 435, 436, 437, 468, 486, 498, 506, 518, 519, 524, 528, 530, 531, 532, 533, 553, 569, 574, 581, 592, 595, 606, 617, 618, 629, 639, 640, 641, 642, 647, 648, 663, 680, 681, 684, 685, 691, 698, 700, 703, 710, 711, 713, 740, 772, 786, 801, 802, 803, 820, 824, 834, 835, 836, 840, 841, 847, 854, 859, 876, 877, 878, 879, 880, 886, 887, 896, 898, 908, 911, 914, 918, 945, 952, 968, 979, 980, 984, 986, 988, 991, 994, 1005, 1024, 1038, 1045, 1062, 1063, 1066, 1068, 1069, 1070, 1073, 1083, 1084, 1085, 1086, 1087, 1090, 1094, 1095, 1102, 1107, 1110, 1111, 1113, 1119, 1122, 1123, 1142, 1144, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1377, 1398, 1422, 1470, 1496, 1523, 1550, 1577, 1604, 1630, 1656, 1695, 1722, 1748, 1775, 1824, 1843, 1865, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1913, 1952, 1997, 2078, 2089, 2113, 2122, 2153, 2157, 2158, 2159, 2160, 2161, 2162, 2163, 2164, 2167, 2170, 2183, 2184, 2280, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2296, 2301, 2308, 2317, 2318, 2322, 2327, 2329, 2330, 2369, 2370, 2371, 2374, 2377, 2378, 2381, 2382, 2384, 2403, 2410, 2411, 2423]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",13
+CRECK159_last,G2023_P5_H25_PHI12,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+CRECK159_last,G2023_P5_H75_PHI08,True,CH3+O,True,True,2,"[68, 1006]","[""ArrheniusRate""]",1
+CRECK159_last,G2023_P5_H75_PHI08,True,CH3+OH,True,True,6,"[69, 70, 71, 72, 73, 85]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",1
+CRECK159_last,G2023_P5_H75_PHI08,True,CH3+O2,True,True,3,"[65, 66, 67]","[""ArrheniusRate"", ""TroeRate""]",1
+CRECK159_last,G2023_P5_H75_PHI08,True,CH3+HO2,True,True,2,"[36, 74]","[""ArrheniusRate""]",0
+CRECK159_last,G2023_P5_H75_PHI08,True,CH3+H_assoc,True,True,1,[30],"[""TroeRate""]",1
+CRECK159_last,G2023_P5_H75_PHI08,True,2CH3_assoc_C2H6,True,True,1,[153],"[""TroeRate""]",1
+CRECK159_last,G2023_P5_H75_PHI08,True,2CH3_other,True,True,4,"[37, 173, 888, 891]","[""ArrheniusRate"", ""PlogRate""]",0
+CRECK159_last,G2023_P5_H75_PHI08,True,CH4+H,True,False,1,[31],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P5_H75_PHI08,True,CH4+OH,True,False,1,[33],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P5_H75_PHI08,True,CH4+O,True,False,1,[32],"[""ArrheniusRate""]",0
+CRECK159_last,G2023_P5_H75_PHI08,True,other_net_CH3,True,False,284,"[34, 35, 47, 51, 80, 98, 99, 116, 125, 134, 150, 161, 162, 169, 189, 192, 197, 211, 212, 213, 216, 217, 236, 237, 240, 252, 257, 266, 267, 273, 275, 278, 279, 284, 293, 299, 307, 315, 320, 324, 334, 345, 352, 355, 358, 359, 360, 365, 366, 367, 368, 369, 370, 377, 378, 385, 395, 402, 404, 408, 409, 412, 413, 417, 422, 424, 426, 435, 436, 437, 468, 486, 498, 506, 518, 519, 524, 528, 530, 531, 532, 533, 553, 569, 574, 581, 592, 595, 606, 617, 618, 629, 639, 640, 641, 642, 647, 648, 663, 680, 681, 684, 685, 691, 698, 700, 703, 710, 711, 713, 740, 772, 786, 801, 802, 803, 820, 824, 834, 835, 836, 840, 841, 847, 854, 859, 876, 877, 878, 879, 880, 886, 887, 896, 898, 908, 911, 914, 918, 945, 952, 968, 979, 980, 984, 986, 988, 991, 994, 1005, 1024, 1038, 1045, 1062, 1063, 1066, 1068, 1069, 1070, 1073, 1083, 1084, 1085, 1086, 1087, 1090, 1094, 1095, 1102, 1107, 1110, 1111, 1113, 1119, 1122, 1123, 1142, 1144, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1377, 1398, 1422, 1470, 1496, 1523, 1550, 1577, 1604, 1630, 1656, 1695, 1722, 1748, 1775, 1824, 1843, 1865, 1885, 1886, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1913, 1952, 1997, 2078, 2089, 2113, 2122, 2153, 2157, 2158, 2159, 2160, 2161, 2162, 2163, 2164, 2167, 2170, 2183, 2184, 2280, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2296, 2301, 2308, 2317, 2318, 2322, 2327, 2329, 2330, 2369, 2370, 2371, 2374, 2377, 2378, 2381, 2382, 2384, 2403, 2410, 2411, 2423]","[""ArrheniusRate"", ""PlogRate"", ""TroeRate""]",13
+CRECK159_last,G2023_P5_H75_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+RMech2,G2023_P1_H25_PHI08,True,CH3+O,True,True,1,[7],"[""ArrheniusRate""]",0
+RMech2,G2023_P1_H25_PHI08,True,CH3+OH,True,True,2,"[16, 17]","[""ArrheniusRate"", ""PlogRate""]",0
+RMech2,G2023_P1_H25_PHI08,True,CH3+O2,True,True,1,[15],"[""ArrheniusRate""]",0
+RMech2,G2023_P1_H25_PHI08,True,CH3+HO2,True,True,2,"[13, 18]","[""ArrheniusRate""]",0
+RMech2,G2023_P1_H25_PHI08,True,CH3+H_assoc,True,True,1,[9],"[""TroeRate""]",1
+RMech2,G2023_P1_H25_PHI08,True,2CH3_assoc_C2H6,False,False,0,[],[],0
+RMech2,G2023_P1_H25_PHI08,True,2CH3_other,False,False,0,[],[],0
+RMech2,G2023_P1_H25_PHI08,True,CH4+H,True,False,1,[10],"[""ArrheniusRate""]",0
+RMech2,G2023_P1_H25_PHI08,True,CH4+OH,True,False,1,[12],"[""ArrheniusRate""]",0
+RMech2,G2023_P1_H25_PHI08,True,CH4+O,True,False,1,[11],"[""ArrheniusRate""]",0
+RMech2,G2023_P1_H25_PHI08,True,other_net_CH3,True,False,2,"[23, 28]","[""ArrheniusRate""]",0
+RMech2,G2023_P1_H25_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+RMech2,G2023_P3_H50_PHI08,True,CH3+O,True,True,1,[7],"[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI08,True,CH3+OH,True,True,2,"[16, 17]","[""ArrheniusRate"", ""PlogRate""]",0
+RMech2,G2023_P3_H50_PHI08,True,CH3+O2,True,True,1,[15],"[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI08,True,CH3+HO2,True,True,2,"[13, 18]","[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI08,True,CH3+H_assoc,True,True,1,[9],"[""TroeRate""]",1
+RMech2,G2023_P3_H50_PHI08,True,2CH3_assoc_C2H6,False,False,0,[],[],0
+RMech2,G2023_P3_H50_PHI08,True,2CH3_other,False,False,0,[],[],0
+RMech2,G2023_P3_H50_PHI08,True,CH4+H,True,False,1,[10],"[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI08,True,CH4+OH,True,False,1,[12],"[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI08,True,CH4+O,True,False,1,[11],"[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI08,True,other_net_CH3,True,False,2,"[23, 28]","[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+RMech2,G2023_P3_H50_PHI12,True,CH3+O,True,True,1,[7],"[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI12,True,CH3+OH,True,True,2,"[16, 17]","[""ArrheniusRate"", ""PlogRate""]",0
+RMech2,G2023_P3_H50_PHI12,True,CH3+O2,True,True,1,[15],"[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI12,True,CH3+HO2,True,True,2,"[13, 18]","[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI12,True,CH3+H_assoc,True,True,1,[9],"[""TroeRate""]",1
+RMech2,G2023_P3_H50_PHI12,True,2CH3_assoc_C2H6,False,False,0,[],[],0
+RMech2,G2023_P3_H50_PHI12,True,2CH3_other,False,False,0,[],[],0
+RMech2,G2023_P3_H50_PHI12,True,CH4+H,True,False,1,[10],"[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI12,True,CH4+OH,True,False,1,[12],"[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI12,True,CH4+O,True,False,1,[11],"[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI12,True,other_net_CH3,True,False,2,"[23, 28]","[""ArrheniusRate""]",0
+RMech2,G2023_P3_H50_PHI12,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+RMech2,G2023_P5_H25_PHI12,True,CH3+O,True,True,1,[7],"[""ArrheniusRate""]",0
+RMech2,G2023_P5_H25_PHI12,True,CH3+OH,True,True,2,"[16, 17]","[""ArrheniusRate"", ""PlogRate""]",0
+RMech2,G2023_P5_H25_PHI12,True,CH3+O2,True,True,1,[15],"[""ArrheniusRate""]",0
+RMech2,G2023_P5_H25_PHI12,True,CH3+HO2,True,True,2,"[13, 18]","[""ArrheniusRate""]",0
+RMech2,G2023_P5_H25_PHI12,True,CH3+H_assoc,True,True,1,[9],"[""TroeRate""]",1
+RMech2,G2023_P5_H25_PHI12,True,2CH3_assoc_C2H6,False,False,0,[],[],0
+RMech2,G2023_P5_H25_PHI12,True,2CH3_other,False,False,0,[],[],0
+RMech2,G2023_P5_H25_PHI12,True,CH4+H,True,False,1,[10],"[""ArrheniusRate""]",0
+RMech2,G2023_P5_H25_PHI12,True,CH4+OH,True,False,1,[12],"[""ArrheniusRate""]",0
+RMech2,G2023_P5_H25_PHI12,True,CH4+O,True,False,1,[11],"[""ArrheniusRate""]",0
+RMech2,G2023_P5_H25_PHI12,True,other_net_CH3,True,False,2,"[23, 28]","[""ArrheniusRate""]",0
+RMech2,G2023_P5_H25_PHI12,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
+RMech2,G2023_P5_H75_PHI08,True,CH3+O,True,True,1,[7],"[""ArrheniusRate""]",0
+RMech2,G2023_P5_H75_PHI08,True,CH3+OH,True,True,2,"[16, 17]","[""ArrheniusRate"", ""PlogRate""]",0
+RMech2,G2023_P5_H75_PHI08,True,CH3+O2,True,True,1,[15],"[""ArrheniusRate""]",0
+RMech2,G2023_P5_H75_PHI08,True,CH3+HO2,True,True,2,"[13, 18]","[""ArrheniusRate""]",0
+RMech2,G2023_P5_H75_PHI08,True,CH3+H_assoc,True,True,1,[9],"[""TroeRate""]",1
+RMech2,G2023_P5_H75_PHI08,True,2CH3_assoc_C2H6,False,False,0,[],[],0
+RMech2,G2023_P5_H75_PHI08,True,2CH3_other,False,False,0,[],[],0
+RMech2,G2023_P5_H75_PHI08,True,CH4+H,True,False,1,[10],"[""ArrheniusRate""]",0
+RMech2,G2023_P5_H75_PHI08,True,CH4+OH,True,False,1,[12],"[""ArrheniusRate""]",0
+RMech2,G2023_P5_H75_PHI08,True,CH4+O,True,False,1,[11],"[""ArrheniusRate""]",0
+RMech2,G2023_P5_H75_PHI08,True,other_net_CH3,True,False,2,"[23, 28]","[""ArrheniusRate""]",0
+RMech2,G2023_P5_H75_PHI08,True,CH3_stoichiometric_spectator,False,False,0,[],[],0
