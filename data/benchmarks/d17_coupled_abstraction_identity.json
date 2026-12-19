@@ -1,0 +1,40 @@
+{
+  "protocol": "D17_native_coupled_abstraction_v1",
+  "families": [
+    "CH4+H",
+    "CH4+OH",
+    "CH4+O"
+  ],
+  "log_steps": [
+    0.05,
+    0.1
+  ],
+  "mechanisms": [
+    "GRI30",
+    "RMech1",
+    "CRECK159_first",
+    "CRECK159_last",
+    "RMech2"
+  ],
+  "cases": [
+    "G2023_P1_H25_PHI08",
+    "G2023_P3_H50_PHI08",
+    "G2023_P3_H50_PHI12",
+    "G2023_P5_H25_PHI12",
+    "G2023_P5_H75_PHI08"
+  ],
+  "d16_run": 50487865221,
+  "grid_gate": 0.03,
+  "rate_grid_gate": 0.05,
+  "replay_gate": 0.001,
+  "closure_gate": 1e-10,
+  "response_relative_gate": 0.2,
+  "response_floor": 0.0001,
+  "noise_relative_gate": 0.1,
+  "d16_archive_sha256": "470199f6e9035fe12f3bbe84d5f468979c76feded9088e904958c47a0f599d09",
+  "d16_provenance_sha256": "63aa4e4ac38aafe88c26e932628c3ed15544743d7de2ab3638c96914609649cd",
+  "d16_registry_sha256": "ce1f6246455440e2ff9a45c8b6b6e8c7b0c969356b4de9a918c4f447f5110ddf",
+  "d16_solver_sha256": "827d6577aaab2c5deee8155f0287bbf602c5d1b63661b293762c04af403ef5f1",
+  "d7_archive_sha256": "704b951b137dfec9035ce81c45a296252529919aae8df87bbe299a003c986e02",
+  "axis_registry_sha256": "2dc86908aaee6242ce1f41c33d14c45d5dea1ebea5f26a51e936161dc50f5c9c"
+}
