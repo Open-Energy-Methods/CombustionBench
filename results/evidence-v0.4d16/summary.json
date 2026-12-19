@@ -1,0 +1,9 @@
+{
+  "expected_slots": 25,
+  "passes": 25,
+  "numerical_gate_failures": 0,
+  "missing_or_inadmissible": 0,
+  "planned_states": 950,
+  "baseline_mechanisms_unchanged": true,
+  "no_rate_fitting": true
+}
