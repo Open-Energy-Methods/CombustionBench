@@ -1,0 +1,10 @@
+{
+  "status": "inherited_D18_only",
+  "d18_run": 50543976513,
+  "d18_archive_sha256": "c39fb5085e9784b2091e70523bbc87d3c954b5e15f5d56a882fd85f17103985a",
+  "d18_provenance_sha256": "840265debff98361e7ff2dfe01e9ad030041e4d5d32fb5678cef3d69ad6d8d43",
+  "d19_registry_sha256": "065cad6c4936e9ff162e59578437a9e3abec3a88e2390627ccd85cd10b0e50ce",
+  "table_sha256": "d5023497b059c82c811b6bcc50c1fa7910fbe9e17b395e5faa0cffa493deb878",
+  "rows": 60,
+  "new_D19_solves": 0
+}
