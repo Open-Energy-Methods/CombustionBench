@@ -1,0 +1,33 @@
+{
+  "protocol": "D13_radical_pool_factorial_v1",
+  "d12_run": 50409021310,
+  "d12_archive_sha256": "7376a73e7be0b8b3d0fbf517bc603cf0817fafe1fcd9ca79c30a68c688aca85b",
+  "d12_provenance_sha256": "5c736ec569f1e01a8b0cab9de26848061fd6944fa165c8dc3eba30505f34aa6c",
+  "d12_registry_sha256": "dce3f5c30cca3fd43830f03685e175ee38e819f77fcbf10a3816bcf9618fe5f5",
+  "d12_solver_sha256": "e1a07602e13ba29b87a10c0ee3b99448440c7fa785d7cd47e627caee5f680b1d",
+  "donors": [
+    "GRI30",
+    "RMech1",
+    "CRECK159_first",
+    "CRECK159_last"
+  ],
+  "cases": [
+    "G2023_P1_H25_PHI08",
+    "G2023_P3_H50_PHI08",
+    "G2023_P3_H50_PHI12",
+    "G2023_P5_H25_PHI12",
+    "G2023_P5_H75_PHI08"
+  ],
+  "reduced": "RMech2",
+  "groups": [
+    "H",
+    "O",
+    "OH",
+    "CH3",
+    "other"
+  ],
+  "balance": "AR",
+  "endpoint_gate": 1e-08,
+  "grid_gate": 0.05,
+  "closure_gate": 1e-09
+}

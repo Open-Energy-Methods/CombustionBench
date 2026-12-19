@@ -1,0 +1,7 @@
+{
+  "expected_pairs": 20,
+  "passes": 20,
+  "grid_failures": 0,
+  "missing_or_inadmissible": 0,
+  "baseline_mechanisms_unchanged": true
+}
