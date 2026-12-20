@@ -1,0 +1,110 @@
+name: D20b reduced network reconstruction
+on:
+  push:
+    paths:
+      - 'combustion_bench/reduced_reconstruction.py'
+      - 'scripts/*d20b_reconstruction.py'
+      - 'tests/test_reduced_reconstruction.py'
+      - 'data/benchmarks/d20b_reconstruction_identity.json'
+      - '.github/workflows/burner-d20b-reconstruction.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W error tests/test_reduced_reconstruction.py tests/test_inspect_reduced_methyl_closure.py tests/test_methyl_pair_removal.py tests/test_methyl_sink_response.py tests/test_coupled_abstraction.py tests/test_abstraction_response.py tests/test_gerasimov_source.py tests/test_burner_numerical_recovery.py
+      - run: python scripts/prepare_d20b_reconstruction.py --registry data/benchmarks/d20b_reconstruction_identity.json --output results/d20b_preflight
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d20b-preflight
+          path: results/d20b_preflight/
+  diagnostics:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        branch: [reduced_common, donor_common]
+        case: [G2023_P5_H25_PHI12, G2023_P1_H25_PHI08, G2023_P3_H50_PHI08, G2023_P3_H50_PHI12, G2023_P5_H75_PHI08]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - uses: actions/download-artifact@v4
+        with:
+          name: d20b-preflight
+          path: preflight
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50543976513
+          name: RMech2__${{ matrix.case }}
+          path: reduced_raw
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50543976513
+          name: RMech1__${{ matrix.case }}
+          path: donor_raw
+      - name: Registered fixed-grid reconstruction path
+        timeout-minutes: 115
+        env:
+          BRANCH: ${{ matrix.branch }}
+          CASE: ${{ matrix.case }}
+        run: python scripts/run_d20b_reconstruction.py --registry data/benchmarks/d20b_reconstruction_identity.json --dataset results/gerasimov_source --preflight preflight --branch "$BRANCH" --case-id "$CASE" --reduced reduced_raw --donor donor_raw --output "results/${BRANCH}__${CASE}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.branch }}__${{ matrix.case }}
+          path: results/${{ matrix.branch }}__${{ matrix.case }}/
+  aggregate:
+    needs: [verify,diagnostics]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_gerasimov.py --source data/experiments/gerasimov/Table_S1.xlsx --output results/gerasimov_source
+      - uses: actions/download-artifact@v4
+        with:
+          name: d20b-preflight
+          path: preflight
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: "*_common__G2023_*"
+          path: isolated
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50543976513
+          pattern: "RMech*__G2023_*"
+          path: d18_raw
+      - run: python scripts/aggregate_d20b_reconstruction.py --registry data/benchmarks/d20b_reconstruction_identity.json --dataset results/gerasimov_source --preflight preflight --prior d18_raw --isolated isolated --output results/d20b
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d20b-reconstruction-audit
+          path: results/d20b/

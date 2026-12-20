@@ -34,3 +34,5 @@ python scripts/inspect_reduced_methyl_closure.py \
   --d18raw d18_raw --d19raw d19_raw --output results/d20a-replay
 python -m unittest discover -s tests -p test_inspect_reduced_methyl_closure.py
 ```
+
+Hosted [D20a replay](https://github.com/Open-Energy-Methods/CombustionBench/actions/runs/50555691595) passed. The next registered [D20b exact-source reconstruction](../../docs/burner-d20b-reconstruction-v0.4d20b.md) separates shared rate definitions from donor-only modules.
