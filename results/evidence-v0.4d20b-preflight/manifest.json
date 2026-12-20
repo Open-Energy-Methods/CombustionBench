@@ -1,0 +1,976 @@
+{
+  "protocol": "D20b_exact_RMech1_modules_v1",
+  "registry_sha256": "e79932b23ad8897cfdb22c708443b5a4d81a8e730b293848c60a481d967256c7",
+  "cantera": "3.2.0",
+  "groups": {
+    "core": [
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      18,
+      24,
+      27,
+      39,
+      42,
+      49
+    ],
+    "peroxy": [
+      19,
+      26,
+      34,
+      35,
+      36
+    ],
+    "c2_excited": [
+      21,
+      22,
+      25,
+      30,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69
+    ]
+  },
+  "common_pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      13,
+      8
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      20,
+      13
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      28,
+      15
+    ],
+    [
+      29,
+      7
+    ],
+    [
+      31,
+      16
+    ],
+    [
+      32,
+      17
+    ],
+    [
+      33,
+      18
+    ],
+    [
+      37,
+      19
+    ],
+    [
+      38,
+      20
+    ],
+    [
+      40,
+      21
+    ],
+    [
+      41,
+      22
+    ],
+    [
+      43,
+      23
+    ],
+    [
+      44,
+      24
+    ],
+    [
+      45,
+      25
+    ],
+    [
+      46,
+      26
+    ],
+    [
+      47,
+      27
+    ],
+    [
+      48,
+      28
+    ],
+    [
+      50,
+      29
+    ],
+    [
+      51,
+      30
+    ]
+  ],
+  "changed_shared_source_blocks": [
+    11,
+    12,
+    14,
+    20,
+    29,
+    31,
+    32,
+    33,
+    44,
+    50,
+    51
+  ],
+  "templates": {
+    "reduced_common": {
+      "ck_sha256": "63a0a9a0897cc28eaf47f066f6d9a04ffc93459ad95f94e66ba4441ef7cadb39",
+      "yaml_sha256": "bd7b01e6820360dc9c4aa25b0bd542273869040b3694038f09e537688f6b5e32",
+      "species": [
+        "H2",
+        "H",
+        "O2",
+        "O",
+        "H2O",
+        "OH",
+        "H2O2",
+        "HO2",
+        "CO",
+        "CO2",
+        "CH4",
+        "CH3",
+        "CH2",
+        "CH2(S)",
+        "CH",
+        "CH3O2H",
+        "CH3O2",
+        "CH3OH",
+        "CH3O",
+        "CH2OH",
+        "CH2O",
+        "HCO",
+        "C2H6",
+        "C2H5",
+        "C2H4",
+        "C2H3",
+        "C2H2",
+        "HCCO",
+        "AR",
+        "N2"
+      ],
+      "reaction_count": 70,
+      "element_residual": 0.0,
+      "charge_residual": 0.0,
+      "probe_states": [
+        {
+          "pressure_atm": 1,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 2200.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 2200.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 2200.0
+        }
+      ]
+    },
+    "donor_common": {
+      "ck_sha256": "bb8fdd917cbf2d411e01068571955e9191c0924ac669c8189d3f6c70e53c3753",
+      "yaml_sha256": "5e122bc1d6ef5866396552a2253f3c0c317753a7003b511cd694d5c849465391",
+      "species": [
+        "H2",
+        "H",
+        "O2",
+        "O",
+        "H2O",
+        "OH",
+        "H2O2",
+        "HO2",
+        "CO",
+        "CO2",
+        "CH4",
+        "CH3",
+        "CH2",
+        "CH2(S)",
+        "CH",
+        "CH3O2H",
+        "CH3O2",
+        "CH3OH",
+        "CH3O",
+        "CH2OH",
+        "CH2O",
+        "HCO",
+        "C2H6",
+        "C2H5",
+        "C2H4",
+        "C2H3",
+        "C2H2",
+        "HCCO",
+        "AR",
+        "N2"
+      ],
+      "reaction_count": 70,
+      "element_residual": 0.0,
+      "charge_residual": 0.0,
+      "probe_states": [
+        {
+          "pressure_atm": 1,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 2200.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 2200.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 2200.0
+        }
+      ]
+    }
+  },
+  "native": {
+    "RMech1": {
+      "mechanism": "RMech1",
+      "doi": "10.3390/en16227489",
+      "source_sha256": {
+        "RMech1.inp": "49863ffe10c6956958759f1b438ed464f9a943db22c878f0c1a1eaf3524d102a",
+        "therm.dat": "c1770dcd283f17f92603a15f31c55f197e754ff5baa92de10e7870376bf49a98",
+        "tran.dat": "cb569c03ba8cad3cea35f500fec11c2c33d0080eac5e15eb1902ce04d0336d3a"
+      },
+      "cantera": "3.2.0",
+      "status": "preflight_passed",
+      "declared_species": [
+        "H2",
+        "H",
+        "O2",
+        "O",
+        "H2O",
+        "OH",
+        "H2O2",
+        "HO2",
+        "CO",
+        "CO2",
+        "CH4",
+        "CH3",
+        "CH2",
+        "CH2(S)",
+        "CH",
+        "CH3O2H",
+        "CH3O2",
+        "CH3OH",
+        "CH3O",
+        "CH2OH",
+        "CH2O",
+        "HCO",
+        "C2H6",
+        "C2H5",
+        "C2H4",
+        "C2H3",
+        "C2H2",
+        "HCCO",
+        "AR",
+        "N2"
+      ],
+      "declared_n_species": 30,
+      "declared_n_reactions": 70,
+      "paper_reported_species": 30,
+      "unused_transport_species": [],
+      "selected_transport_sha256": "fa050878f0b0a452f291acd7544605cbdfaecf49f11e439e26264e8b42a3907e",
+      "observed_supported": [
+        "C2H2",
+        "C2H4",
+        "C2H6",
+        "CH2O",
+        "CH3",
+        "CH4",
+        "CO",
+        "CO2",
+        "H",
+        "H2",
+        "H2O",
+        "H2O2",
+        "HO2",
+        "O2",
+        "OH"
+      ],
+      "observed_unsupported": [],
+      "n_species": 30,
+      "n_reactions": 70,
+      "converted_sha256": "7ecb07f60851822915fbbfc04d58785a80a1a8f68502cc412c127c7865f06727",
+      "min_thermo_K": 300.0,
+      "max_thermo_K": 5000.0,
+      "max_element_stoich_residual": 0.0,
+      "probe_states": [
+        {
+          "pressure_atm": 1,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 2200.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 2200.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 2200.0
+        }
+      ],
+      "warnings": []
+    },
+    "RMech2": {
+      "mechanism": "RMech2",
+      "doi": "10.3390/en16227489",
+      "source_sha256": {
+        "RMech2.inp": "b56b041d97e631e39ad56da342c04424acd0e7bf2a23a3bb0d41745fe1fc8a63",
+        "therm.dat": "c1770dcd283f17f92603a15f31c55f197e754ff5baa92de10e7870376bf49a98",
+        "tran.dat": "cb569c03ba8cad3cea35f500fec11c2c33d0080eac5e15eb1902ce04d0336d3a"
+      },
+      "cantera": "3.2.0",
+      "status": "preflight_passed",
+      "declared_species": [
+        "H2",
+        "H",
+        "O2",
+        "O",
+        "H2O",
+        "OH",
+        "H2O2",
+        "HO2",
+        "CO",
+        "CO2",
+        "CH4",
+        "CH3",
+        "CH2",
+        "CH3O",
+        "CH2OH",
+        "CH2O",
+        "HCO",
+        "AR",
+        "N2"
+      ],
+      "declared_n_species": 19,
+      "declared_n_reactions": 31,
+      "paper_reported_species": 21,
+      "unused_transport_species": [
+        "C2H2",
+        "C2H3",
+        "C2H4",
+        "C2H5",
+        "C2H6",
+        "CH",
+        "CH2(S)",
+        "CH3O2",
+        "CH3O2H",
+        "CH3OH",
+        "HCCO"
+      ],
+      "selected_transport_sha256": "a61aa5d1edbf9a15f07f8d6a3f9da312498bd7bd9d15e26be2cda19d11b25289",
+      "observed_supported": [
+        "CH2O",
+        "CH3",
+        "CH4",
+        "CO",
+        "CO2",
+        "H",
+        "H2",
+        "H2O",
+        "H2O2",
+        "HO2",
+        "O2",
+        "OH"
+      ],
+      "observed_unsupported": [
+        "C2H2",
+        "C2H4",
+        "C2H6"
+      ],
+      "n_species": 19,
+      "n_reactions": 31,
+      "converted_sha256": "d13fc9113bfdf9754032bc26095952f1fb5de18185bc61c93703ee31951cf09e",
+      "min_thermo_K": 200.0,
+      "max_thermo_K": 5000.0,
+      "max_element_stoich_residual": 0.0,
+      "probe_states": [
+        {
+          "pressure_atm": 1,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 1,
+          "T_K": 2200.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 3,
+          "T_K": 2200.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 368.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 800.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 1500.0
+        },
+        {
+          "pressure_atm": 5,
+          "T_K": 2200.0
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "ch3_coefficients": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "equations": [
+    "H2 + O <=> H + OH",
+    "H2 + OH <=> H + H2O",
+    "H + O2 <=> O + OH",
+    "H + OH + M <=> H2O + M",
+    "H2O2 (+M) <=> 2 OH (+M)",
+    "H + H2O2 <=> H2O + OH",
+    "H + H2O2 <=> H2 + HO2",
+    "H + HO2 <=> 2 OH",
+    "H + HO2 <=> H2 + O2",
+    "HO2 + OH <=> H2O + O2",
+    "HO2 + OH <=> H2O + O2",
+    "2 HO2 <=> H2O2 + O2",
+    "H + O2 (+M) <=> HO2 (+M)",
+    "CO + OH <=> CO2 + H",
+    "CH3 + H (+M) <=> CH4 (+M)",
+    "CH4 + H <=> CH3 + H2",
+    "CH4 + O <=> CH3 + OH",
+    "CH4 + OH <=> CH3 + H2O",
+    "CH4 + HO2 <=> CH3 + H2O2",
+    "CH3O2 + CH4 <=> CH3 + CH3O2H",
+    "CH3 + HO2 <=> CH4 + O2",
+    "CH2(S) + O2 => CO + H + OH",
+    "CH2(S) + O2 <=> CO + H2O",
+    "CH2 + O2 <=> HCO + OH",
+    "CH2 + O => CO + 2 H",
+    "CH + CO2 <=> CO + HCO",
+    "CH3 + O2 (+M) <=> CH3O2 (+M)",
+    "CH3 + O2 <=> CH3O + O",
+    "CH3 + O2 <=> CH2O + OH",
+    "CH3 + O <=> CH2O + H",
+    "CH3 + OH <=> CH2(S) + H2O",
+    "CH3 + OH <=> CH2OH + H",
+    "CH3 + OH <=> CH2 + H2O",
+    "CH3 + HO2 <=> CH3O + OH",
+    "CH3 + CH3O2 <=> 2 CH3O",
+    "CH3O2 + H2 <=> CH3O2H + H",
+    "CH3O2H <=> CH3O + OH",
+    "CH2OH + O2 <=> CH2O + HO2",
+    "CH3O + O2 <=> CH2O + HO2",
+    "CH2O + O2 <=> HCO + HO2",
+    "CH2O + H <=> H2 + HCO",
+    "CH2O + OH <=> H2O + HCO",
+    "CH2O + HO2 <=> H2O2 + HCO",
+    "CH2O + CH3 <=> CH4 + HCO",
+    "HCO + M <=> CO + H + M",
+    "HCO + O2 <=> CO + HO2",
+    "H + HCO <=> CO + H2",
+    "HCO + OH <=> CO + H2O",
+    "CH3 + HCO <=> CH4 + CO",
+    "HCO + O <=> CO2 + H",
+    "CH2O + H (+M) <=> CH2OH (+M)",
+    "CH3O (+M) <=> CH2O + H (+M)",
+    "2 CH3 (+M) <=> C2H6 (+M)",
+    "C2H6 + O <=> C2H5 + OH",
+    "C2H6 + H <=> C2H5 + H2",
+    "C2H6 + OH <=> C2H5 + H2O",
+    "C2H6 + HO2 <=> C2H5 + H2O2",
+    "C2H4 + H (+M) <=> C2H5 (+M)",
+    "2 CH3 <=> C2H5 + H",
+    "C2H5 + O2 <=> C2H4 + HO2",
+    "C2H4 + H <=> C2H3 + H2",
+    "C2H4 + O <=> CH3 + HCO",
+    "C2H2 + H (+M) <=> C2H3 (+M)",
+    "C2H3 + H <=> C2H2 + H2",
+    "C2H2 + O <=> CH2 + CO",
+    "C2H2 + O <=> H + HCCO",
+    "C2H2 + HCO <=> C2H3 + CO",
+    "HCCO + OH => 2 CO + H2",
+    "CH + CO + M <=> HCCO + M",
+    "H + HCCO <=> CH2(S) + CO"
+  ],
+  "status": "preflight_passed"
+}
