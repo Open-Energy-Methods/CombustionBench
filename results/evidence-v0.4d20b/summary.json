@@ -1,0 +1,11 @@
+{
+  "protocol": "D20b_exact_RMech1_modules_v1",
+  "expected_slots": 10,
+  "passes": 10,
+  "numerical_gate_failures": 0,
+  "missing_or_inadmissible": 0,
+  "registered_flame_states": 1140,
+  "audited_raw_states": 1140,
+  "rate_fitting": false,
+  "baseline_files_unchanged": true
+}
